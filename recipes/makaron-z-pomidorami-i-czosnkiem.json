@@ -1,0 +1,29 @@
+{
+  "title": "Makaron z pomidorami i czosnkiem (Aglio e Pomodoro)",
+  "cuisine": "Włoska",
+  "prepTime": "10 min",
+  "cookTime": "15 min",
+  "servings": "2 porcje",
+  "tags": [
+    "obiad",
+    "szybkie",
+    "wegetariańskie"
+  ],
+  "ingredients": [
+    "250 g makaronu spaghetti",
+    "400 g pomidorów krojonych (lub świeżych)",
+    "3 ząbki czosnku",
+    "2 łyżki oliwy z oliwek",
+    "garść świeżej bazylii",
+    "sól i pieprz do smaku"
+  ],
+  "steps": [
+    "Zagotuj osoloną wodę i ugotuj makaron al dente według instrukcji na opakowaniu.",
+    "Na patelni rozgrzej oliwę z oliwek i podsmaż cienko pokrojony czosnek przez 1 minutę, uważając, aby go nie przypalić.",
+    "Dodaj pomidory, szczyptę soli oraz pieprzu i duś na małym ogniu przez około 10 minut.",
+    "Przełóż makaron bezpośrednio na patelnię z sosem, dodaj posiekaną bazylię i wymieszaj."
+  ],
+  "notes": [
+    "Możesz dodać starty parmezan tuż przed podaniem."
+  ]
+}

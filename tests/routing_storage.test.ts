@@ -1,0 +1,40 @@
+import { TestRunner, assert } from './helpers/test_framework.ts';
+import { parseHashRoute } from '../src/hooks/useHashRoute.ts';
+import {
+  validateTheme,
+  validateStringArray,
+  validateNumberArray,
+  validateFontOffset,
+  readStorage,
+  writeStorage,
+  clearMemoryStore,
+} from '../src/hooks/useLocalStorage.ts';
+
+export async function runRoutingStorageTests(runner: TestRunner) {
+  runner.setTier('Hash Routing & Storage Validators');
+
+  await runner.test('parses catalog, recipe, cuisine, and not-found hash routes', () => {
+    assert.deepStrictEqual(parseHashRoute(''), { type: 'catalog' });
+    assert.deepStrictEqual(parseHashRoute('#/'), { type: 'catalog' });
+    assert.deepStrictEqual(parseHashRoute('#/recipe/szakszuka'), { type: 'recipe', slug: 'szakszuka' });
+    assert.deepStrictEqual(parseHashRoute('#/cuisine/wloska?ref=1'), { type: 'cuisine', slug: 'wloska' });
+    assert.deepStrictEqual(parseHashRoute('#/unknown/path'), { type: 'not-found', path: '/unknown/path' });
+  });
+
+  await runner.test('validates storage values and falls back safely', () => {
+    assert.strictEqual(validateTheme('dark'), 'dark');
+    assert.strictEqual(validateTheme('light'), 'light');
+    assert.strictEqual(validateTheme('invalid'), 'light');
+    assert.deepStrictEqual(validateStringArray(['a', 'a', 123, 'b']), ['a', 'b']);
+    assert.deepStrictEqual(validateNumberArray([0, 2, -1, 2, 'x']), [0, 2]);
+    assert.strictEqual(validateFontOffset(100), 8);
+    assert.strictEqual(validateFontOffset(-100), -4);
+  });
+
+  await runner.test('readStorage and writeStorage work in Node memory fallback', () => {
+    clearMemoryStore();
+    writeStorage('test_key', ['pomidor', 'czosnek']);
+    const result = readStorage<string[]>('test_key', [], validateStringArray);
+    assert.deepStrictEqual(result, ['pomidor', 'czosnek']);
+  });
+}

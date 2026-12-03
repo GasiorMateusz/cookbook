@@ -1,0 +1,27 @@
+{
+  "title": "Szakszuka z pomidorami i czosnkiem",
+  "cuisine": "Bliskowschodnia",
+  "prepTime": "5 min",
+  "cookTime": "15 min",
+  "servings": "2 porcje",
+  "tags": [
+    "śniadanie",
+    "wegetariańskie",
+    "szybkie"
+  ],
+  "ingredients": [
+    "400 g pomidorów krojonych",
+    "4 jajka",
+    "2 ząbki czosnku",
+    "1 cebula",
+    "1 łyżka oliwy z oliwek",
+    "1 łyżeczka kminu rzymskiego",
+    "sól i pieprz do smaku"
+  ],
+  "steps": [
+    "Na patelni rozgrzej oliwę i zeszklij posiekaną cebulę z czosnkiem.",
+    "Dodaj kmin rzymski oraz pomidory, duś 8 minut aż sos lekko zgęstnieje.",
+    "Zrób w sosie 4 wgłębienia i wbij w nie jajka.",
+    "Przykryj patelnię i smaż 4-5 minut, aż białka się zetną, a żółtka pozostaną płynne."
+  ]
+}

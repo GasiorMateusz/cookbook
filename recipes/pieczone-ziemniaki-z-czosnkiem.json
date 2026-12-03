@@ -1,0 +1,25 @@
+{
+  "title": "Pieczone ziemniaki z czosnkiem i rozmarynem",
+  "cuisine": "Polska",
+  "prepTime": "10 min",
+  "cookTime": "35 min",
+  "servings": "3 porcje",
+  "tags": [
+    "dodatek",
+    "wegetariańskie",
+    "piekarnik"
+  ],
+  "ingredients": [
+    "800 g ziemniaków",
+    "4 ząbki czosnku",
+    "3 łyżki oleju roślinnego lub oliwy",
+    "1 łyżeczka suszonego rozmarynu",
+    "sól i pieprz do smaku"
+  ],
+  "steps": [
+    "Nagrzej piekarnik do 210°C (góra-dół).",
+    "Obierz ziemniaki i pokrój w równe ósemki lub kostkę.",
+    "Wymieszaj ziemniaki w misce z olejem, przeciśniętym czosnkiem, rozmarynem, solą i pieprzem.",
+    "Rozłóż jedną warstwą na blasze wyłożonej papierem do pieczenia i piecz 35 minut, aż będą złociste i chrupiące."
+  ]
+}

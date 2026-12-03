@@ -1,0 +1,451 @@
+import { useMemo } from 'react';
+import type { ParsedRecipe } from '../types';
+import {
+  useLocalStorage,
+  getCheckedIngredientsKey,
+  getCheckedStepsKey,
+  validateNumberArray,
+} from '../hooks/useLocalStorage';
+import { useWakeLock } from '../hooks/useWakeLock';
+import { CheckIcon, CopyIcon, ClockIcon, ScreenLockIcon, EditIcon, DownloadIcon } from './Icons';
+import { cuisineToSlug } from '../lib/search';
+import { buildRecipeJson, downloadRecipeJson } from '../lib/recipeExport';
+
+interface RecipeViewerProps {
+  recipe: ParsedRecipe;
+  pantryItems: string[];
+  fontOffset: number;
+  onFontOffsetChange: (delta: number) => void;
+  onSelectCuisine: (cuisineSlug: string) => void;
+  onEditRecipe: (recipe: ParsedRecipe) => void;
+  onNotify: (message: string) => void;
+  isDark: boolean;
+}
+
+export function RecipeViewer({
+  recipe,
+  pantryItems,
+  fontOffset,
+  onFontOffsetChange,
+  onSelectCuisine,
+  onEditRecipe,
+  onNotify,
+  isDark,
+}: RecipeViewerProps) {
+  const [checkedIngredients, setCheckedIngredients] = useLocalStorage<number[]>(
+    getCheckedIngredientsKey(recipe.slug),
+    [],
+    validateNumberArray
+  );
+
+  const [checkedSteps, setCheckedSteps] = useLocalStorage<number[]>(
+    getCheckedStepsKey(recipe.slug),
+    [],
+    validateNumberArray
+  );
+
+  const wakeLock = useWakeLock();
+
+  const checkedIngSet = useMemo(() => new Set(checkedIngredients), [checkedIngredients]);
+  const checkedStepSet = useMemo(() => new Set(checkedSteps), [checkedSteps]);
+
+  const toggleIngredient = (idx: number) => {
+    setCheckedIngredients((prev = []) =>
+      prev.includes(idx) ? prev.filter((i) => i !== idx) : [...prev, idx]
+    );
+  };
+
+  const toggleStep = (stepNumber: number) => {
+    setCheckedSteps((prev = []) =>
+      prev.includes(stepNumber) ? prev.filter((s) => s !== stepNumber) : [...prev, stepNumber]
+    );
+  };
+
+  const handleCopyShoppingList = async () => {
+    const unchecked = recipe.ingredients.filter((_, idx) => !checkedIngSet.has(idx));
+    const listToCopy = unchecked.length > 0 ? unchecked : recipe.ingredients;
+    const text = `${recipe.title} — lista zakupów:\n${listToCopy.map((i) => `- ${i.raw}`).join('\n')}`;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      onNotify(
+        unchecked.length > 0 && unchecked.length < recipe.ingredients.length
+          ? `Skopiowano ${unchecked.length} brakujących składników`
+          : 'Skopiowano listę składników do schowka'
+      );
+    } catch {
+      onNotify('Nie udało się skopiować do schowka');
+    }
+  };
+
+  const textSizePx = 16 + fontOffset;
+
+  return (
+    <article className="space-y-6 pb-12">
+      {/* Recipe Header */}
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onSelectCuisine(cuisineToSlug(recipe.cuisine))}
+            className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition-colors cursor-pointer"
+          >
+            {recipe.cuisine}
+          </button>
+          {recipe.prepTime && (
+            <span className={`inline-flex items-center gap-1 text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+              <ClockIcon className="w-3.5 h-3.5" />
+              Przygot.: {recipe.prepTime}
+            </span>
+          )}
+          {recipe.cookTime && (
+            <span className={`inline-flex items-center gap-1 text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+              <ClockIcon className="w-3.5 h-3.5" />
+              Gotowanie: {recipe.cookTime}
+            </span>
+          )}
+          {recipe.servings && (
+            <span className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+              Porcje: {recipe.servings}
+            </span>
+          )}
+        </div>
+
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+          {recipe.title}
+        </h1>
+
+        {recipe.source && (
+          <div className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
+            <span>Źródło: </span>
+            {/^https?:\/\//i.test(recipe.source) ? (
+              <a
+                href={recipe.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-amber-500/60 hover:text-amber-500 break-all"
+              >
+                {(() => {
+                  try {
+                    return new URL(recipe.source).hostname.replace(/^www\./, '');
+                  } catch {
+                    return recipe.source;
+                  }
+                })()}
+              </a>
+            ) : (
+              <span>{recipe.source}</span>
+            )}
+          </div>
+        )}
+
+        {recipe.tags.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {recipe.tags.map((tag) => (
+              <span
+                key={tag}
+                className={`text-xs px-2.5 py-0.5 rounded-md ${
+                  isDark
+                    ? 'bg-neutral-900 text-neutral-400 border border-neutral-800'
+                    : 'bg-neutral-100 text-neutral-600 border border-neutral-200'
+                }`}
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Kitchen toolbar: Edit, Export .txt, Wake Lock & Font Size */}
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => onEditRecipe(recipe)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              isDark
+                ? 'bg-neutral-900 border-neutral-800 text-neutral-200 hover:border-amber-500/60'
+                : 'bg-white border-neutral-200 text-neutral-800 hover:border-amber-500'
+            }`}
+          >
+            <EditIcon className="w-4 h-4 text-amber-500" />
+            <span>Edytuj</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              downloadRecipeJson(recipe);
+              onNotify(`Pobrano ${recipe.slug}.json`);
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              isDark
+                ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-700'
+                : 'bg-white border-neutral-200 text-neutral-700 hover:border-neutral-300'
+            }`}
+          >
+            <DownloadIcon className="w-4 h-4" />
+            <span>Pobierz .json</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(buildRecipeJson(recipe));
+                onNotify(`Skopiowano ${recipe.slug}.json do schowka`);
+              } catch {
+                onNotify('Nie udało się skopiować do schowka');
+              }
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              isDark
+                ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-700'
+                : 'bg-white border-neutral-200 text-neutral-700 hover:border-neutral-300'
+            }`}
+          >
+            <CopyIcon className="w-4 h-4" />
+            <span>Kopiuj .json</span>
+          </button>
+
+          {wakeLock.isSupported && (
+            <button
+              type="button"
+              onClick={wakeLock.toggle}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                wakeLock.isActive
+                  ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                  : isDark
+                    ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-700'
+                    : 'bg-white border-neutral-200 text-neutral-700 hover:border-neutral-300'
+              }`}
+            >
+              <ScreenLockIcon className="w-4 h-4" />
+              <span>{wakeLock.isActive ? 'Ekran aktywny' : 'Nie wygaszaj ekranu'}</span>
+            </button>
+          )}
+
+          <div
+            className={`inline-flex items-center rounded-xl border overflow-hidden ${
+              isDark ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => onFontOffsetChange(-2)}
+              aria-label="Zmniejsz czcionkę"
+              className={`px-3 py-2 text-xs font-bold cursor-pointer ${
+                isDark ? 'hover:bg-neutral-800' : 'hover:bg-neutral-100'
+              }`}
+            >
+              A-
+            </button>
+            <span className={`px-2 text-xs ${isDark ? 'text-neutral-500' : 'text-neutral-400'}`}>
+              {textSizePx}px
+            </span>
+            <button
+              type="button"
+              onClick={() => onFontOffsetChange(2)}
+              aria-label="Powiększ czcionkę"
+              className={`px-3 py-2 text-xs font-bold cursor-pointer ${
+                isDark ? 'hover:bg-neutral-800' : 'hover:bg-neutral-100'
+              }`}
+            >
+              A+
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Ingredients Checklist */}
+      <section
+        aria-label="Składniki"
+        className={`rounded-2xl border p-4 sm:p-5 space-y-3 ${
+          isDark
+            ? 'bg-neutral-900/60 border-neutral-800'
+            : 'bg-white border-neutral-200 shadow-sm'
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold">Składniki</h2>
+            <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+              Odhaczono {checkedIngredients.length} z {recipe.ingredients.length} (lista zakupów)
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyShoppingList}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+                isDark
+                  ? 'bg-neutral-950 border-neutral-800 text-neutral-300 hover:border-neutral-700'
+                  : 'bg-neutral-50 border-neutral-200 text-neutral-700 hover:border-neutral-300'
+              }`}
+            >
+              <CopyIcon className="w-3.5 h-3.5" />
+              <span>Kopiuj listę</span>
+            </button>
+            {checkedIngredients.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setCheckedIngredients([])}
+                className={`px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                  isDark
+                    ? 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                    : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100'
+                }`}
+              >
+                Odznacz
+              </button>
+            )}
+          </div>
+        </div>
+
+        <ul className="divide-y divide-neutral-800/30">
+          {recipe.ingredients.map((ing, idx) => {
+            const isChecked = checkedIngSet.has(idx);
+            const prevGroup = idx > 0 ? recipe.ingredients[idx - 1].group : undefined;
+            const showGroup = ing.group && ing.group !== prevGroup;
+            const inPantry =
+              pantryItems.length > 0 &&
+              pantryItems.some((p) =>
+                ing.tokens.some((t) => t.includes(p.toLowerCase().slice(0, 4)))
+              );
+
+            return (
+              <li key={`${idx}-${ing.raw}`}>
+                {showGroup && (
+                  <div className="pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-amber-400">
+                    {ing.group}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => toggleIngredient(idx)}
+                  className="w-full min-h-[44px] py-2.5 px-1 flex items-center gap-3 text-left cursor-pointer group"
+                >
+                  <span
+                    className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                      isChecked
+                        ? 'bg-amber-500 border-amber-500 text-neutral-950'
+                        : isDark
+                          ? 'border-neutral-700 bg-neutral-950 group-hover:border-amber-500/60'
+                          : 'border-neutral-300 bg-neutral-50 group-hover:border-amber-500'
+                    }`}
+                  >
+                    {isChecked && <CheckIcon className="w-4 h-4" />}
+                  </span>
+                  <span
+                    style={{ fontSize: `${textSizePx}px` }}
+                    className={`flex-1 leading-snug transition-opacity ${
+                      isChecked ? 'line-through opacity-45' : ''
+                    }`}
+                  >
+                    {ing.raw}
+                  </span>
+                  {inPantry && !isChecked && (
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
+                      Masz
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Step-by-step preparation */}
+      <section
+        aria-label="Przygotowanie krok po kroku"
+        className={`rounded-2xl border p-4 sm:p-5 space-y-4 ${
+          isDark
+            ? 'bg-neutral-900/60 border-neutral-800'
+            : 'bg-white border-neutral-200 shadow-sm'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold">Przygotowanie</h2>
+            <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+              Dotknij kroku, aby oznaczyć postęp ({checkedSteps.length}/{recipe.steps.length})
+            </p>
+          </div>
+          {checkedSteps.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setCheckedSteps([])}
+              className={`px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                isDark
+                  ? 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                  : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100'
+              }`}
+            >
+              Resetuj kroki
+            </button>
+          )}
+        </div>
+
+        <ol className="space-y-3">
+          {recipe.steps.map((step) => {
+            const isDone = checkedStepSet.has(step.index);
+            return (
+              <li key={step.index}>
+                <button
+                  type="button"
+                  onClick={() => toggleStep(step.index)}
+                  className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3.5 cursor-pointer ${
+                    isDone
+                      ? isDark
+                        ? 'bg-neutral-950/60 border-neutral-800/60 opacity-55'
+                        : 'bg-neutral-50 border-neutral-200 opacity-60'
+                      : isDark
+                        ? 'bg-neutral-950/80 border-neutral-800 hover:border-amber-500/40'
+                        : 'bg-neutral-50/70 border-neutral-200 hover:border-amber-500'
+                  }`}
+                >
+                  <span
+                    className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+                      isDone
+                        ? 'bg-emerald-500 text-neutral-950'
+                        : 'bg-amber-500 text-neutral-950'
+                    }`}
+                  >
+                    {isDone ? <CheckIcon className="w-4 h-4" /> : step.index}
+                  </span>
+                  <span
+                    style={{ fontSize: `${textSizePx}px` }}
+                    className={`leading-relaxed flex-1 ${isDone ? 'line-through' : ''}`}
+                  >
+                    {step.text}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {/* Notes */}
+      {recipe.notes.length > 0 && (
+        <section
+          className={`rounded-2xl border p-4 sm:p-5 space-y-2 ${
+            isDark
+              ? 'bg-neutral-900/40 border-neutral-800 text-neutral-300'
+              : 'bg-amber-50/60 border-amber-200 text-neutral-800'
+          }`}
+        >
+          <h2 className="text-sm font-bold uppercase tracking-wider text-amber-400">
+            Wskazówki
+          </h2>
+          <ul className="list-disc pl-5 space-y-1 text-sm">
+            {recipe.notes.map((note, idx) => (
+              <li key={idx}>{note}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  );
+}

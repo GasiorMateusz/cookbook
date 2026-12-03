@@ -1,0 +1,28 @@
+{
+  "title": "Zupa pomidorowa z ziemniakami i makaronem",
+  "cuisine": "Polska",
+  "prepTime": "15 min",
+  "cookTime": "30 min",
+  "servings": "4 porcje",
+  "tags": [
+    "zupa",
+    "obiad",
+    "klasyk"
+  ],
+  "ingredients": [
+    "500 g pomidorów (lub passaty pomidorowej)",
+    "300 g ziemniaków",
+    "100 g drobnego makaronu",
+    "2 ząbki czosnku",
+    "1 cebula",
+    "1 łyżka masła",
+    "1 l bulionu warzywnego lub wody",
+    "sól i pieprz do smaku"
+  ],
+  "steps": [
+    "Cebulę i czosnek drobno posiekaj i zeszklij w garnku na maśle.",
+    "Dodaj pokrojone w kostkę ziemniaki oraz bulion, gotuj przez 15 minut.",
+    "Wlej pomidory (lub passatę) i gotuj kolejne 10 minut.",
+    "Dodaj makaron i gotuj do miękkości, na koniec dopraw solą i pieprzem."
+  ]
+}
