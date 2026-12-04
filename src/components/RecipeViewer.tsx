@@ -7,7 +7,17 @@ import {
   validateNumberArray,
 } from '../hooks/useLocalStorage';
 import { useWakeLock } from '../hooks/useWakeLock';
-import { CheckIcon, CopyIcon, ClockIcon, ScreenLockIcon, EditIcon, DownloadIcon } from './Icons';
+import {
+  CheckIcon,
+  CopyIcon,
+  ClockIcon,
+  ScreenLockIcon,
+  EditIcon,
+  DownloadIcon,
+  MinusIcon,
+  PlusIcon,
+  ShoppingBasketIcon,
+} from './Icons';
 import { cuisineToSlug } from '../lib/search';
 import { buildRecipeJson, downloadRecipeJson } from '../lib/recipeExport';
 
@@ -15,6 +25,8 @@ interface RecipeViewerProps {
   recipe: ParsedRecipe;
   pantryItems: string[];
   fontOffset: number;
+  shoppingCount: number;
+  onUpdateShoppingCount: (delta: number) => void;
   onFontOffsetChange: (delta: number) => void;
   onSelectCuisine: (cuisineSlug: string) => void;
   onEditRecipe: (recipe: ParsedRecipe) => void;
@@ -26,6 +38,8 @@ export function RecipeViewer({
   recipe,
   pantryItems,
   fontOffset,
+  shoppingCount,
+  onUpdateShoppingCount,
   onFontOffsetChange,
   onSelectCuisine,
   onEditRecipe,
@@ -156,8 +170,54 @@ export function RecipeViewer({
           </div>
         )}
 
-        {/* Kitchen toolbar: Edit, Export .txt, Wake Lock & Font Size */}
+        {/* Kitchen toolbar: Shopping list, Edit, Export .txt, Wake Lock & Font Size */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
+          {shoppingCount > 0 ? (
+            <div
+              key="shopping-stepper"
+              className={`inline-flex items-center rounded-xl border text-xs font-semibold ${
+                isDark
+                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                  : 'bg-amber-50 border-amber-300 text-amber-900'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => onUpdateShoppingCount(-1)}
+                aria-label="Zmniejsz ilość na liście zakupów"
+                className="p-2 hover:bg-amber-500/20 rounded-l-xl transition-colors cursor-pointer"
+              >
+                <MinusIcon className="w-3.5 h-3.5" />
+              </button>
+              <span className="inline-flex items-center gap-1 px-2 tabular-nums">
+                <ShoppingBasketIcon className="w-3.5 h-3.5" />
+                {shoppingCount}×
+              </span>
+              <button
+                type="button"
+                onClick={() => onUpdateShoppingCount(1)}
+                aria-label="Zwiększ ilość na liście zakupów"
+                className="p-2 hover:bg-amber-500/20 rounded-r-xl transition-colors cursor-pointer"
+              >
+                <PlusIcon className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <button
+              key="shopping-add"
+              type="button"
+              onClick={() => onUpdateShoppingCount(1)}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                isDark
+                  ? 'bg-neutral-900 border-neutral-800 text-neutral-200 hover:border-amber-500/60'
+                  : 'bg-white border-neutral-200 text-neutral-800 hover:border-amber-500'
+              }`}
+            >
+              <ShoppingBasketIcon className="w-4 h-4 text-amber-500" />
+              <span>Do listy</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => onEditRecipe(recipe)}

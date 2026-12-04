@@ -11,7 +11,10 @@ export async function runRecipeExportTests(runner: TestRunner) {
         title: 'Żurek domowy',
         cuisine: 'Polska',
         tags: ['zupa', 'wielkanoc'],
-        ingredients: ['500 ml zakwasu', '2 ząbki czosnku'],
+        ingredients: [
+          { name: 'zakwas', quantity: 500, unit: 'ml' },
+          { name: 'czosnek', quantity: 2, unit: 'ząbek' },
+        ],
         steps: ['Zagotuj bulion.', 'Wlej zakwas.'],
       }),
       'zurek-domowy'
@@ -22,7 +25,10 @@ export async function runRecipeExportTests(runner: TestRunner) {
     assert.strictEqual(obj.title, 'Żurek domowy');
     assert.strictEqual(obj.cuisine, 'Polska');
     assert.deepStrictEqual(obj.tags, ['zupa', 'wielkanoc']);
-    assert.deepStrictEqual(obj.ingredients, ['500 ml zakwasu', '2 ząbki czosnku']);
+    assert.deepStrictEqual(obj.ingredients, [
+      { name: 'zakwas', quantity: 500, unit: 'ml' },
+      { name: 'czosnek', quantity: 2, unit: 'ząbek' },
+    ]);
     assert.deepStrictEqual(obj.steps, ['Zagotuj bulion.', 'Wlej zakwas.']);
   });
 

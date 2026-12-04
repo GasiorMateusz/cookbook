@@ -13,7 +13,12 @@ export function buildRecipeJson(recipe: ParsedRecipe): string {
     cookTime: recipe.cookTime,
     servings: recipe.servings,
     source: recipe.source,
-    ingredients: recipe.ingredients.map((i) => i.raw),
+    ingredients: recipe.ingredients.map((i) => ({
+      name: i.name,
+      ...(i.quantity != null ? { quantity: i.quantity } : {}),
+      ...(i.unit ? { unit: i.unit } : {}),
+      ...(i.note ? { note: i.note } : {}),
+    })),
     steps: recipe.steps.map((s) => s.text),
     notes: recipe.notes,
   });

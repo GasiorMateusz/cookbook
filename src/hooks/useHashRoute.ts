@@ -16,6 +16,10 @@ export function parseHashRoute(hash: string): Route {
 
   const keyword = segments[0].toLowerCase();
 
+  if (keyword === 'shopping' && segments.length === 1) {
+    return { type: 'shopping' };
+  }
+
   if ((keyword === 'recipe' || keyword === 'cuisine') && segments.length === 2 && segments[1]) {
     let slug = segments[1];
     try {
@@ -32,7 +36,7 @@ export function parseHashRoute(hash: string): Route {
 export function areRoutesEqual(a: Route, b: Route): boolean {
   if (a === b) return true;
   if (a.type !== b.type) return false;
-  if (a.type === 'catalog') return true;
+  if (a.type === 'catalog' || a.type === 'shopping') return true;
   if (a.type === 'not-found') return a.path === (b as typeof a).path;
   return a.slug === (b as typeof a).slug;
 }

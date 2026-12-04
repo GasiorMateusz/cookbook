@@ -10,12 +10,38 @@
     "wegetariańskie"
   ],
   "ingredients": [
-    "250 g makaronu spaghetti",
-    "400 g pomidorów krojonych (lub świeżych)",
-    "3 ząbki czosnku",
-    "2 łyżki oliwy z oliwek",
-    "garść świeżej bazylii",
-    "sól i pieprz do smaku"
+    {
+      "name": "makaron",
+      "quantity": 250,
+      "unit": "g",
+      "note": "spaghetti"
+    },
+    {
+      "name": "pomidor",
+      "quantity": 400,
+      "unit": "g",
+      "note": "krojonych lub świeżych"
+    },
+    {
+      "name": "czosnek",
+      "quantity": 3,
+      "unit": "ząbek"
+    },
+    {
+      "name": "oliwa z oliwek",
+      "quantity": 2,
+      "unit": "łyżka"
+    },
+    {
+      "name": "bazylia",
+      "quantity": 1,
+      "unit": "garść",
+      "note": "świeża"
+    },
+    {
+      "name": "sól i pieprz",
+      "note": "do smaku"
+    }
   ],
   "steps": [
     "Zagotuj osoloną wodę i ugotuj makaron al dente według instrukcji na opakowaniu.",

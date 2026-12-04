@@ -36,6 +36,8 @@ export async function runJsonLdParserTests(runner: TestRunner) {
     assert.strictEqual(recipe.prepTime, '15 min');
     assert.strictEqual(recipe.cookTime, '20 min');
     assert.strictEqual(recipe.ingredients.length, 3);
+    assert.strictEqual(recipe.ingredients[0].quantity, 1);
+    assert.strictEqual(recipe.ingredients[0].unit, 'kg');
     assert.strictEqual(recipe.steps.length, 2);
   });
 
@@ -66,7 +68,7 @@ Przygotowanie:
       cuisine: 'Polska',
       source: 'https://example.com/krem-z-pomidorow',
       tags: ['zupa'],
-      ingredients: ['500 g pomidorów'],
+      ingredients: [{ name: 'pomidor', quantity: 500, unit: 'g' }],
       steps: ['Zblenduj pomidory.'],
     }) + '\n```';
 

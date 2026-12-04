@@ -1,10 +1,14 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
+import type { ShoppingPlanItem } from '../types';
+
 export const STORAGE_KEYS = {
   THEME: 'cookbook_theme',
   FAVORITES: 'cookbook_favorites',
   CUSTOM_RECIPES: 'cookbook_custom_recipes',
   PANTRY: 'cookbook_pantry',
+  SHOPPING_PLAN: 'cookbook_shopping_plan',
+  SHOPPING_CHECKED: 'cookbook_shopping_checked',
   CHECKED_INGREDIENTS_PREFIX: 'cookbook_checked_ing_',
   CHECKED_STEPS_PREFIX: 'cookbook_checked_steps_',
   FONT_OFFSET: 'cookbook_font_offset',
@@ -95,6 +99,26 @@ export function validateFontOffset(val: unknown): number {
   return Math.max(-4, Math.min(8, Math.round(val)));
 }
 
+export function validateShoppingPlan(val: unknown): ShoppingPlanItem[] {
+  if (!Array.isArray(val)) return [];
+  const bySlug = new Map<string, number>();
+  for (const item of val) {
+    if (
+      item &&
+      typeof item === 'object' &&
+      typeof (item as ShoppingPlanItem).slug === 'string' &&
+      (item as ShoppingPlanItem).slug.trim().length > 0 &&
+      typeof (item as ShoppingPlanItem).count === 'number' &&
+      Number.isInteger((item as ShoppingPlanItem).count) &&
+      (item as ShoppingPlanItem).count >= 1
+    ) {
+      const slug = (item as ShoppingPlanItem).slug.trim();
+      bySlug.set(slug, Math.min(99, (bySlug.get(slug) ?? 0) + (item as ShoppingPlanItem).count));
+    }
+  }
+  return Array.from(bySlug.entries()).map(([slug, count]) => ({ slug, count }));
+}
+
 export interface CustomRecipeRecord {
   slug: string;
   title: string;
@@ -143,8 +167,13 @@ export function useLocalStorage<T>(
     readStorage<T>(key, defaultValue, validator)
   );
 
+  const valueRef = useRef(storedValue);
+  valueRef.current = storedValue;
+
   useEffect(() => {
-    setStoredValue(readStorage<T>(key, defaultRef.current, validatorRef.current));
+    const fresh = readStorage<T>(key, defaultRef.current, validatorRef.current);
+    valueRef.current = fresh;
+    setStoredValue(fresh);
   }, [key]);
 
   useEffect(() => {
@@ -177,12 +206,11 @@ export function useLocalStorage<T>(
 
   const setValue = useCallback(
     (value: T | ((prev: T) => T)) => {
-      setStoredValue((prev) => {
-        const nextRaw = value instanceof Function ? value(prev) : value;
-        const nextVal = validatorRef.current ? validatorRef.current(nextRaw) : nextRaw;
-        writeStorage(key, nextVal);
-        return nextVal;
-      });
+      const nextRaw = value instanceof Function ? value(valueRef.current) : value;
+      const nextVal = validatorRef.current ? validatorRef.current(nextRaw) : nextRaw;
+      valueRef.current = nextVal;
+      setStoredValue(nextVal);
+      writeStorage(key, nextVal);
     },
     [key]
   );

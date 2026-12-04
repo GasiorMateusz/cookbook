@@ -1,5 +1,10 @@
-import type { IngredientItem, ParsedRecipe, RecipeStep } from '../types';
+import type { IngredientItem, ParsedRecipe, RecipeStep, StructuredIngredient } from '../types';
 import { normalizeIngredientName } from './ingredientMatch';
+import {
+  formatStructuredIngredient,
+  parseIngredientLine,
+  toCleanStructuredIngredient,
+} from './ingredientSchema';
 
 export interface RecipeJsonRecord {
   title: string;
@@ -9,7 +14,7 @@ export interface RecipeJsonRecord {
   servings?: string;
   source?: string;
   tags?: string[];
-  ingredients: string[];
+  ingredients: StructuredIngredient[];
   steps: string[];
   notes?: string[];
 }
@@ -99,14 +104,42 @@ function detectSectionHeader(line: string): ActiveSection | null {
   return null;
 }
 
-function buildIngredients(rawIngredients: string[]): IngredientItem[] {
-  return rawIngredients
-    .map((r) => r.trim())
-    .filter(Boolean)
-    .map((raw) => {
-      const { normalized, tokens } = normalizeIngredientName(raw);
-      return { raw, normalized, tokens };
+function toIngredientItem(input: unknown, group?: string): IngredientItem | null {
+  let structured: StructuredIngredient | null = null;
+
+  if (typeof input === 'string') {
+    const cleaned = input.trim();
+    if (!cleaned) return null;
+    structured = parseIngredientLine(cleaned);
+  } else if (input && typeof input === 'object') {
+    const obj = input as Partial<StructuredIngredient>;
+    const name = typeof obj.name === 'string' ? obj.name.trim() : '';
+    if (!name) return null;
+    structured = toCleanStructuredIngredient({
+      name,
+      quantity: typeof obj.quantity === 'number' ? obj.quantity : undefined,
+      unit: typeof obj.unit === 'string' ? obj.unit : undefined,
+      note: typeof obj.note === 'string' ? obj.note : undefined,
     });
+  }
+
+  if (!structured || !structured.name) return null;
+
+  const raw = formatStructuredIngredient(structured);
+  const { normalized, tokens } = normalizeIngredientName(structured.name);
+  return {
+    ...structured,
+    raw,
+    ...(group ? { group } : {}),
+    normalized,
+    tokens,
+  };
+}
+
+function buildIngredients(rawIngredients: unknown[]): IngredientItem[] {
+  return rawIngredients
+    .map((item) => toIngredientItem(item))
+    .filter((item): item is IngredientItem => item !== null);
 }
 
 function buildSteps(rawSteps: string[]): RecipeStep[] {
@@ -147,7 +180,7 @@ export function parseRecipeJson(data: unknown, slug: string, rawText?: string): 
     : [];
 
   const ingredients = Array.isArray(rec.ingredients)
-    ? buildIngredients(rec.ingredients.map((i) => String(i)))
+    ? buildIngredients(rec.ingredients)
     : [];
 
   const steps = Array.isArray(rec.steps)
@@ -246,13 +279,8 @@ export function parseRecipe(rawText: string, slug: string): ParsedRecipe {
     if (currentSection === 'ingredients') {
       const cleaned = line.replace(/^[-*•]\s+/, '').trim();
       if (!cleaned) continue;
-      const { normalized, tokens } = normalizeIngredientName(cleaned);
-      ingredients.push({
-        raw: cleaned,
-        group: currentGroup,
-        normalized,
-        tokens,
-      });
+      const item = toIngredientItem(cleaned, currentGroup);
+      if (item) ingredients.push(item);
     } else if (currentSection === 'steps') {
       const cleaned = line.replace(/^(\d+[.)]\s+|[-*•]\s+)/, '').trim();
       if (!cleaned) continue;
@@ -294,10 +322,18 @@ export function formatRecipeFile(recipe: {
   cookTime?: string;
   servings?: string;
   source?: string;
-  ingredients: string[];
+  ingredients: Array<StructuredIngredient | string>;
   steps: string[];
   notes?: string[];
 }): string {
+  const structuredIngredients = recipe.ingredients
+    .map((ing) =>
+      typeof ing === 'string'
+        ? parseIngredientLine(ing)
+        : toCleanStructuredIngredient(ing)
+    )
+    .filter((ing) => ing.name.length > 0);
+
   const payload: RecipeJsonRecord = {
     title: recipe.title,
     cuisine: recipe.cuisine || 'Inna',
@@ -306,7 +342,7 @@ export function formatRecipeFile(recipe: {
     ...(recipe.servings ? { servings: recipe.servings } : {}),
     ...(recipe.source ? { source: sanitizeSourceUrl(recipe.source) } : {}),
     tags: recipe.tags ?? [],
-    ingredients: recipe.ingredients,
+    ingredients: structuredIngredients,
     steps: recipe.steps,
     ...(recipe.notes && recipe.notes.length > 0 ? { notes: recipe.notes } : {}),
   };

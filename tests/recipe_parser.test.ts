@@ -55,7 +55,10 @@ Sos:
       title: 'Testowe danie',
       cuisine: 'Polska',
       tags: ['obiad'],
-      ingredients: ['200 g ziemniaków', '1 ząbek czosnku'],
+      ingredients: [
+        { name: 'ziemniak', quantity: 200, unit: 'g' },
+        { name: 'czosnek', quantity: 1, unit: 'ząbek' },
+      ],
       steps: ['Obierz ziemniaki.', 'Upiecz z czosnkiem.'],
       notes: ['Podawaj na ciepło.'],
     });
@@ -63,10 +66,17 @@ Sos:
     const jsonObj = JSON.parse(formatted);
     assert.strictEqual(jsonObj.title, 'Testowe danie');
     assert.deepStrictEqual(jsonObj.tags, ['obiad']);
+    assert.deepStrictEqual(jsonObj.ingredients, [
+      { name: 'ziemniak', quantity: 200, unit: 'g' },
+      { name: 'czosnek', quantity: 1, unit: 'ząbek' },
+    ]);
 
     const reparsed = parseRecipe(formatted, 'testowe-danie');
     assert.strictEqual(reparsed.title, 'Testowe danie');
     assert.strictEqual(reparsed.ingredients.length, 2);
+    assert.strictEqual(reparsed.ingredients[0].quantity, 200);
+    assert.strictEqual(reparsed.ingredients[0].unit, 'g');
+    assert.strictEqual(reparsed.ingredients[0].name, 'ziemniak');
     assert.strictEqual(reparsed.steps.length, 2);
     assert.strictEqual(reparsed.notes.length, 1);
   });

@@ -1,8 +1,9 @@
 import { useEffect, useState, useMemo } from 'react';
-import type { IngredientMatchFilter, ParsedRecipe } from './types';
+import type { IngredientMatchFilter, ParsedRecipe, ShoppingPlanItem } from './types';
 import { loadAllRecipes, parseRecipe } from './lib/recipeParser';
 import { RecipeList } from './components/RecipeList';
 import { RecipeViewer } from './components/RecipeViewer';
+import { ShoppingListView } from './components/ShoppingListView';
 import {
   UtensilsIcon,
   SunIcon,
@@ -12,6 +13,7 @@ import {
   WifiOffIcon,
   PlusIcon,
   DownloadIcon,
+  ShoppingBasketIcon,
 } from './components/Icons';
 import { Toast } from './components/Toast';
 import { RecipeEditorModal } from './components/RecipeEditorModal';
@@ -25,6 +27,7 @@ import {
   validateStringArray,
   validateFontOffset,
   validateCustomRecipes,
+  validateShoppingPlan,
   type CustomRecipeRecord,
 } from './hooks/useLocalStorage';
 
@@ -86,6 +89,16 @@ export default function App() {
     STORAGE_KEYS.FONT_OFFSET,
     0,
     validateFontOffset
+  );
+  const [shoppingPlan, setShoppingPlan] = useLocalStorage<ShoppingPlanItem[]>(
+    STORAGE_KEYS.SHOPPING_PLAN,
+    [],
+    validateShoppingPlan
+  );
+  const [checkedShoppingKeys, setCheckedShoppingKeys] = useLocalStorage<string[]>(
+    STORAGE_KEYS.SHOPPING_CHECKED,
+    [],
+    validateStringArray
   );
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -168,6 +181,32 @@ export default function App() {
     }
   };
 
+  const handleUpdateShoppingCount = (slug: string, delta: number) => {
+    setShoppingPlan((prev = []) => {
+      const existing = prev.find((item) => item.slug === slug);
+      if (!existing) {
+        return delta > 0 ? [...prev, { slug, count: delta }] : prev;
+      }
+      const nextCount = existing.count + delta;
+      if (nextCount <= 0) {
+        return prev.filter((item) => item.slug !== slug);
+      }
+      return prev.map((item) => (item.slug === slug ? { ...item, count: nextCount } : item));
+    });
+  };
+
+  const handleClearShoppingPlan = () => {
+    setShoppingPlan([]);
+    setCheckedShoppingKeys([]);
+    setToast({ message: 'Wyczyszczono listę zakupów', autoCloseMs: 3000 });
+  };
+
+  const handleToggleShoppingChecked = (key: string) => {
+    setCheckedShoppingKeys((prev = []) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+    );
+  };
+
   const availableTags = useMemo(() => extractCatalogTags(recipes), [recipes]);
   const existingSlugs = useMemo(() => new Set(recipes.map((r) => r.slug)), [recipes]);
 
@@ -227,7 +266,9 @@ export default function App() {
             >
               {route.type === 'cuisine'
                 ? `Kuchnia: ${cuisineFilterRecipes[0]?.cuisine ?? route.slug}`
-                : 'Przepisy'}
+                : route.type === 'shopping'
+                  ? 'Lista zakupów'
+                  : 'Przepisy'}
             </button>
 
             {!isOnline && (
@@ -258,6 +299,27 @@ export default function App() {
                 <StarIcon className="w-5 h-5" filled={favorites.includes(activeRecipe.slug)} />
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => navigate(route.type === 'shopping' ? '#/' : '#/shopping')}
+              aria-label="Lista zakupów i wybrane przepisy"
+              title="Lista zakupów i wybrane przepisy"
+              className={`relative p-2.5 rounded-xl transition-colors cursor-pointer ${
+                route.type === 'shopping'
+                  ? 'bg-amber-500/15 text-amber-500'
+                  : isDark
+                    ? 'text-neutral-300 hover:bg-neutral-800'
+                    : 'text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              <ShoppingBasketIcon className="w-5 h-5" />
+              {shoppingPlan.length > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-neutral-950 text-[10px] font-bold flex items-center justify-center">
+                  {shoppingPlan.length}
+                </span>
+              )}
+            </button>
 
             <button
               type="button"
@@ -315,6 +377,8 @@ export default function App() {
               recipe={activeRecipe}
               pantryItems={pantryItems}
               fontOffset={fontOffset}
+              shoppingCount={shoppingPlan.find((s) => s.slug === activeRecipe.slug)?.count ?? 0}
+              onUpdateShoppingCount={(delta) => handleUpdateShoppingCount(activeRecipe.slug, delta)}
               onFontOffsetChange={(delta) => setFontOffset((prev = 0) => prev + delta)}
               onSelectCuisine={(slug) => navigate(`#/cuisine/${encodeURIComponent(slug)}`)}
               onEditRecipe={(r) => {
@@ -336,6 +400,21 @@ export default function App() {
               </button>
             </div>
           )
+        ) : route.type === 'shopping' ? (
+          <ShoppingListView
+            recipes={recipes}
+            plan={shoppingPlan}
+            checkedKeys={checkedShoppingKeys}
+            pantryItems={pantryItems}
+            onUpdateCount={handleUpdateShoppingCount}
+            onClearPlan={handleClearShoppingPlan}
+            onToggleChecked={handleToggleShoppingChecked}
+            onClearChecked={() => setCheckedShoppingKeys([])}
+            onSelectRecipe={(slug) => navigate(`#/recipe/${encodeURIComponent(slug)}`)}
+            onBrowseCatalog={() => navigate('#/')}
+            onNotify={(message) => setToast({ message, autoCloseMs: 3500 })}
+            isDark={isDark}
+          />
         ) : route.type === 'not-found' ? (
           <div className="text-center py-12 space-y-3">
             <p className="text-lg font-semibold">Nieznana ścieżka: {route.path}</p>
@@ -368,6 +447,8 @@ export default function App() {
             onMatchModeChange={setMatchMode}
             ignoreStaples={ignoreStaples}
             onToggleIgnoreStaples={() => setIgnoreStaples((v) => !v)}
+            shoppingPlan={shoppingPlan}
+            onUpdateShoppingCount={handleUpdateShoppingCount}
             onDeleteCustomRecipe={handleDeleteCustomRecipe}
             isDark={isDark}
           />

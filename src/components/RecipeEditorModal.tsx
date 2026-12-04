@@ -1,11 +1,35 @@
 import { useState, useEffect, useRef } from 'react';
-import type { ParsedRecipe } from '../types';
+import type { ParsedRecipe, StructuredIngredient } from '../types';
 import type { CustomRecipeRecord } from '../hooks/useLocalStorage';
 import { formatRecipeFile } from '../lib/recipeParser';
+import { CANONICAL_UNITS, toCleanStructuredIngredient } from '../lib/ingredientSchema';
 import { parsePastedRecipeText } from '../lib/jsonLdParser';
 import { normalizeSearchText } from '../lib/search';
 import { PlusIcon, TrashIcon, XIcon, CopyIcon, CheckIcon } from './Icons';
 import { AI_RECIPE_PROMPT } from '../lib/aiPrompt';
+
+interface IngredientFormRow {
+  quantity: string;
+  unit: string;
+  name: string;
+  note: string;
+}
+
+const EMPTY_INGREDIENT_ROW: IngredientFormRow = {
+  quantity: '',
+  unit: '',
+  name: '',
+  note: '',
+};
+
+function toFormRow(ing: StructuredIngredient): IngredientFormRow {
+  return {
+    quantity: ing.quantity != null ? String(ing.quantity) : '',
+    unit: ing.unit ?? '',
+    name: ing.name ?? '',
+    note: ing.note ?? '',
+  };
+}
 
 interface RecipeEditorModalProps {
   isOpen: boolean;
@@ -37,7 +61,7 @@ export function RecipeEditorModal({
   const [source, setSource] = useState('');
   const [tags, setTags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState('');
-  const [ingredients, setIngredients] = useState<string[]>(['']);
+  const [ingredients, setIngredients] = useState<IngredientFormRow[]>([{ ...EMPTY_INGREDIENT_ROW }]);
   const [steps, setSteps] = useState<string[]>(['']);
   const [pasteInput, setPasteInput] = useState('');
   const [promptCopied, setPromptCopied] = useState(false);
@@ -63,8 +87,8 @@ export function RecipeEditorModal({
       setTags(initialRecipe.tags);
       setIngredients(
         initialRecipe.ingredients.length > 0
-          ? initialRecipe.ingredients.map((i) => i.raw)
-          : ['']
+          ? initialRecipe.ingredients.map(toFormRow)
+          : [{ ...EMPTY_INGREDIENT_ROW }]
       );
       setSteps(
         initialRecipe.steps.length > 0
@@ -79,7 +103,7 @@ export function RecipeEditorModal({
       setServings('');
       setSource('');
       setTags([]);
-      setIngredients(['']);
+      setIngredients([{ ...EMPTY_INGREDIENT_ROW }]);
       setSteps(['']);
     }
   }, [isOpen, initialRecipe]);
@@ -108,7 +132,7 @@ export function RecipeEditorModal({
 
   const handleAddIngredient = (focusNew = true) => {
     setIngredients((prev) => {
-      const next = [...prev, ''];
+      const next = [...prev, { ...EMPTY_INGREDIENT_ROW }];
       if (focusNew) {
         setTimeout(() => {
           ingredientInputRefs.current[next.length - 1]?.focus();
@@ -148,7 +172,7 @@ export function RecipeEditorModal({
     if (parsed.source) setSource(parsed.source);
     if (parsed.tags.length > 0) setTags(parsed.tags);
     if (parsed.ingredients.length > 0) {
-      setIngredients(parsed.ingredients.map((i) => i.raw));
+      setIngredients(parsed.ingredients.map(toFormRow));
     }
     if (parsed.steps.length > 0) {
       setSteps(parsed.steps.map((s) => s.text));
@@ -160,7 +184,21 @@ export function RecipeEditorModal({
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanTitle = title.trim();
-    const cleanIngredients = ingredients.map((i) => i.trim()).filter(Boolean);
+    const cleanIngredients: StructuredIngredient[] = ingredients
+      .map((row) => {
+        const name = row.name.trim();
+        if (!name) return null;
+        const parsedQty = row.quantity.trim()
+          ? Number(row.quantity.trim().replace(',', '.'))
+          : undefined;
+        return toCleanStructuredIngredient({
+          name,
+          quantity: parsedQty !== undefined && Number.isFinite(parsedQty) && parsedQty > 0 ? parsedQty : undefined,
+          unit: row.unit.trim() || undefined,
+          note: row.note.trim() || undefined,
+        });
+      })
+      .filter((x): x is StructuredIngredient => x !== null);
     const cleanSteps = steps.map((s) => s.trim()).filter(Boolean);
 
     if (!cleanTitle) {
@@ -326,7 +364,7 @@ export function RecipeEditorModal({
                 setPasteInput(e.target.value);
                 setError(null);
               }}
-              placeholder={`{\n  "title": "Nazwa przepisu",\n  "cuisine": "Włoska",\n  "ingredients": ["400 g pomidorów"],\n  "steps": ["Ugotuj makaron."]\n}`}
+              placeholder={`{\n  "title": "Nazwa przepisu",\n  "cuisine": "Włoska",\n  "ingredients": [{ "name": "pomidor", "quantity": 400, "unit": "g", "note": "krojonych" }],\n  "steps": ["Ugotuj makaron."]\n}`}
               className={`${inputClass} font-mono text-xs`}
             />
             {error && <p className="text-sm text-rose-400">{error}</p>}
@@ -498,51 +536,119 @@ export function RecipeEditorModal({
                   <span>Dodaj składnik</span>
                 </button>
               </div>
-              <div className="space-y-2">
-                {ingredients.map((ing, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
-                    <input
-                      ref={(el) => {
-                        ingredientInputRefs.current[idx] = el;
-                      }}
-                      type="text"
-                      value={ing}
-                      onChange={(e) => {
-                        const val = e.target.value;
-                        setIngredients((prev) => prev.map((item, i) => (i === idx ? val : item)));
-                        setError(null);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          e.preventDefault();
-                          if (idx === ingredients.length - 1) {
-                            handleAddIngredient(true);
-                          } else {
-                            ingredientInputRefs.current[idx + 1]?.focus();
-                          }
-                        }
-                      }}
-                      placeholder={`Składnik ${idx + 1} (np. 400 g pomidorów)`}
-                      className={inputClass}
-                    />
-                    {ingredients.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setIngredients((prev) => prev.filter((_, i) => i !== idx))
-                        }
-                        aria-label={`Usuń składnik ${idx + 1}`}
-                        className={`p-3 rounded-xl border transition-colors shrink-0 cursor-pointer ${
+              <div className="space-y-2.5">
+                {ingredients.map((ing, idx) => {
+                  const hasCustomUnit =
+                    ing.unit.trim() !== '' &&
+                    !(CANONICAL_UNITS as readonly string[]).includes(ing.unit.trim());
+
+                  const updateField = (field: keyof IngredientFormRow, value: string) => {
+                    setIngredients((prev) =>
+                      prev.map((item, i) => (i === idx ? { ...item, [field]: value } : item))
+                    );
+                    setError(null);
+                  };
+
+                  return (
+                    <div
+                      key={idx}
+                      className={`p-2.5 rounded-xl border space-y-2 ${
+                        isDark ? 'bg-neutral-950/60 border-neutral-800' : 'bg-neutral-50/80 border-neutral-200'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="number"
+                          step="any"
+                          min="0"
+                          value={ing.quantity}
+                          onChange={(e) => updateField('quantity', e.target.value)}
+                          placeholder="Ilość"
+                          aria-label={`Ilość składnika ${idx + 1}`}
+                          className={`w-20 shrink-0 px-2.5 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
+                            isDark
+                              ? 'bg-neutral-950 border-neutral-800 text-neutral-100 placeholder-neutral-500'
+                              : 'bg-white border-neutral-300 text-neutral-900 placeholder-neutral-400'
+                          }`}
+                        />
+
+                        <select
+                          value={ing.unit}
+                          onChange={(e) => updateField('unit', e.target.value)}
+                          aria-label={`Jednostka składnika ${idx + 1}`}
+                          className={`w-28 shrink-0 px-2 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
+                            isDark
+                              ? 'bg-neutral-950 border-neutral-800 text-neutral-100'
+                              : 'bg-white border-neutral-300 text-neutral-900'
+                          }`}
+                        >
+                          <option value="">szt. / brak</option>
+                          {CANONICAL_UNITS.map((u) => (
+                            <option key={u} value={u}>
+                              {u}
+                            </option>
+                          ))}
+                          {hasCustomUnit && <option value={ing.unit}>{ing.unit}</option>}
+                        </select>
+
+                        <input
+                          ref={(el) => {
+                            ingredientInputRefs.current[idx] = el;
+                          }}
+                          type="text"
+                          value={ing.name}
+                          onChange={(e) => updateField('name', e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              if (idx === ingredients.length - 1) {
+                                handleAddIngredient(true);
+                              } else {
+                                ingredientInputRefs.current[idx + 1]?.focus();
+                              }
+                            }
+                          }}
+                          placeholder={`Składnik ${idx + 1} (np. pomidor)`}
+                          className={`flex-1 min-w-0 px-3 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
+                            isDark
+                              ? 'bg-neutral-950 border-neutral-800 text-neutral-100 placeholder-neutral-500'
+                              : 'bg-white border-neutral-300 text-neutral-900 placeholder-neutral-400'
+                          }`}
+                        />
+
+                        {ingredients.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setIngredients((prev) => prev.filter((_, i) => i !== idx))
+                            }
+                            aria-label={`Usuń składnik ${idx + 1}`}
+                            className={`p-2 rounded-lg border transition-colors shrink-0 cursor-pointer ${
+                              isDark
+                                ? 'border-neutral-800 text-neutral-400 hover:text-rose-400'
+                                : 'border-neutral-200 text-neutral-500 hover:text-rose-600'
+                            }`}
+                          >
+                            <TrashIcon className="w-4 h-4" />
+                          </button>
+                        )}
+                      </div>
+
+                      <input
+                        type="text"
+                        value={ing.note}
+                        onChange={(e) => updateField('note', e.target.value)}
+                        placeholder="Uwaga (opcjonalnie, np. krojone, do smaku)"
+                        aria-label={`Uwaga do składnika ${idx + 1}`}
+                        className={`w-full px-3 py-1.5 rounded-lg border text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
                           isDark
-                            ? 'border-neutral-800 text-neutral-400 hover:text-rose-400'
-                            : 'border-neutral-200 text-neutral-500 hover:text-rose-600'
+                            ? 'bg-neutral-950 border-neutral-800/80 text-neutral-300 placeholder-neutral-600'
+                            : 'bg-white border-neutral-200 text-neutral-700 placeholder-neutral-400'
                         }`}
-                      >
-                        <TrashIcon className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-                ))}
+                      />
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

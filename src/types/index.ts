@@ -2,10 +2,22 @@ export type Route =
   | { type: 'catalog' }
   | { type: 'recipe'; slug: string }
   | { type: 'cuisine'; slug: string }
+  | { type: 'shopping' }
   | { type: 'not-found'; path: string };
 
-export interface IngredientItem {
-  /** Original display line, e.g. "400 g pomidorów krojonych" */
+export interface StructuredIngredient {
+  /** Base ingredient name, e.g. "pomidor" */
+  name: string;
+  /** Numeric quantity, or null/undefined if unquantified */
+  quantity?: number | null;
+  /** Canonical unit (e.g. "g", "ml", "łyżka", "ząbek"), or null/undefined */
+  unit?: string | null;
+  /** Optional preparation or qualifier note, e.g. "krojonych" or "do smaku" */
+  note?: string;
+}
+
+export interface IngredientItem extends StructuredIngredient {
+  /** Formatted display line, e.g. "400 g pomidor (krojonych)" */
   raw: string;
   /** Optional group heading if ingredients are grouped, e.g. "Sos" */
   group?: string;
@@ -53,4 +65,28 @@ export interface IngredientMatchResult {
   missingCount: number;
   totalIngredients: number;
   matchRatio: number;
+}
+
+export interface ShoppingPlanItem {
+  slug: string;
+  count: number;
+}
+
+export interface AggregatedIngredient {
+  /** Unique stable key for checkbox state & React keys */
+  key: string;
+  /** Display name of the ingredient (e.g. "pomidor" or "sól i pieprz do smaku") */
+  name: string;
+  /** Summed numeric quantity, or null when unquantified */
+  quantity: number | null;
+  /** Normalized display unit (e.g. "g", "kg", "ml", "l", "łyżka", "ząbek"), or null */
+  unit: string | null;
+  /** Number of occurrences summed (useful for unquantified items like "sól do smaku") */
+  occurrences: number;
+  /** Titles of recipes contributing to this ingredient */
+  sources: string[];
+  /** Normalized canonical name for pantry matching */
+  normalized: string;
+  /** Canonical tokens for pantry matching */
+  tokens: string[];
 }

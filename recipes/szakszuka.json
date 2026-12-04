@@ -10,13 +10,39 @@
     "szybkie"
   ],
   "ingredients": [
-    "400 g pomidorów krojonych",
-    "4 jajka",
-    "2 ząbki czosnku",
-    "1 cebula",
-    "1 łyżka oliwy z oliwek",
-    "1 łyżeczka kminu rzymskiego",
-    "sól i pieprz do smaku"
+    {
+      "name": "pomidor",
+      "quantity": 400,
+      "unit": "g",
+      "note": "krojonych"
+    },
+    {
+      "name": "jajko",
+      "quantity": 4
+    },
+    {
+      "name": "czosnek",
+      "quantity": 2,
+      "unit": "ząbek"
+    },
+    {
+      "name": "cebula",
+      "quantity": 1
+    },
+    {
+      "name": "oliwa z oliwek",
+      "quantity": 1,
+      "unit": "łyżka"
+    },
+    {
+      "name": "kmin rzymski",
+      "quantity": 1,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "sól i pieprz",
+      "note": "do smaku"
+    }
   ],
   "steps": [
     "Na patelni rozgrzej oliwę i zeszklij posiekaną cebulę z czosnkiem.",

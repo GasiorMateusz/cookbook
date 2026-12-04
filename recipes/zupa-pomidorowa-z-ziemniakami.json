@@ -10,14 +10,47 @@
     "klasyk"
   ],
   "ingredients": [
-    "500 g pomidorów (lub passaty pomidorowej)",
-    "300 g ziemniaków",
-    "100 g drobnego makaronu",
-    "2 ząbki czosnku",
-    "1 cebula",
-    "1 łyżka masła",
-    "1 l bulionu warzywnego lub wody",
-    "sól i pieprz do smaku"
+    {
+      "name": "pomidor",
+      "quantity": 500,
+      "unit": "g",
+      "note": "lub passata pomidorowa"
+    },
+    {
+      "name": "ziemniak",
+      "quantity": 300,
+      "unit": "g"
+    },
+    {
+      "name": "makaron",
+      "quantity": 100,
+      "unit": "g",
+      "note": "drobny"
+    },
+    {
+      "name": "czosnek",
+      "quantity": 2,
+      "unit": "ząbek"
+    },
+    {
+      "name": "cebula",
+      "quantity": 1
+    },
+    {
+      "name": "masło",
+      "quantity": 1,
+      "unit": "łyżka"
+    },
+    {
+      "name": "bulion warzywny",
+      "quantity": 1,
+      "unit": "l",
+      "note": "lub woda"
+    },
+    {
+      "name": "sól i pieprz",
+      "note": "do smaku"
+    }
   ],
   "steps": [
     "Cebulę i czosnek drobno posiekaj i zeszklij w garnku na maśle.",

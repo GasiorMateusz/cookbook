@@ -13,9 +13,10 @@ export const AI_RECIPE_PROMPT = `Przeanalizuj przepis z podanego linku i wygener
   "source": "dokładny URL do źródła przepisu",
   "tags": ["obiad", "wegetariańskie", "szybkie"],
   "ingredients": [
-    "400 g pomidorów krojonych",
-    "2 ząbki czosnku",
-    "1 łyżka oliwy z oliwek"
+    { "name": "pomidor", "quantity": 400, "unit": "g", "note": "krojonych" },
+    { "name": "czosnek", "quantity": 2, "unit": "ząbek" },
+    { "name": "jajko", "quantity": 4 },
+    { "name": "sól i pieprz", "note": "do smaku" }
   ],
   "steps": [
     "Krótka, konkretna instrukcja pierwszego kroku bez numeru na początku.",
@@ -27,8 +28,12 @@ export const AI_RECIPE_PROMPT = `Przeanalizuj przepis z podanego linku i wygener
 }
 
 Zasady:
-- Używaj języka polskiego i jednostek metrycznych (g, ml, łyżki, łyżeczki, szt.).
-- Każdy składnik ma być osobnym elementem tablicy "ingredients" (ilość + nazwa).
+- Używaj języka polskiego.
+- Każdy element tablicy "ingredients" to obiekt z polami:
+  - "name" (wymagane): krótka, podstawowa nazwa składnika w mianowniku liczby pojedynczej (np. "pomidor", "ziemniak", "oliwa z oliwek", "makaron").
+  - "quantity" (opcjonalne, liczba): pomijaj przy składnikach typu "do smaku".
+  - "unit" (opcjonalne, tekst): używaj wyłącznie podstawowych jednostek: "g", "kg", "ml", "l", "łyżka", "łyżeczka", "ząbek", "szklanka", "puszka", "opakowanie", "garść", "pęczek", "plaster", "kawałek", "liść", "gałązka", "szczypta", "szt.". Przy sztukach bez jednostki (np. jajka, cebula) możesz pominąć "unit".
+  - "note" (opcjonalne, tekst): forma lub wskazówka (np. "krojonych", "świeża", "do smaku").
 - Każdy krok przygotowania ma być osobnym elementem tablicy "steps" (bez numeracji "1.", "2.").
 - W polu "source" wstaw wyłącznie czysty, prosty URL jako zwykły tekst (np. "https://aniagotuje.pl/przepis/..."), BEZ formatowania Markdown typu [url](url) ani nawiasów.
 - Jeśli brakuje czasu, porcji lub uwag, pomiń te pola.

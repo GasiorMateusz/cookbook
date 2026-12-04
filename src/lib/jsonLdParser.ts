@@ -1,4 +1,5 @@
 import { formatRecipeFile, parseRecipe } from './recipeParser';
+import { parseIngredientLine } from './ingredientSchema';
 import type { ParsedRecipe } from '../types';
 import { normalizeSearchText } from './search';
 
@@ -125,7 +126,10 @@ export function parseJsonLdRecipe(htmlOrJson: string, sourceUrl?: string): Parse
       if (!node || !node.name) continue;
 
       const ingredients = Array.isArray(node.recipeIngredient)
-        ? node.recipeIngredient.map((i) => String(i).trim()).filter(Boolean)
+        ? node.recipeIngredient
+            .map((i) => String(i).trim())
+            .filter(Boolean)
+            .map(parseIngredientLine)
         : [];
       const steps = extractInstructions(node.recipeInstructions);
 

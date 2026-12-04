@@ -20,6 +20,7 @@ async function main() {
     { name: 'JSON-LD & Pasted Text Parsers', entry: 'tests/json_ld_parser.test.ts', fnName: 'runJsonLdParserTests' },
     { name: 'Hash Routing & Storage Validators', entry: 'tests/routing_storage.test.ts', fnName: 'runRoutingStorageTests' },
     { name: 'Recipe Export (.json & .zip)', entry: 'tests/recipe_export.test.ts', fnName: 'runRecipeExportTests' },
+    { name: 'Shopping List Aggregation', entry: 'tests/shopping_list.test.ts', fnName: 'runShoppingListTests' },
   ];
 
   for (const t of tiers) {

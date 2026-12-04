@@ -1,12 +1,14 @@
 import { useState, useMemo } from 'react';
-import type { IngredientMatchFilter, ParsedRecipe } from '../types';
+import type { IngredientMatchFilter, ParsedRecipe, ShoppingPlanItem } from '../types';
 import {
   SearchIcon,
   StarIcon,
   XIcon,
   PlusIcon,
+  MinusIcon,
   ClockIcon,
   TrashIcon,
+  ShoppingBasketIcon,
 } from './Icons';
 import { cuisineToSlug } from '../lib/search';
 import {
@@ -34,6 +36,8 @@ interface RecipeListProps {
   onMatchModeChange: (mode: IngredientMatchFilter) => void;
   ignoreStaples: boolean;
   onToggleIgnoreStaples: () => void;
+  shoppingPlan: ShoppingPlanItem[];
+  onUpdateShoppingCount: (slug: string, delta: number) => void;
   onDeleteCustomRecipe?: (slug: string) => void;
   isDark: boolean;
 }
@@ -58,10 +62,17 @@ export function RecipeList({
   onMatchModeChange,
   ignoreStaples,
   onToggleIgnoreStaples,
+  shoppingPlan,
+  onUpdateShoppingCount,
   onDeleteCustomRecipe,
   isDark,
 }: RecipeListProps) {
   const [ingredientInput, setIngredientInput] = useState('');
+
+  const shoppingCountMap = useMemo(
+    () => new Map(shoppingPlan.map((item) => [item.slug, item.count])),
+    [shoppingPlan]
+  );
 
   const popularIngredients = useMemo(
     () => extractPopularIngredients(recipes, 14),
@@ -477,6 +488,62 @@ export function RecipeList({
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0">
+                  {(() => {
+                    const pickedCount = shoppingCountMap.get(recipe.slug) ?? 0;
+                    if (pickedCount > 0) {
+                      return (
+                        <div
+                          key="shopping-stepper"
+                          onClick={(e) => e.stopPropagation()}
+                          className={`inline-flex items-center rounded-xl border ${
+                            isDark
+                              ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
+                              : 'bg-amber-50 border-amber-300 text-amber-900'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => onUpdateShoppingCount(recipe.slug, -1)}
+                            aria-label={`Usuń jedną porcję: ${recipe.title}`}
+                            className="p-2 hover:bg-amber-500/20 rounded-l-xl transition-colors cursor-pointer"
+                          >
+                            <MinusIcon className="w-3.5 h-3.5" />
+                          </button>
+                          <span className="px-1.5 text-xs font-bold tabular-nums">
+                            {pickedCount}×
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onUpdateShoppingCount(recipe.slug, 1)}
+                            aria-label={`Dodaj kolejną porcję: ${recipe.title}`}
+                            className="p-2 hover:bg-amber-500/20 rounded-r-xl transition-colors cursor-pointer"
+                          >
+                            <PlusIcon className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      );
+                    }
+                    return (
+                      <button
+                        key="shopping-add"
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onUpdateShoppingCount(recipe.slug, 1);
+                        }}
+                        title="Dodaj do listy zakupów"
+                        aria-label={`Dodaj ${recipe.title} do listy zakupów`}
+                        className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+                          isDark
+                            ? 'text-neutral-500 hover:text-amber-400 hover:bg-neutral-800'
+                            : 'text-neutral-400 hover:text-amber-600 hover:bg-neutral-100'
+                        }`}
+                      >
+                        <ShoppingBasketIcon className="w-4 h-4" />
+                      </button>
+                    );
+                  })()}
+
                   {(recipe.isCustom || recipe.isEdited) && onDeleteCustomRecipe && (
                     <button
                       type="button"

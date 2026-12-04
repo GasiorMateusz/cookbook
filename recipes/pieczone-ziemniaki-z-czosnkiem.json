@@ -10,11 +10,32 @@
     "piekarnik"
   ],
   "ingredients": [
-    "800 g ziemniaków",
-    "4 ząbki czosnku",
-    "3 łyżki oleju roślinnego lub oliwy",
-    "1 łyżeczka suszonego rozmarynu",
-    "sól i pieprz do smaku"
+    {
+      "name": "ziemniak",
+      "quantity": 800,
+      "unit": "g"
+    },
+    {
+      "name": "czosnek",
+      "quantity": 4,
+      "unit": "ząbek"
+    },
+    {
+      "name": "olej roślinny",
+      "quantity": 3,
+      "unit": "łyżka",
+      "note": "lub oliwa"
+    },
+    {
+      "name": "rozmaryn",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "suszony"
+    },
+    {
+      "name": "sól i pieprz",
+      "note": "do smaku"
+    }
   ],
   "steps": [
     "Nagrzej piekarnik do 210°C (góra-dół).",

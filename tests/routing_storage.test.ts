@@ -5,6 +5,7 @@ import {
   validateStringArray,
   validateNumberArray,
   validateFontOffset,
+  validateShoppingPlan,
   readStorage,
   writeStorage,
   clearMemoryStore,
@@ -18,6 +19,7 @@ export async function runRoutingStorageTests(runner: TestRunner) {
     assert.deepStrictEqual(parseHashRoute('#/'), { type: 'catalog' });
     assert.deepStrictEqual(parseHashRoute('#/recipe/szakszuka'), { type: 'recipe', slug: 'szakszuka' });
     assert.deepStrictEqual(parseHashRoute('#/cuisine/wloska?ref=1'), { type: 'cuisine', slug: 'wloska' });
+    assert.deepStrictEqual(parseHashRoute('#/shopping'), { type: 'shopping' });
     assert.deepStrictEqual(parseHashRoute('#/unknown/path'), { type: 'not-found', path: '/unknown/path' });
   });
 
@@ -29,6 +31,15 @@ export async function runRoutingStorageTests(runner: TestRunner) {
     assert.deepStrictEqual(validateNumberArray([0, 2, -1, 2, 'x']), [0, 2]);
     assert.strictEqual(validateFontOffset(100), 8);
     assert.strictEqual(validateFontOffset(-100), -4);
+    assert.deepStrictEqual(
+      validateShoppingPlan([
+        { slug: 'szakszuka', count: 2 },
+        { slug: 'szakszuka', count: 1 },
+        { slug: 'bad', count: 0 },
+        { slug: '', count: 3 },
+      ]),
+      [{ slug: 'szakszuka', count: 3 }]
+    );
   });
 
   await runner.test('readStorage and writeStorage work in Node memory fallback', () => {
