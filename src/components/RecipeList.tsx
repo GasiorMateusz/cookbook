@@ -9,8 +9,10 @@ import {
   ClockIcon,
   TrashIcon,
   ShoppingBasketIcon,
+  CalendarIcon,
 } from './Icons';
 import { cuisineToSlug } from '../lib/search';
+import { formatCookedDate, getRelativeDateLabel } from '../lib/cookedHistory';
 import {
   extractPopularIngredients,
   filterAndRankRecipesByIngredients,
@@ -442,6 +444,19 @@ export function RecipeList({
                     <span className={isDark ? 'text-neutral-500' : 'text-neutral-400'}>
                       {recipe.ingredients.length} składn. · {recipe.steps.length} kroków
                     </span>
+
+                    {recipe.cookedDates && recipe.cookedDates.length > 0 && (
+                      <span
+                        className={`inline-flex items-center gap-1 ${
+                          isDark ? 'text-emerald-400/90' : 'text-emerald-700'
+                        }`}
+                      >
+                        <CalendarIcon className="w-3.5 h-3.5" />
+                        {getRelativeDateLabel(recipe.cookedDates[0]) ??
+                          formatCookedDate(recipe.cookedDates[0], { short: true })}
+                        {recipe.cookedDates.length > 1 ? ` (${recipe.cookedDates.length}×)` : ''}
+                      </span>
+                    )}
                   </div>
 
                   {/* Ingredient match summary */}

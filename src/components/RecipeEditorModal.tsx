@@ -243,6 +243,7 @@ export function RecipeEditorModal({
       ingredients: cleanIngredients,
       steps: cleanSteps,
       notes: initialRecipe?.notes,
+      cookedDates: initialRecipe?.cookedDates,
     });
 
     onSave({

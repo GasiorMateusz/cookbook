@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import type { ParsedRecipe } from '../types';
 import {
   useLocalStorage,
@@ -17,9 +17,17 @@ import {
   MinusIcon,
   PlusIcon,
   ShoppingBasketIcon,
+  CalendarIcon,
+  TrashIcon,
 } from './Icons';
 import { cuisineToSlug } from '../lib/search';
 import { buildRecipeJson, downloadRecipeJson } from '../lib/recipeExport';
+import {
+  formatCookedDate,
+  getRelativeDateLabel,
+  getTodayDateString,
+  isValidIsoDate,
+} from '../lib/cookedHistory';
 
 interface RecipeViewerProps {
   recipe: ParsedRecipe;
@@ -27,6 +35,8 @@ interface RecipeViewerProps {
   fontOffset: number;
   shoppingCount: number;
   onUpdateShoppingCount: (delta: number) => void;
+  onAddCookedDate: (date: string) => void;
+  onRemoveCookedDate: (date: string) => void;
   onFontOffsetChange: (delta: number) => void;
   onSelectCuisine: (cuisineSlug: string) => void;
   onEditRecipe: (recipe: ParsedRecipe) => void;
@@ -40,6 +50,8 @@ export function RecipeViewer({
   fontOffset,
   shoppingCount,
   onUpdateShoppingCount,
+  onAddCookedDate,
+  onRemoveCookedDate,
   onFontOffsetChange,
   onSelectCuisine,
   onEditRecipe,
@@ -59,6 +71,10 @@ export function RecipeViewer({
   );
 
   const wakeLock = useWakeLock();
+  const todayStr = getTodayDateString();
+  const cookedDates = recipe.cookedDates ?? [];
+  const cookedToday = cookedDates.includes(todayStr);
+  const [customDate, setCustomDate] = useState(todayStr);
 
   const checkedIngSet = useMemo(() => new Set(checkedIngredients), [checkedIngredients]);
   const checkedStepSet = useMemo(() => new Set(checkedSteps), [checkedSteps]);
@@ -121,6 +137,17 @@ export function RecipeViewer({
           {recipe.servings && (
             <span className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
               Porcje: {recipe.servings}
+            </span>
+          )}
+          {cookedDates.length > 0 && (
+            <span
+              className={`inline-flex items-center gap-1 text-xs ${
+                isDark ? 'text-emerald-400/90' : 'text-emerald-700'
+              }`}
+            >
+              <CalendarIcon className="w-3.5 h-3.5" />
+              Ostatnio: {getRelativeDateLabel(cookedDates[0], todayStr) ?? formatCookedDate(cookedDates[0], { short: true })}
+              {cookedDates.length > 1 ? ` (${cookedDates.length}×)` : ''}
             </span>
           )}
         </div>
@@ -217,6 +244,27 @@ export function RecipeViewer({
               <span>Do listy</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={() => (cookedToday ? onRemoveCookedDate(todayStr) : onAddCookedDate(todayStr))}
+            aria-pressed={cookedToday}
+            title={cookedToday ? 'Kliknij, aby usunąć dzisiejszą datę' : 'Zapisz dzisiejszą datę przygotowania'}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              cookedToday
+                ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+                : isDark
+                  ? 'bg-neutral-900 border-neutral-800 text-neutral-200 hover:border-amber-500/60'
+                  : 'bg-white border-neutral-200 text-neutral-800 hover:border-amber-500'
+            }`}
+          >
+            {cookedToday ? (
+              <CheckIcon className="w-4 h-4" />
+            ) : (
+              <CalendarIcon className="w-4 h-4 text-amber-500" />
+            )}
+            <span>Ugotowano dziś</span>
+          </button>
 
           <button
             type="button"
@@ -506,6 +554,92 @@ export function RecipeViewer({
           </ul>
         </section>
       )}
+
+      {/* Preparation History */}
+      <section
+        aria-label="Historia przygotowania"
+        className={`rounded-2xl border p-4 sm:p-5 space-y-4 ${
+          isDark
+            ? 'bg-neutral-900/60 border-neutral-800'
+            : 'bg-white border-neutral-200 shadow-sm'
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold">Historia przygotowania</h2>
+            <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+              {cookedDates.length > 0
+                ? `Przygotowano ${cookedDates.length} ${cookedDates.length === 1 ? 'raz' : 'razy'}`
+                : 'Brak zapisanych dat — zapisz, kiedy przygotujesz to danie'}
+            </p>
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!isValidIsoDate(customDate)) return;
+              onAddCookedDate(customDate);
+            }}
+            className="flex items-center gap-2"
+          >
+            <input
+              type="date"
+              value={customDate}
+              onChange={(e) => setCustomDate(e.target.value)}
+              aria-label="Wybierz datę przygotowania"
+              className={`px-3 py-1.5 rounded-xl border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
+                isDark
+                  ? 'bg-neutral-950 border-neutral-800 text-neutral-200'
+                  : 'bg-neutral-50 border-neutral-200 text-neutral-800'
+              }`}
+            />
+            <button
+              type="submit"
+              disabled={!isValidIsoDate(customDate)}
+              className="px-3 py-1.5 rounded-xl bg-amber-500 text-neutral-950 text-xs font-semibold hover:bg-amber-400 disabled:opacity-40 transition-colors cursor-pointer"
+            >
+              Dodaj datę
+            </button>
+          </form>
+        </div>
+
+        {cookedDates.length > 0 && (
+          <ul className="divide-y divide-neutral-800/30">
+            {cookedDates.map((date) => {
+              const rel = getRelativeDateLabel(date, todayStr);
+              return (
+                <li
+                  key={date}
+                  className="py-2.5 flex items-center justify-between gap-2 text-sm"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CalendarIcon className="w-4 h-4 text-amber-500 shrink-0" />
+                    <span className="font-medium">{formatCookedDate(date)}</span>
+                    {rel && (
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        {rel}
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveCookedDate(date)}
+                    aria-label={`Usuń datę ${date}`}
+                    title="Usuń wpis"
+                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                      isDark
+                        ? 'text-neutral-500 hover:text-rose-400 hover:bg-neutral-800'
+                        : 'text-neutral-400 hover:text-rose-600 hover:bg-neutral-100'
+                    }`}
+                  >
+                    <TrashIcon className="w-4 h-4" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
     </article>
   );
 }

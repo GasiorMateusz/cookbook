@@ -4,8 +4,8 @@ import { loadAllRecipes, parseRecipe } from './lib/recipeParser';
 import { RecipeList } from './components/RecipeList';
 import { RecipeViewer } from './components/RecipeViewer';
 import { ShoppingListView } from './components/ShoppingListView';
+import { CookingHistoryView } from './components/CookingHistoryView';
 import {
-  UtensilsIcon,
   SunIcon,
   MoonIcon,
   ArrowLeftIcon,
@@ -14,6 +14,7 @@ import {
   PlusIcon,
   DownloadIcon,
   ShoppingBasketIcon,
+  CalendarIcon,
 } from './components/Icons';
 import { Toast } from './components/Toast';
 import { RecipeEditorModal } from './components/RecipeEditorModal';
@@ -28,8 +29,14 @@ import {
   validateFontOffset,
   validateCustomRecipes,
   validateShoppingPlan,
+  validateCookedDatesMap,
   type CustomRecipeRecord,
 } from './hooks/useLocalStorage';
+import {
+  formatCookedDate,
+  getRelativeDateLabel,
+  normalizeCookedDates,
+} from './lib/cookedHistory';
 
 export default function App() {
   const bundledRecipes = useMemo(() => loadAllRecipes(), []);
@@ -57,6 +64,12 @@ export default function App() {
     });
   }, [customRecipeRecords, bundledSlugs]);
 
+  const [cookedDatesBySlug, setCookedDatesBySlug] = useLocalStorage<Record<string, string[]>>(
+    STORAGE_KEYS.COOKED_DATES,
+    {},
+    validateCookedDatesMap
+  );
+
   const recipes = useMemo<ParsedRecipe[]>(() => {
     const bySlug = new Map<string, ParsedRecipe>();
     for (const r of bundledRecipes) {
@@ -65,8 +78,14 @@ export default function App() {
     for (const r of customRecipes) {
       bySlug.set(r.slug, r);
     }
-    return Array.from(bySlug.values()).sort((a, b) => a.title.localeCompare(b.title, 'pl'));
-  }, [bundledRecipes, customRecipes]);
+    return Array.from(bySlug.values())
+      .map((r) => {
+        const hasOverride = Object.prototype.hasOwnProperty.call(cookedDatesBySlug, r.slug);
+        const cookedDates = hasOverride ? cookedDatesBySlug[r.slug] : (r.cookedDates ?? []);
+        return cookedDates.length > 0 ? { ...r, cookedDates } : { ...r, cookedDates: undefined };
+      })
+      .sort((a, b) => a.title.localeCompare(b.title, 'pl'));
+  }, [bundledRecipes, customRecipes, cookedDatesBySlug]);
 
   const route = useHashRoute();
 
@@ -207,6 +226,38 @@ export default function App() {
     );
   };
 
+  const handleAddCookedDate = (slug: string, date: string) => {
+    const recipe = recipes.find((r) => r.slug === slug);
+    const current = recipe?.cookedDates ?? [];
+    const next = normalizeCookedDates([...current, date]);
+    setCookedDatesBySlug((prev = {}) => ({
+      ...prev,
+      [slug]: next,
+    }));
+    const rel = getRelativeDateLabel(date);
+    setToast({
+      message: current.includes(date)
+        ? `Data ${rel ?? formatCookedDate(date)} jest już zapisana`
+        : `Zapisano datę przygotowania: ${rel ?? formatCookedDate(date)}`,
+      autoCloseMs: 3000,
+    });
+  };
+
+  const handleRemoveCookedDate = (slug: string, date: string) => {
+    const recipe = recipes.find((r) => r.slug === slug);
+    const current = recipe?.cookedDates ?? [];
+    const next = current.filter((d) => d !== date);
+    setCookedDatesBySlug((prev = {}) => ({
+      ...prev,
+      [slug]: next,
+    }));
+    const rel = getRelativeDateLabel(date);
+    setToast({
+      message: `Usunięto datę: ${rel ?? formatCookedDate(date)}`,
+      autoCloseMs: 3000,
+    });
+  };
+
   const availableTags = useMemo(() => extractCatalogTags(recipes), [recipes]);
   const existingSlugs = useMemo(() => new Set(recipes.map((r) => r.slug)), [recipes]);
 
@@ -256,7 +307,12 @@ export default function App() {
                 <ArrowLeftIcon className="w-5 h-5" />
               </button>
             ) : (
-              <UtensilsIcon className="w-6 h-6 text-amber-500 shrink-0" />
+              <img
+                src={`${import.meta.env.BASE_URL}favicon.png`}
+                alt=""
+                aria-hidden="true"
+                className="w-7 h-7 shrink-0 object-contain"
+              />
             )}
 
             <button
@@ -268,7 +324,9 @@ export default function App() {
                 ? `Kuchnia: ${cuisineFilterRecipes[0]?.cuisine ?? route.slug}`
                 : route.type === 'shopping'
                   ? 'Lista zakupów'
-                  : 'Przepisy'}
+                  : route.type === 'history'
+                    ? 'Historia gotowania'
+                    : 'Przepisy'}
             </button>
 
             {!isOnline && (
@@ -299,6 +357,22 @@ export default function App() {
                 <StarIcon className="w-5 h-5" filled={favorites.includes(activeRecipe.slug)} />
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => navigate(route.type === 'history' ? '#/' : '#/history')}
+              aria-label="Historia gotowania"
+              title="Historia gotowania"
+              className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+                route.type === 'history'
+                  ? 'bg-amber-500/15 text-amber-500'
+                  : isDark
+                    ? 'text-neutral-300 hover:bg-neutral-800'
+                    : 'text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              <CalendarIcon className="w-5 h-5" />
+            </button>
 
             <button
               type="button"
@@ -379,6 +453,8 @@ export default function App() {
               fontOffset={fontOffset}
               shoppingCount={shoppingPlan.find((s) => s.slug === activeRecipe.slug)?.count ?? 0}
               onUpdateShoppingCount={(delta) => handleUpdateShoppingCount(activeRecipe.slug, delta)}
+              onAddCookedDate={(date) => handleAddCookedDate(activeRecipe.slug, date)}
+              onRemoveCookedDate={(date) => handleRemoveCookedDate(activeRecipe.slug, date)}
               onFontOffsetChange={(delta) => setFontOffset((prev = 0) => prev + delta)}
               onSelectCuisine={(slug) => navigate(`#/cuisine/${encodeURIComponent(slug)}`)}
               onEditRecipe={(r) => {
@@ -413,6 +489,14 @@ export default function App() {
             onSelectRecipe={(slug) => navigate(`#/recipe/${encodeURIComponent(slug)}`)}
             onBrowseCatalog={() => navigate('#/')}
             onNotify={(message) => setToast({ message, autoCloseMs: 3500 })}
+            isDark={isDark}
+          />
+        ) : route.type === 'history' ? (
+          <CookingHistoryView
+            recipes={recipes}
+            onSelectRecipe={(slug) => navigate(`#/recipe/${encodeURIComponent(slug)}`)}
+            onRemoveCookedDate={handleRemoveCookedDate}
+            onBrowseCatalog={() => navigate('#/')}
             isDark={isDark}
           />
         ) : route.type === 'not-found' ? (
