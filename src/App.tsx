@@ -295,7 +295,7 @@ export default function App() {
       >
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            {route.type !== 'catalog' ? (
+            {route.type !== 'catalog' && (
               <button
                 type="button"
                 onClick={() => navigate('#/')}
@@ -306,28 +306,35 @@ export default function App() {
               >
                 <ArrowLeftIcon className="w-5 h-5" />
               </button>
-            ) : (
-              <img
-                src={`${import.meta.env.BASE_URL}favicon.png`}
-                alt=""
-                aria-hidden="true"
-                className="w-7 h-7 shrink-0 object-contain"
-              />
             )}
 
-            <button
-              type="button"
-              onClick={() => navigate('#/')}
-              className="font-extrabold text-lg tracking-tight truncate cursor-pointer"
-            >
-              {route.type === 'cuisine'
-                ? `Kuchnia: ${cuisineFilterRecipes[0]?.cuisine ?? route.slug}`
-                : route.type === 'shopping'
-                  ? 'Lista zakupów'
-                  : route.type === 'history'
-                    ? 'Historia gotowania'
-                    : 'Przepisy'}
-            </button>
+            {route.type === 'cuisine' || route.type === 'shopping' || route.type === 'history' ? (
+              <button
+                type="button"
+                onClick={() => navigate('#/')}
+                className="font-extrabold text-lg tracking-tight truncate cursor-pointer"
+              >
+                {route.type === 'cuisine'
+                  ? `Kuchnia: ${cuisineFilterRecipes[0]?.cuisine ?? route.slug}`
+                  : route.type === 'shopping'
+                    ? 'Lista zakupów'
+                    : 'Historia gotowania'}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => navigate('#/')}
+                aria-label="Przepisy"
+                className="shrink-0 rounded-lg cursor-pointer"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}favicon.png`}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-7 h-7 object-contain block"
+                />
+              </button>
+            )}
 
             {!isOnline && (
               <span
