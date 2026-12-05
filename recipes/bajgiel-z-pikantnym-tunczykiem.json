@@ -1,0 +1,83 @@
+{
+  "title": "Bajgiel z pikantnym tuńczykiem",
+  "cuisine": "Międzynarodowa",
+  "servings": "2 porcje",
+  "source": "https://www.kwestiasmaku.com/przepis/bajgiel-z-pikantnym-tunczykiem",
+  "tags": [
+    "śniadanie",
+    "lunch",
+    "kanapki",
+    "ryby"
+  ],
+  "ingredients": [
+    {
+      "name": "bajgiel",
+      "quantity": 2,
+      "unit": "szt."
+    },
+    {
+      "name": "awokado",
+      "quantity": 0.5,
+      "unit": "szt."
+    },
+    {
+      "name": "sok z cytryny",
+      "note": "do skropienia awokado"
+    },
+    {
+      "name": "ogórek",
+      "quantity": 0.5,
+      "unit": "szt."
+    },
+    {
+      "name": "cebula czerwona",
+      "quantity": 0.25,
+      "unit": "szt."
+    },
+    {
+      "name": "rukola",
+      "quantity": 1,
+      "unit": "garść"
+    },
+    {
+      "name": "tuńczyk w sosie własnym",
+      "quantity": 1,
+      "unit": "puszka",
+      "note": "pasta z tuńczyka"
+    },
+    {
+      "name": "oliwa z oliwek",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "pasta z tuńczyka"
+    },
+    {
+      "name": "sos sriracha",
+      "quantity": 0.5,
+      "unit": "łyżeczka",
+      "note": "pasta z tuńczyka (lub inny ostry sos)"
+    },
+    {
+      "name": "koncentrat pomidorowy",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "pasta z tuńczyka"
+    },
+    {
+      "name": "majonez",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "pasta z tuńczyka"
+    },
+    {
+      "name": "sól i pieprz",
+      "note": "do smaku"
+    }
+  ],
+  "steps": [
+    "Pasta z tuńczyka: Odcedź tuńczyka na sitku, przełóż do miski, dodaj oliwę, ostry sos, koncentrat pomidorowy oraz majonez. Dopraw solą oraz pieprzem i wymieszaj.",
+    "Awokado obierz, pokrój w plasterki i skrop sokiem z cytryny. Ogórka obierz i pokrój w plasterki, a czerwoną cebulę w cienkie plasterki.",
+    "Przekrój bajgle i lekko opiec w tosterze. Na dolnej połówce rozsmaruj pastę z tuńczyka, następnie ułóż ogórka, cebulę, rukolę i awokado.",
+    "Warzywa dopraw solą i pieprzem, przykryj drugą połówką bajgla, przekrój w poprzek na pół i podawaj."
+  ]
+}

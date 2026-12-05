@@ -1,0 +1,112 @@
+{
+  "title": "Chinkali",
+  "cuisine": "Kuchnia gruzińska",
+  "prepTime": "2 godz.",
+  "servings": "ok. 44 pierogi",
+  "source": "https://aniagotuje.pl/przepis/chinkali",
+  "tags": [
+    "obiad",
+    "pierogi",
+    "dania mięsne",
+    "gruzińskie"
+  ],
+  "ingredients": [
+    {
+      "name": "mąka pszenna",
+      "quantity": 1,
+      "unit": "kg",
+      "note": "ciasto, np. uniwersalna lub tortowa"
+    },
+    {
+      "name": "woda",
+      "quantity": 500,
+      "unit": "ml",
+      "note": "ciasto, niecałe 500 ml gorącej wody"
+    },
+    {
+      "name": "jajko",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "ciasto, małe"
+    },
+    {
+      "name": "olej roślinny",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "ciasto, opcjonalnie"
+    },
+    {
+      "name": "sól",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "ciasto, płaska"
+    },
+    {
+      "name": "wołowina mielona",
+      "quantity": 500,
+      "unit": "g",
+      "note": "farsz, np. łopatka lub rostbef"
+    },
+    {
+      "name": "wieprzowina mielona",
+      "quantity": 500,
+      "unit": "g",
+      "note": "farsz, np. łopatka lub karkówka"
+    },
+    {
+      "name": "woda",
+      "quantity": 380,
+      "unit": "ml",
+      "note": "farsz, bardzo zimna"
+    },
+    {
+      "name": "cebula",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "farsz, średnia lub większa (ok. 200 g)"
+    },
+    {
+      "name": "czosnek",
+      "quantity": 2,
+      "unit": "ząbek",
+      "note": "farsz, opcjonalnie"
+    },
+    {
+      "name": "kolendra świeża",
+      "quantity": 5,
+      "unit": "łyżka",
+      "note": "farsz, drobno posiekana"
+    },
+    {
+      "name": "kolendra nasiona",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "farsz, rozdrobniona"
+    },
+    {
+      "name": "sól",
+      "quantity": 2,
+      "unit": "łyżeczka",
+      "note": "farsz, płaskie"
+    },
+    {
+      "name": "pieprz mielony",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "farsz, płaska"
+    }
+  ],
+  "steps": [
+    "Ciasto: Przesiej mąkę do miski, dodaj płaską łyżeczkę soli. Wlej gorącą, lekko przestudzoną wodę oraz olej i zamieszaj łyżką. Wbij jajko i wyrabiaj ciasto ręcznie lub w mikserze, aż będzie miękkie, plastyczne i elastyczne.",
+    "Zawiń gotową kulę ciasta w folię i odłóż na 30 minut, aby odpoczęło.",
+    "Farsz: Do zmielonej wołowiny i wieprzowiny dodaj przeciśnięty przez praskę czosnek, posiekaną świeżą kolendrę, rozdrobnione nasiona kolendry, sól, pieprz oraz bardzo drobno posiekaną cebulę.",
+    "Wlej stopniowo bardzo zimną wodę (ok. 380 ml) i wyrabiaj farsz ręcznie przez co najmniej 5 minut, aż masa będzie soczysta i jednolita, ale nie lejąca.",
+    "Odcinaj po ok. 1/3 ciasta (resztę przykryj ściereczką), rozwałkuj niezbyt cienko i wycinaj krążki o średnicy ok. 12 cm.",
+    "Na środek każdego krążka nałóż ok. 1 łyżkę farszu i zlep brzegi w charakterystyczną zamkniętą sakiewkę z zakładkami i ogonkiem u góry. Odkładaj na podsypaną mąką stolnicę pod wilgotną ściereczkę.",
+    "Wrzucaj partiami do garnka z lekko wrzącą, osoloną wodą i gotuj przez 10–12 minut od wypłynięcia na powierzchnię.",
+    "Podawaj od razu po wyłowieniu, oprószone świeżo mielonym pieprzem i posiekaną kolendrą."
+  ],
+  "notes": [
+    "Chinkali je się rękoma, trzymając za ogonek i ostrożnie wypijając gorący bulion ze środka."
+  ]
+}

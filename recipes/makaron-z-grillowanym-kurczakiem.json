@@ -1,0 +1,95 @@
+{
+  "title": "Makaron z grillowanym kurczakiem",
+  "cuisine": "Kuchnia włoska",
+  "servings": "2 porcje",
+  "source": "https://www.kwestiasmaku.com/przepis/makaron-z-grillowanym-kurczakiem",
+  "tags": [
+    "obiad",
+    "makaron",
+    "kurczak",
+    "szybkie",
+    "z jednej patelni"
+  ],
+  "ingredients": [
+    {
+      "name": "filet z kurczaka",
+      "quantity": 300,
+      "unit": "g"
+    },
+    {
+      "name": "czosnek granulowany",
+      "quantity": 1,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "oregano suszone",
+      "quantity": 1,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "papryka słodka",
+      "quantity": 0.5,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "kmin rzymski",
+      "quantity": 0.33,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "chili",
+      "quantity": 1,
+      "unit": "szczypta"
+    },
+    {
+      "name": "oliwa z oliwek",
+      "quantity": 2,
+      "unit": "łyżka"
+    },
+    {
+      "name": "makaron",
+      "quantity": 150,
+      "unit": "g"
+    },
+    {
+      "name": "cebula",
+      "quantity": 0.5,
+      "unit": "szt."
+    },
+    {
+      "name": "bulion",
+      "quantity": 40,
+      "unit": "ml"
+    },
+    {
+      "name": "śmietanka",
+      "quantity": 125,
+      "unit": "ml"
+    },
+    {
+      "name": "ser żółty",
+      "quantity": 30,
+      "unit": "g",
+      "note": "tarty"
+    },
+    {
+      "name": "natka pietruszki",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "posiekana"
+    },
+    {
+      "name": "sól i pieprz",
+      "note": "do smaku"
+    }
+  ],
+  "steps": [
+    "Kurczaka przekrój wzdłuż na 2 cieńsze filety i rozbij tłuczkiem na jednakową grubość.",
+    "Dopraw solą, pieprzem, czosnkiem granulowanym, oregano, słodką papryką, kminem i chili. Wysmaruj oliwą i opcjonalnie odstaw do zamarynowania.",
+    "Nastaw osoloną wodę na makaron i ugotuj al dente.",
+    "Na patelni grillowej lub zwykłej usmaż filety po ok. 3–4 minuty z każdej strony, po czym odłóż na talerz.",
+    "Na tę samą patelnię wrzuć pokrojoną w kosteczkę cebulę i zeszklij. Wlej bulion i gotuj przez ok. 2 minuty (jeśli używasz patelni grillowej, przelej zawartość na zwykłą patelnię).",
+    "Wlej śmietankę i zagotuj. Wrzuć w sos odcedzony makaron, dodaj pokrojonego kurczaka i delikatnie przemieszaj.",
+    "Posyp tartym serem i natką pietruszki, zdejmij z ognia i podawaj."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Ciasto na pierogi",
+  "cuisine": "Kuchnia polska",
+  "prepTime": "45 min",
+  "source": "https://cezary.drak.me/dough/",
+  "tags": [
+    "pierogi",
+    "ciasto",
+    "wegetariańskie",
+    "klasyk"
+  ],
+  "ingredients": [
+    {
+      "name": "mąka pszenna",
+      "quantity": 600,
+      "unit": "g"
+    },
+    {
+      "name": "woda",
+      "quantity": 250,
+      "unit": "ml",
+      "note": "przegotowana, bardzo ciepła (nie wrząca)"
+    },
+    {
+      "name": "żółtko",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "duże (lub 2 małe)"
+    },
+    {
+      "name": "masło",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "płaskie, miękkie"
+    },
+    {
+      "name": "sól",
+      "quantity": 1,
+      "unit": "szczypta"
+    }
+  ],
+  "steps": [
+    "Mąkę przesiać do miski i dodać sól.",
+    "Gorącą wodę stopniowo wlewać do mąki, mieszając wszystko łyżką.",
+    "Dodać żółtko, miękkie masło i połączyć wszystkie składniki.",
+    "Zagnieść gładkie ciasto, wyłożyć na podsypany mąką blat i wygniatać przez około 7–8 minut.",
+    "Zawinąć w folię i odstawić na około 30 minut.",
+    "Ciasto podzielić na 4 części i kolejno rozwałkowywać na cienki placek o grubości ok. 2–3 mm, obsypując w razie potrzeby stolnicę mąką."
+  ]
+}

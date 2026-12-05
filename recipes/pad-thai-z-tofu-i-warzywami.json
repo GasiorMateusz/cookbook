@@ -1,0 +1,105 @@
+{
+  "title": "Pad Thai z tofu i warzywami",
+  "cuisine": "Kuchnia tajska",
+  "servings": "3–4 porcje",
+  "source": "https://www.kwestiasmaku.com/przepis/pad-thai-z-tofu-i-warzywami",
+  "tags": [
+    "obiad",
+    "stir-fry",
+    "wegetariańskie",
+    "makaron",
+    "tajska"
+  ],
+  "ingredients": [
+    {
+      "name": "makaron ryżowy",
+      "quantity": 200,
+      "unit": "g",
+      "note": "wstążki"
+    },
+    {
+      "name": "cebula czerwona",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "mała"
+    },
+    {
+      "name": "marchewka",
+      "quantity": 0.5,
+      "unit": "szt."
+    },
+    {
+      "name": "papryka czerwona",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "podłużna"
+    },
+    {
+      "name": "cukinia",
+      "quantity": 0.5,
+      "unit": "szt.",
+      "note": "mała"
+    },
+    {
+      "name": "olej roślinny",
+      "quantity": 4,
+      "unit": "łyżka"
+    },
+    {
+      "name": "tofu",
+      "quantity": 180,
+      "unit": "g"
+    },
+    {
+      "name": "jajko",
+      "quantity": 2,
+      "unit": "szt."
+    },
+    {
+      "name": "pasta Pad Thai",
+      "quantity": 140,
+      "unit": "g",
+      "note": "gotowa lub domowy sos"
+    },
+    {
+      "name": "sos sriracha",
+      "quantity": 2,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "kiełki fasoli mung",
+      "quantity": 80,
+      "unit": "g",
+      "note": "odsączone"
+    },
+    {
+      "name": "orzeszki ziemne",
+      "quantity": 4,
+      "unit": "łyżka",
+      "note": "prażone i solone, posiekane"
+    },
+    {
+      "name": "szczypiorek",
+      "quantity": 4,
+      "unit": "łyżka",
+      "note": "posiekany"
+    },
+    {
+      "name": "sól",
+      "note": "do smaku"
+    }
+  ],
+  "steps": [
+    "Makaron ryżowy włóż do garnka, zalej gorącą wodą i odstaw na 15–20 minut do namoczenia.",
+    "Czerwoną cebulę pokrój w półplasterki, marchewkę w cienkie plasterki, a paprykę i cukinię w podłużne kawałki.",
+    "Rozgrzej wok lub dużą głęboką patelnię, wlej łyżkę oleju i obsmaż pokrojone w kosteczkę tofu na złoty kolor przez ok. 4 minuty, po czym odłóż na talerz.",
+    "Wlej kolejną łyżkę oleju i smaż warzywa przez ok. 4 minuty, często mieszając; dopraw solą.",
+    "Przesuń warzywa na brzeg woka, wlej ostatnią łyżkę oleju i roztrzepane jajka. Smaż bez mieszania przez 1–2 minuty jak omlet, następnie połącz z warzywami.",
+    "Dodaj pastę Pad Thai (lub domowy sos), odłożone tofu oraz sos sriracha i wymieszaj.",
+    "Wyłów makaron z wody i przełóż do woka. Smaż często mieszając, aż makaron będzie miękki (w razie potrzeby podlewaj wodą z moczenia makaronu).",
+    "Na koniec wmieszaj odsączone kiełki, posiekane orzeszki ziemne i szczypiorek, chwilę podsmaż i podawaj."
+  ],
+  "notes": [
+    "Domowy sos Pad Thai (zamiast gotowej pasty): 6 łyżek sosu rybnego, 2 łyżki soku z limonki, 3 łyżki cukru, 4 łyżki wody i 2 łyżeczki pasty tamaryndowej."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Ciasto na naleśniki",
+  "cuisine": "Kuchnia polska",
+  "prepTime": "5 min",
+  "cookTime": "25 min",
+  "servings": "ok. 16 naleśników",
+  "source": "https://aniagotuje.pl/przepis/jak-zrobic-ciasto-na-nalesniki",
+  "tags": [
+    "śniadanie",
+    "naleśniki",
+    "wegetariańskie",
+    "klasyk"
+  ],
+  "ingredients": [
+    {
+      "name": "mąka pszenna",
+      "quantity": 230,
+      "unit": "g",
+      "note": "1 pełna szklanka i 2 łyżki"
+    },
+    {
+      "name": "jajko",
+      "quantity": 3,
+      "unit": "szt.",
+      "note": "średnie"
+    },
+    {
+      "name": "mleko",
+      "quantity": 250,
+      "unit": "ml",
+      "note": "1 szklanka"
+    },
+    {
+      "name": "woda",
+      "quantity": 250,
+      "unit": "ml",
+      "note": "1 szklanka (zwykła lub gazowana)"
+    },
+    {
+      "name": "olej roślinny",
+      "quantity": 4,
+      "unit": "łyżka",
+      "note": "ok. 40 ml"
+    },
+    {
+      "name": "sól",
+      "quantity": 1,
+      "unit": "szczypta"
+    }
+  ],
+  "steps": [
+    "Do miski wsyp mąkę pszenną, wbij jajka, wlej mleko, wodę oraz olej roślinny i dodaj szczyptę soli.",
+    "Miksuj ciasto przez kilka minut na gładką masę bez grudek. Opcjonalnie odstaw na 30 minut, aby odpoczęło.",
+    "Dobrze rozgrzej patelnię do naleśników na średniej mocy palnika. Przed smażeniem zamieszaj ciasto.",
+    "Wylewaj małą chochlą cienką warstwę ciasta, rozprowadzając je po całej powierzchni patelni. Smaż przez ok. 40–50 sekund, następnie przewróć na drugą stronę i smaż o połowę krócej.",
+    "Usmażone naleśniki układaj jeden na drugim i przykryj bawełnianą ściereczką, aby nie wysychały."
+  ],
+  "notes": [
+    "Dzięki dodatkowi oleju do ciasta nie trzeba natłuszczać patelni przed każdym naleśnikiem.",
+    "Do naleśników na słono wodę można zastąpić piwem, a do wersji na słodko np. napojem gazowanym lub większą ilością mleka."
+  ]
+}

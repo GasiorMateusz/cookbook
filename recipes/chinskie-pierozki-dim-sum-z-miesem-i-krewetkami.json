@@ -1,0 +1,119 @@
+{
+  "title": "Chińskie pierożki Dim Sum z mięsem i krewetkami",
+  "cuisine": "Kuchnia chińska",
+  "servings": "4 porcje (ok. 22 szt.)",
+  "source": "https://www.kwestiasmaku.com/kuchnia_orientu/chinskie_pierozki_dim_sum/przepis.html",
+  "tags": [
+    "obiad",
+    "pierogi",
+    "na parze",
+    "krewetki",
+    "wieprzowina"
+  ],
+  "ingredients": [
+    {
+      "name": "ciasto na wontony",
+      "note": "domowe lub gotowe mrożone (kwadraty ok. 6–7 cm)"
+    },
+    {
+      "name": "krewetki",
+      "quantity": 250,
+      "unit": "g",
+      "note": "nadzienie"
+    },
+    {
+      "name": "mięso mielone",
+      "quantity": 200,
+      "unit": "g",
+      "note": "nadzienie, wieprzowe lub cielęce"
+    },
+    {
+      "name": "sos sojowy",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "nadzienie"
+    },
+    {
+      "name": "olej sezamowy",
+      "quantity": 2,
+      "unit": "łyżeczka",
+      "note": "nadzienie"
+    },
+    {
+      "name": "ocet ryżowy",
+      "quantity": 2,
+      "unit": "łyżeczka",
+      "note": "nadzienie"
+    },
+    {
+      "name": "por",
+      "quantity": 1.5,
+      "unit": "łyżka",
+      "note": "nadzienie, posiekany"
+    },
+    {
+      "name": "cebula",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "nadzienie, starta"
+    },
+    {
+      "name": "imbir",
+      "quantity": 2,
+      "unit": "łyżeczka",
+      "note": "nadzienie, starty"
+    },
+    {
+      "name": "białko jajka",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "nadzienie"
+    },
+    {
+      "name": "pieprz czarny",
+      "note": "nadzienie, świeżo zmielony"
+    },
+    {
+      "name": "sos sojowy",
+      "quantity": 0.33,
+      "unit": "szklanka",
+      "note": "sos do maczania"
+    },
+    {
+      "name": "ocet ryżowy",
+      "quantity": 1.5,
+      "unit": "łyżka",
+      "note": "sos do maczania"
+    },
+    {
+      "name": "olej sezamowy",
+      "quantity": 3,
+      "unit": "łyżeczka",
+      "note": "sos do maczania"
+    },
+    {
+      "name": "por",
+      "quantity": 1.5,
+      "unit": "łyżka",
+      "note": "sos do maczania, drobno posiekany"
+    },
+    {
+      "name": "imbir",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "sos do maczania, tarty"
+    },
+    {
+      "name": "szczypiorek lub por",
+      "note": "do dekoracji, drobno posiekany"
+    }
+  ],
+  "steps": [
+    "Przygotuj ciasto lub rozmroź gotowe płaty na wontony (pokrój w kwadraty o boku ok. 6–7 cm).",
+    "Sos do maczania: Wszystkie składniki sosu wymieszaj w miseczce.",
+    "Nadzienie: Krewetki rozmroź, oczyść i drobno posiekaj. Wymieszaj z mielonym mięsem oraz pozostałymi składnikami nadzienia i dopraw świeżo zmielonym pieprzem.",
+    "Na środek każdego kwadratu ciasta nakładaj po łyżce nadzienia. Zbieraj boki ciasta do środka, tworząc otwartą sakiewkę (nie sklejaj do końca).",
+    "Koszyczek do gotowania na parze wyłóż krążkiem z papieru do pieczenia z wyciętymi kilkoma otworami, posmaruj cienko olejem i ułóż pierwszą partię pierożków. Przykryj i gotuj na dużej parze przez ok. 7 minut.",
+    "Posyp posiekanym porem lub szczypiorkiem, skrop odrobiną sosu i podawaj z resztą sosu do maczania."
+  ]
+}

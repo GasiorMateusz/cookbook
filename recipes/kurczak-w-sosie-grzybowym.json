@@ -1,0 +1,92 @@
+{
+  "title": "Kurczak w sosie grzybowym",
+  "cuisine": "Kuchnia polska",
+  "servings": "4 porcje",
+  "source": "https://www.kwestiasmaku.com/przepis/kurczak-z-grzybami",
+  "tags": [
+    "obiad",
+    "kurczak",
+    "grzyby",
+    "szybkie"
+  ],
+  "ingredients": [
+    {
+      "name": "filet z piersi kurczaka",
+      "quantity": 2,
+      "unit": "szt.",
+      "note": "pojedyncze"
+    },
+    {
+      "name": "papryka słodka",
+      "quantity": 0.5,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "papryka ostra",
+      "quantity": 1,
+      "unit": "szczypta"
+    },
+    {
+      "name": "tymianek",
+      "quantity": 1,
+      "unit": "szczypta"
+    },
+    {
+      "name": "borowiki lub podgrzybki",
+      "quantity": 200,
+      "unit": "g"
+    },
+    {
+      "name": "cebula",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "mała"
+    },
+    {
+      "name": "bulion drobiowy",
+      "quantity": 175,
+      "unit": "ml"
+    },
+    {
+      "name": "śmietanka 30%",
+      "quantity": 100,
+      "unit": "ml"
+    },
+    {
+      "name": "koperek",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "posiekany"
+    },
+    {
+      "name": "olej roślinny",
+      "quantity": 1,
+      "unit": "łyżka"
+    },
+    {
+      "name": "masło",
+      "quantity": 1,
+      "unit": "łyżka"
+    },
+    {
+      "name": "mąka pszenna",
+      "quantity": 1,
+      "unit": "łyżka"
+    },
+    {
+      "name": "sól i pieprz",
+      "note": "do smaku"
+    }
+  ],
+  "steps": [
+    "Filety z piersi kurczaka przekrój na mniejsze i cieńsze kawałki, rozbij tłuczkiem na grubość ok. 1 cm. Dopraw solą, pieprzem, słodką i ostrą papryką oraz tymiankiem. Wymieszaj z olejem i obtocz w mące pszennej.",
+    "Grzyby oczyść, umyj, dokładnie osusz i pokrój w plasterki. Cebulę pokrój w kosteczkę.",
+    "Rozgrzej dużą patelnię i smaż filety po ok. 2 minuty z każdej strony, następnie odłóż na talerz.",
+    "Na tę samą patelnię wrzuć cebulę i delikatnie podsmaż, dodaj masło oraz grzyby i smaż mieszając przez ok. 3 minuty. Dopraw lekko solą i pieprzem.",
+    "Włóż filety z powrotem pomiędzy grzyby, wlej gorący bulion i zagotuj przez ok. 30 sekund.",
+    "Wlej śmietankę, delikatnie przemieszaj potrząsając patelnią i gotuj ok. 1 minutę, aż sos zgęstnieje. Pod koniec dodaj posiekany koperek."
+  ],
+  "notes": [
+    "Świetnie smakuje z ziemniakami (np. puree), kopytkami, kluskami serowymi, makaronem lub kaszą."
+  ]
+}

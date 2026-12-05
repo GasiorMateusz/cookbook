@@ -1,0 +1,140 @@
+{
+  "title": "Kurczak Kung Pao",
+  "cuisine": "Kuchnia chińska",
+  "servings": "3 porcje",
+  "source": "https://www.kwestiasmaku.com/przepis/kurczak-kung-pao",
+  "tags": [
+    "obiad",
+    "stir-fry",
+    "kurczak",
+    "chińska"
+  ],
+  "ingredients": [
+    {
+      "name": "filet z kurczaka",
+      "quantity": 600,
+      "unit": "g"
+    },
+    {
+      "name": "ryż jaśminowy",
+      "quantity": 300,
+      "unit": "g"
+    },
+    {
+      "name": "olej roślinny",
+      "quantity": 3,
+      "unit": "łyżka"
+    },
+    {
+      "name": "papryka czerwona",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "mała"
+    },
+    {
+      "name": "papryka biała lub zielona",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "mała"
+    },
+    {
+      "name": "dymka",
+      "quantity": 1,
+      "unit": "pęczek",
+      "note": "mały"
+    },
+    {
+      "name": "imbir",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "drobno starty"
+    },
+    {
+      "name": "czosnek",
+      "quantity": 3,
+      "unit": "ząbek"
+    },
+    {
+      "name": "pieprz syczuański",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "ziarna"
+    },
+    {
+      "name": "papryczka chili suszona",
+      "quantity": 2,
+      "unit": "szt."
+    },
+    {
+      "name": "orzeszki ziemne",
+      "quantity": 0.5,
+      "unit": "szklanka"
+    },
+    {
+      "name": "sos sojowy",
+      "quantity": 30,
+      "unit": "ml",
+      "note": "marynata"
+    },
+    {
+      "name": "skrobia ziemniaczana",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "marynata"
+    },
+    {
+      "name": "wino ryżowe Shaoxing",
+      "quantity": 30,
+      "unit": "ml",
+      "note": "marynata (lub mirin / białe wino)"
+    },
+    {
+      "name": "sos sojowy",
+      "quantity": 60,
+      "unit": "ml",
+      "note": "sos"
+    },
+    {
+      "name": "bulion lub woda",
+      "quantity": 125,
+      "unit": "ml",
+      "note": "sos"
+    },
+    {
+      "name": "ocet ryżowy",
+      "quantity": 30,
+      "unit": "ml",
+      "note": "sos"
+    },
+    {
+      "name": "wino ryżowe Shaoxing",
+      "quantity": 30,
+      "unit": "ml",
+      "note": "sos (lub mirin / białe wino)"
+    },
+    {
+      "name": "cukier",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "sos"
+    },
+    {
+      "name": "skrobia ziemniaczana",
+      "quantity": 2,
+      "unit": "łyżeczka",
+      "note": "sos"
+    }
+  ],
+  "steps": [
+    "Filet z kurczaka pokrój w kostkę, wymieszaj ze składnikami marynaty i odstaw na ok. 15 minut.",
+    "Nastaw ryż jaśminowy do ugotowania według instrukcji na opakowaniu. Wymieszaj w miseczce wszystkie składniki sosu.",
+    "Papryki pokrój w kostkę, dymkę posiekaj (oddziel białą część od zielonej), imbir i czosnek obierz i zetrzyj na drobnej tarce. Pieprz syczuański i suszone papryczki chili roztłucz w moździerzu.",
+    "W woku na 2 łyżkach oleju podsmaż kurczaka z marynatą przez ok. 3–4 minuty, co chwilę mieszając i zeskrobując przywierający sos.",
+    "Dodaj pozostałą łyżkę oleju oraz papryki, imbir, czosnek, pieprz syczuański i suszone chili. Smaż mieszając przez 3 minuty, pod koniec dodając białe części dymki i orzeszki ziemne.",
+    "Wlej wymieszany sos i zagotuj, mieszając przez ok. 30 sekund, aż sos zgęstnieje.",
+    "Posyp zieloną częścią dymki i podawaj z ryżem."
+  ],
+  "notes": [
+    "Chińskie wino ryżowe Shaoxing można zastąpić mirinem, winem śliwkowym, słodkim sherry lub białym winem."
+  ]
+}

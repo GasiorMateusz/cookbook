@@ -1,0 +1,78 @@
+{
+  "title": "Makaron Primavera z kurczakiem",
+  "cuisine": "Kuchnia włoska",
+  "servings": "2 porcje",
+  "source": "https://www.kwestiasmaku.com/przepis/makaron-primavera-z-kurczakiem",
+  "tags": [
+    "obiad",
+    "makaron",
+    "kurczak",
+    "szybkie",
+    "włoska"
+  ],
+  "ingredients": [
+    {
+      "name": "makaron",
+      "quantity": 125,
+      "unit": "g"
+    },
+    {
+      "name": "filet z kurczaka",
+      "quantity": 125,
+      "unit": "g"
+    },
+    {
+      "name": "czosnek",
+      "quantity": 3,
+      "unit": "ząbek"
+    },
+    {
+      "name": "cukinia",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "mała"
+    },
+    {
+      "name": "oliwa z oliwek",
+      "quantity": 2,
+      "unit": "łyżka"
+    },
+    {
+      "name": "masło",
+      "quantity": 2,
+      "unit": "łyżka"
+    },
+    {
+      "name": "pomidor",
+      "quantity": 1,
+      "unit": "szt."
+    },
+    {
+      "name": "oregano suszone",
+      "quantity": 1,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "szczypiorek",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "posiekany"
+    },
+    {
+      "name": "parmezan lub grana padano",
+      "note": "tarty, do podania"
+    },
+    {
+      "name": "sól i pieprz",
+      "note": "do smaku"
+    }
+  ],
+  "steps": [
+    "Nastaw osoloną wodę i ugotuj makaron al dente.",
+    "Kurczaka pokrój w poprzek na cienkie plasterki, a następnie na mniejsze paseczki. Czosnek przeciśnij przez praskę, a cukinię potnij obieraczką do warzyw na cienkie paseczki (z pominięciem gniazd nasiennych).",
+    "Na dużej patelni na oliwie i maśle podsmaż kurczaka doprawionego solą, pieprzem, połową czosnku i oregano przez ok. 3 minuty.",
+    "Dodaj obranego i pokrojonego w kostkę pomidora, dopraw solą i pieprzem i smaż mieszając przez ok. 3 minuty, aż powstanie sos.",
+    "Dodaj cukinię oraz resztę czosnku i smaż przez ok. 3 minuty, aż zmięknie. Wlej kilka łyżek wody z gotowania makaronu, aby uzyskać lekki sos.",
+    "Wrzuć ugotowany makaron, wymieszaj i chwilę podgrzewaj. Pod koniec dodaj szczypiorek i podawaj z tartym parmezanem."
+  ]
+}

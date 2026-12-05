@@ -1,0 +1,92 @@
+{
+  "title": "Łosoś teriyaki z salsą z mango",
+  "cuisine": "Kuchnia azjatycka",
+  "cookTime": "15 min",
+  "servings": "2 porcje",
+  "source": "https://przepisy.lidl.pl/przepis/losos-teriyaki-z-salsa-z-mango",
+  "tags": [
+    "obiad",
+    "ryby",
+    "szybkie",
+    "azjatyckie"
+  ],
+  "ingredients": [
+    {
+      "name": "łosoś",
+      "quantity": 800,
+      "unit": "g",
+      "note": "filet bez skóry"
+    },
+    {
+      "name": "sos teriyaki",
+      "quantity": 4,
+      "unit": "łyżka"
+    },
+    {
+      "name": "olej rzepakowy",
+      "quantity": 1,
+      "unit": "łyżka"
+    },
+    {
+      "name": "mango",
+      "quantity": 200,
+      "unit": "g",
+      "note": "w plastrach, z syropu lub świeże"
+    },
+    {
+      "name": "awokado",
+      "quantity": 1,
+      "unit": "szt."
+    },
+    {
+      "name": "cebula czerwona",
+      "quantity": 0.5,
+      "unit": "szt."
+    },
+    {
+      "name": "papryczka chili czerwona",
+      "quantity": 0.5,
+      "unit": "szt."
+    },
+    {
+      "name": "kolendra świeża",
+      "quantity": 1,
+      "unit": "garść"
+    },
+    {
+      "name": "sok z limonki",
+      "quantity": 3,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "skórka z limonki",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "tarta"
+    },
+    {
+      "name": "sól",
+      "note": "do smaku"
+    },
+    {
+      "name": "pieprz czarny",
+      "note": "do smaku"
+    },
+    {
+      "name": "limonka",
+      "quantity": 0.25,
+      "unit": "szt.",
+      "note": "do podania"
+    },
+    {
+      "name": "zioła włoskie",
+      "note": "do posypania"
+    }
+  ],
+  "steps": [
+    "Mango dokładnie odsącz z syropu i pokrój w drobną kostkę. Dodaj pokrojone w kostkę awokado, drobno posiekaną czerwoną cebulę, chili oraz kolendrę. Skrop sokiem z limonki, dodaj otartą skórkę, dopraw solą i pieprzem i delikatnie wymieszaj.",
+    "Filety z łososia osusz, pokrój na dwa kawałki po 400 g, posmaruj sosem teriyaki i odstaw na 10 minut.",
+    "Rozgrzej patelnię z olejem i smaż łososia przez ok. 3–4 minuty z każdej strony, aż będzie rumiany i soczysty. Pod koniec smażenia polej pozostałym sosem teriyaki.",
+    "Na talerzu ułóż łososia, nałóż dużą porcję salsy z mango, posyp ziołami i podawaj z cząstkami limonki."
+  ]
+}

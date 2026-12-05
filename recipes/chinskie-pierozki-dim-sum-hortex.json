@@ -1,0 +1,204 @@
+{
+  "title": "Chińskie pierożki dim sum (ciasto i 3 farsze)",
+  "cuisine": "Kuchnia chińska",
+  "source": "https://hortex.pl/porady/chinskie-pierozki-dim-sum-jak-zrobic-pomysly-na-nadzienie/",
+  "tags": [
+    "obiad",
+    "pierogi",
+    "na parze",
+    "azjatyckie"
+  ],
+  "ingredients": [
+    {
+      "name": "mąka ryżowa",
+      "quantity": 250,
+      "unit": "g",
+      "note": "ciasto"
+    },
+    {
+      "name": "mąka pszenna",
+      "quantity": 250,
+      "unit": "g",
+      "note": "ciasto"
+    },
+    {
+      "name": "woda",
+      "quantity": 350,
+      "unit": "ml",
+      "note": "ciasto, gorąca"
+    },
+    {
+      "name": "sól",
+      "quantity": 2,
+      "unit": "łyżeczka",
+      "note": "ciasto"
+    },
+    {
+      "name": "cukier",
+      "quantity": 5,
+      "unit": "łyżeczka",
+      "note": "ciasto"
+    },
+    {
+      "name": "olej rzepakowy",
+      "quantity": 5,
+      "unit": "łyżka",
+      "note": "ciasto"
+    },
+    {
+      "name": "mięso mielone wieprzowe",
+      "quantity": 250,
+      "unit": "g",
+      "note": "farsz mięsny"
+    },
+    {
+      "name": "imbir",
+      "quantity": 1,
+      "unit": "kawałek",
+      "note": "farsz mięsny, korzeń ok. 4 cm"
+    },
+    {
+      "name": "groszek zielony mrożony",
+      "quantity": 0.33,
+      "unit": "opakowanie",
+      "note": "farsz mięsny"
+    },
+    {
+      "name": "sos sojowy",
+      "quantity": 4,
+      "unit": "łyżka",
+      "note": "farsz mięsny"
+    },
+    {
+      "name": "olej sezamowy",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "farsz mięsny"
+    },
+    {
+      "name": "kolendra świeża",
+      "quantity": 1,
+      "unit": "pęczek",
+      "note": "farsz mięsny"
+    },
+    {
+      "name": "pieprz czarny",
+      "quantity": 2,
+      "unit": "łyżeczka",
+      "note": "farsz mięsny"
+    },
+    {
+      "name": "krewetki",
+      "quantity": 100,
+      "unit": "g",
+      "note": "farsz z krewetkami, surowe, obrane"
+    },
+    {
+      "name": "oliwa z oliwek",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "farsz z krewetkami"
+    },
+    {
+      "name": "papryczka chili",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "farsz z krewetkami, świeża"
+    },
+    {
+      "name": "pędy bambusa",
+      "quantity": 100,
+      "unit": "g",
+      "note": "farsz z krewetkami"
+    },
+    {
+      "name": "fasolka szparagowa zielona mrożona",
+      "quantity": 0.33,
+      "unit": "opakowanie",
+      "note": "farsz z krewetkami"
+    },
+    {
+      "name": "sos sojowy",
+      "quantity": 4,
+      "unit": "łyżka",
+      "note": "farsz z krewetkami"
+    },
+    {
+      "name": "olej sezamowy",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "farsz z krewetkami"
+    },
+    {
+      "name": "ocet ryżowy",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "farsz z krewetkami"
+    },
+    {
+      "name": "ziarna sezamu",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "farsz z krewetkami"
+    },
+    {
+      "name": "szczypiorek",
+      "quantity": 1,
+      "unit": "pęczek",
+      "note": "farsz z krewetkami"
+    },
+    {
+      "name": "bób mrożony",
+      "quantity": 0.33,
+      "unit": "opakowanie",
+      "note": "farsz wege"
+    },
+    {
+      "name": "mieszanka warzyw azjatyckich mrożona",
+      "quantity": 0.5,
+      "unit": "opakowanie",
+      "note": "farsz wege"
+    },
+    {
+      "name": "sos sojowy",
+      "quantity": 3,
+      "unit": "łyżka",
+      "note": "farsz wege"
+    },
+    {
+      "name": "kiełki fasoli mung",
+      "quantity": 50,
+      "unit": "g",
+      "note": "farsz wege"
+    },
+    {
+      "name": "kukurydza konserwowa",
+      "quantity": 100,
+      "unit": "g",
+      "note": "farsz wege"
+    },
+    {
+      "name": "olej sezamowy",
+      "quantity": 3,
+      "unit": "łyżka",
+      "note": "farsz wege"
+    },
+    {
+      "name": "orzechy nerkowca",
+      "quantity": 4,
+      "unit": "łyżka",
+      "note": "farsz wege"
+    }
+  ],
+  "steps": [
+    "Ciasto: Do dużej miski wsyp mąkę ryżową, mąkę pszenną, sól oraz cukier. Zalej wrzątkiem i dokładnie wymieszaj drewnianą łyżką.",
+    "Gdy masa nieco przestygnie, przełóż ją na posypaną mąką stolnicę i zagniataj, aż ciasto będzie elastyczne i przestanie kleić się do rąk. Przełóż do miski, przykryj ściereczką lub folią i odstaw na co najmniej 30 minut.",
+    "Odrywaj po kawałku ciasta, rozwałkowuj na bardzo cienkie placki o średnicy ok. 10–12 cm i każdy lekko posmaruj olejem.",
+    "Farsz mięsny: Ugotuj groszek i odcedź. Imbir obierz i zetrzyj na drobnej tarce, kolendrę drobno posiekaj. Wymieszaj w misce mięso mielone, groszek, imbir, kolendrę, olej sezamowy, sos sojowy i czarny pieprz. Uformuj sakiewki i gotuj na parze przez 20 minut.",
+    "Farsz z krewetkami: Papryczkę chili pokrój w cienkie paski i zalej oliwą (najlepiej na noc w lodówce). Krewetki przelej wrzątkiem i drobno posiekaj, pędy bambusa posiekaj, a fasolkę ugotuj al dente i odcedź. Połącz składniki farszu, uformuj pierożki i gotuj na parze ok. 15 minut. Podawaj ze szczypiorkiem i sosem z octu ryżowego, oleju sezamowego, sosu sojowego oraz podprażonego sezamu.",
+    "Farsz wege: Bób ugotuj al dente, przelej zimną wodą i obierz ze skórki. Mieszankę warzyw podsmaż na patelni, orzechy nerkowca rozgnieć w moździerzu, kukurydzę odcedź. Wymieszaj z kiełkami, sosem sojowym i olejem sezamowym. Uformuj pierożki i gotuj na parze ok. 10–15 minut."
+  ],
+  "notes": [
+    "Przepis zawiera ciasto bazowe oraz trzy propozycje nadzienia do wyboru (mięsne, z krewetkami i wegetariańskie)."
+  ]
+}
