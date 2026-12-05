@@ -21,6 +21,7 @@ async function main() {
     { name: 'Hash Routing & Storage Validators', entry: 'tests/routing_storage.test.ts', fnName: 'runRoutingStorageTests' },
     { name: 'Recipe Export (.json & .zip)', entry: 'tests/recipe_export.test.ts', fnName: 'runRecipeExportTests' },
     { name: 'Shopping List Aggregation', entry: 'tests/shopping_list.test.ts', fnName: 'runShoppingListTests' },
+    { name: 'Cooking Date History', entry: 'tests/cooked_history.test.ts', fnName: 'runCookedHistoryTests' },
   ];
 
   for (const t of tiers) {

@@ -21,6 +21,7 @@ export function buildRecipeJson(recipe: ParsedRecipe): string {
     })),
     steps: recipe.steps.map((s) => s.text),
     notes: recipe.notes,
+    cookedDates: recipe.cookedDates,
   });
 }
 

@@ -5,6 +5,7 @@ import {
   parseIngredientLine,
   toCleanStructuredIngredient,
 } from './ingredientSchema';
+import { normalizeCookedDates } from './cookedHistory';
 
 export interface RecipeJsonRecord {
   title: string;
@@ -17,6 +18,7 @@ export interface RecipeJsonRecord {
   ingredients: StructuredIngredient[];
   steps: string[];
   notes?: string[];
+  cookedDates?: string[];
 }
 
 /**
@@ -191,6 +193,8 @@ export function parseRecipeJson(data: unknown, slug: string, rawText?: string): 
     ? rec.notes.map((n) => String(n).trim()).filter(Boolean)
     : [];
 
+  const cookedDates = normalizeCookedDates(rec.cookedDates);
+
   return {
     slug,
     title,
@@ -204,6 +208,7 @@ export function parseRecipeJson(data: unknown, slug: string, rawText?: string): 
     ingredients,
     steps,
     notes,
+    ...(cookedDates.length > 0 ? { cookedDates } : {}),
   };
 }
 
@@ -325,6 +330,7 @@ export function formatRecipeFile(recipe: {
   ingredients: Array<StructuredIngredient | string>;
   steps: string[];
   notes?: string[];
+  cookedDates?: string[];
 }): string {
   const structuredIngredients = recipe.ingredients
     .map((ing) =>
@@ -333,6 +339,8 @@ export function formatRecipeFile(recipe: {
         : toCleanStructuredIngredient(ing)
     )
     .filter((ing) => ing.name.length > 0);
+
+  const cookedDates = normalizeCookedDates(recipe.cookedDates);
 
   const payload: RecipeJsonRecord = {
     title: recipe.title,
@@ -345,6 +353,7 @@ export function formatRecipeFile(recipe: {
     ingredients: structuredIngredients,
     steps: recipe.steps,
     ...(recipe.notes && recipe.notes.length > 0 ? { notes: recipe.notes } : {}),
+    ...(cookedDates.length > 0 ? { cookedDates } : {}),
   };
 
   return `${JSON.stringify(payload, null, 2)}\n`;

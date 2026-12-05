@@ -6,6 +6,7 @@ import {
   validateNumberArray,
   validateFontOffset,
   validateShoppingPlan,
+  validateCookedDatesMap,
   readStorage,
   writeStorage,
   clearMemoryStore,
@@ -20,6 +21,7 @@ export async function runRoutingStorageTests(runner: TestRunner) {
     assert.deepStrictEqual(parseHashRoute('#/recipe/szakszuka'), { type: 'recipe', slug: 'szakszuka' });
     assert.deepStrictEqual(parseHashRoute('#/cuisine/wloska?ref=1'), { type: 'cuisine', slug: 'wloska' });
     assert.deepStrictEqual(parseHashRoute('#/shopping'), { type: 'shopping' });
+    assert.deepStrictEqual(parseHashRoute('#/history'), { type: 'history' });
     assert.deepStrictEqual(parseHashRoute('#/unknown/path'), { type: 'not-found', path: '/unknown/path' });
   });
 
@@ -39,6 +41,13 @@ export async function runRoutingStorageTests(runner: TestRunner) {
         { slug: '', count: 3 },
       ]),
       [{ slug: 'szakszuka', count: 3 }]
+    );
+    assert.deepStrictEqual(
+      validateCookedDatesMap({
+        szakszuka: ['2026-12-01', '2026-12-05', '2026-12-01', '2026-02-31', 'bad'],
+        '': ['2026-12-05'],
+      }),
+      { szakszuka: ['2026-12-05', '2026-12-01'] }
     );
   });
 

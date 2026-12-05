@@ -3,6 +3,7 @@ export type Route =
   | { type: 'recipe'; slug: string }
   | { type: 'cuisine'; slug: string }
   | { type: 'shopping' }
+  | { type: 'history' }
   | { type: 'not-found'; path: string };
 
 export interface StructuredIngredient {
@@ -49,6 +50,7 @@ export interface ParsedRecipe extends RecipeMetadata {
   ingredients: IngredientItem[];
   steps: RecipeStep[];
   notes: string[];
+  cookedDates?: string[];
   isCustom?: boolean;
   isEdited?: boolean;
   createdAt?: number;

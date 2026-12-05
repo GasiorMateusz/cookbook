@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 import type { ShoppingPlanItem } from '../types';
+import { normalizeCookedDates } from '../lib/cookedHistory';
 
 export const STORAGE_KEYS = {
   THEME: 'cookbook_theme',
@@ -9,6 +10,7 @@ export const STORAGE_KEYS = {
   PANTRY: 'cookbook_pantry',
   SHOPPING_PLAN: 'cookbook_shopping_plan',
   SHOPPING_CHECKED: 'cookbook_shopping_checked',
+  COOKED_DATES: 'cookbook_cooked_dates',
   CHECKED_INGREDIENTS_PREFIX: 'cookbook_checked_ing_',
   CHECKED_STEPS_PREFIX: 'cookbook_checked_steps_',
   FONT_OFFSET: 'cookbook_font_offset',
@@ -117,6 +119,17 @@ export function validateShoppingPlan(val: unknown): ShoppingPlanItem[] {
     }
   }
   return Array.from(bySlug.entries()).map(([slug, count]) => ({ slug, count }));
+}
+
+export function validateCookedDatesMap(val: unknown): Record<string, string[]> {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return {};
+  const result: Record<string, string[]> = {};
+  for (const [slug, dates] of Object.entries(val as Record<string, unknown>)) {
+    const cleanSlug = slug.trim();
+    if (!cleanSlug) continue;
+    result[cleanSlug] = normalizeCookedDates(dates);
+  }
+  return result;
 }
 
 export interface CustomRecipeRecord {
