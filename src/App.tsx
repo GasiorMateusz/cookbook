@@ -468,35 +468,19 @@ export default function App() {
               </button>
             )}
 
-            {route.type === 'cuisine' || route.type === 'shopping' || route.type === 'history' || route.type === 'measurements' ? (
-              <button
-                type="button"
-                onClick={() => navigate('#/')}
-                className="font-extrabold text-lg tracking-tight truncate cursor-pointer"
-              >
-                {route.type === 'cuisine'
-                  ? `Kuchnia: ${cuisineFilterRecipes[0]?.cuisine ?? route.slug}`
-                  : route.type === 'shopping'
-                    ? 'Lista zakupów'
-                    : route.type === 'history'
-                      ? 'Historia gotowania'
-                      : 'Miary kuchenne'}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => navigate('#/')}
-                aria-label="Przepisy"
-                className="shrink-0 rounded-lg cursor-pointer"
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}favicon.png`}
-                  alt=""
-                  aria-hidden="true"
-                  className="w-7 h-7 object-contain block"
-                />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => navigate('#/')}
+              aria-label="Przepisy"
+              className="shrink-0 rounded-lg cursor-pointer"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}favicon.png`}
+                alt=""
+                aria-hidden="true"
+                className="w-7 h-7 object-contain block"
+              />
+            </button>
 
             {!isOnline && (
               <span
