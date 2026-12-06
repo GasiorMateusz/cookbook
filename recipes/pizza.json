@@ -1,0 +1,89 @@
+{
+  "title": "Pizza (poolish)",
+  "cuisine": "Włoska",
+  "prepTime": "30 min",
+  "servings": "2 pizze",
+  "source": "https://youtu.be/u7Hd6ZzKgBM",
+  "tags": [
+    "obiad",
+    "kolacja",
+    "pizza",
+    "ciasto"
+  ],
+  "ingredients": [
+    {
+      "name": "woda",
+      "quantity": 100,
+      "unit": "g",
+      "note": "do zaczynu (poolish)"
+    },
+    {
+      "name": "drożdże suche",
+      "quantity": 2,
+      "unit": "g",
+      "note": "lub 4 g świeżych (2× więcej)"
+    },
+    {
+      "name": "cukier",
+      "quantity": 2,
+      "unit": "g",
+      "note": "do zaczynu"
+    },
+    {
+      "name": "mąka pszenna",
+      "quantity": 100,
+      "unit": "g",
+      "note": "do zaczynu (poolish)"
+    },
+    {
+      "name": "woda",
+      "quantity": 130,
+      "unit": "g",
+      "note": "zimna, do drugiego etapu"
+    },
+    {
+      "name": "sól",
+      "quantity": 2,
+      "unit": "g",
+      "note": "ok. 2,5% mąki (lub mniej wg uznania)"
+    },
+    {
+      "name": "mąka pszenna",
+      "quantity": 230,
+      "unit": "g",
+      "note": "do drugiego etapu (+ dodatkowa do obtaczania)"
+    },
+    {
+      "name": "oliwa z oliwek",
+      "note": "do natłuszczenia dłoni przy formowaniu kuli"
+    },
+    {
+      "name": "rukola"
+    },
+    {
+      "name": "gruszka"
+    },
+    {
+      "name": "pieczarki"
+    },
+    {
+      "name": "ser żółty"
+    },
+    {
+      "name": "prosciutto cotto"
+    }
+  ],
+  "steps": [
+    "Etap 1 (poolish): Wymieszaj 100 g wody, 2 g suchych drożdży (lub 4 g świeżych), 2 g cukru oraz 100 g mąki. Odstaw na 1 godzinę w temperaturze pokojowej, a następnie włóż do lodówki na 16–24 godziny.",
+    "Etap 2: Do zaczynu dodaj 130 g zimnej wody, 2 g soli i 230 g mąki. Wymieszaj/wyrób ciasto i odstaw na 15 minut.",
+    "Opcjonalnie (druga fermentacja): złóż ciasto kilkukrotnie, przełóż do szczelnego pojemnika i wstaw do lodówki na kolejne 16–24 godziny; przed formowaniem kuli wyjmij na ok. 1 godzinę w temperaturze pokojowej.",
+    "Podziel ciasto na 2 części, natłuść dłonie oliwą, uformuj kule (podwijając ciasto od spodu na blacie i rozciągając na boki) i odstaw na 1–2 godziny w temperaturze pokojowej (lub 2–4 godziny po drugiej fermentacji).",
+    "Obtocz kulę 3 razy w mące — natłuszczone oliwą dłonie nie będą się kleić.",
+    "Uformuj placek: najpierw wyciskaj powietrze ku brzegom, naciskając ciasto opuszkami palców (bez rozciągania). Dopiero potem delikatnie je rozciągnij, nakładając na dłonie.",
+    "Nałóż ulubiony sos oraz dodatki (ser żółty, pieczarki, prosciutto cotto, gruszkę, a po upieczeniu rukolę) i upiecz pizzę."
+  ],
+  "notes": [
+    "Świeżych drożdży daje się zwykle ok. 2× więcej niż suchych.",
+    "Proporcje przeskalowane na 2 pizze (1/3 przepisu z filmu, w odniesieniu do 100 g wody w zaczynie poolish 1:1; łączna hydracja ~70%)."
+  ]
+}
