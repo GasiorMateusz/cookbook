@@ -50,6 +50,7 @@ interface ShoppingListViewProps {
   onUpdateOverride: (key: string, override: ShoppingItemOverride | null) => void;
   onClearPlan: () => void;
   onToggleChecked: (key: string) => void;
+  onInvertChecked: (keys: string[]) => void;
   onClearChecked: () => void;
   onSelectRecipe: (slug: string) => void;
   onBrowseCatalog: () => void;
@@ -75,6 +76,7 @@ export function ShoppingListView({
   onUpdateOverride,
   onClearPlan,
   onToggleChecked,
+  onInvertChecked,
   onClearChecked,
   onSelectRecipe,
   onBrowseCatalog,
@@ -624,7 +626,7 @@ export function ShoppingListView({
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold tracking-tight">Suma składników</h2>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {pantryItems.length > 0 && (
               <label className="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none">
                 <input
@@ -637,6 +639,17 @@ export function ShoppingListView({
                   Ukryj z lodówki
                 </span>
               </label>
+            )}
+            {visibleIngredients.length > 0 && (
+              <button
+                type="button"
+                onClick={() => onInvertChecked(visibleIngredients.map((item) => item.key))}
+                className={`text-xs font-medium cursor-pointer ${
+                  isDark ? 'text-neutral-400 hover:text-white' : 'text-neutral-500 hover:text-neutral-900'
+                }`}
+              >
+                Odwróć zaznaczenie
+              </button>
             )}
             {checkedKeys.length > 0 && (
               <button

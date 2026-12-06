@@ -9,8 +9,10 @@ import {
   formatCustomShoppingItemsText,
   formatShoppingListText,
   getCustomItemBucketKey,
+  invertCheckedShoppingKeys,
   mergeCustomShoppingItem,
   parseIngredientLine,
+  splitCustomShoppingLines,
 } from '../src/lib/shoppingList.ts';
 import { parseRecipe } from '../src/lib/recipeParser.ts';
 
@@ -245,8 +247,7 @@ export async function runShoppingListTests(runner: TestRunner) {
 
     // Export helpers
     const txt = formatCustomShoppingItemsText(res2.items);
-    assert.ok(txt.includes('1,1 kg pomidor'));
-    assert.ok(txt.includes('chleb żytni'));
+    assert.strictEqual(txt, '1,1 kg pomidor, chleb żytni');
 
     const json = JSON.parse(buildCustomShoppingItemsJson(res2.items));
     assert.strictEqual(json.length, 2);
@@ -299,5 +300,20 @@ export async function runShoppingListTests(runner: TestRunner) {
     );
     assert.strictEqual(withExcluded.some((i) => i.name === 'twaróg'), false);
     assert.strictEqual(withExcluded.some((i) => i.name === 'ser żółty'), true);
+  });
+
+  await runner.test('inverts checked shopping keys for target list while preserving hidden keys', () => {
+    const inverted = invertCheckedShoppingKeys(['a', 'hidden'], ['a', 'b', 'c']);
+    assert.deepStrictEqual(inverted, ['hidden', 'b', 'c']);
+
+    const invertedBack = invertCheckedShoppingKeys(inverted, ['a', 'b', 'c']);
+    assert.deepStrictEqual(invertedBack, ['hidden', 'a']);
+  });
+
+  await runner.test('splits comma-separated custom ingredients while preserving decimals and notes', () => {
+    assert.deepStrictEqual(
+      splitCustomShoppingLines('1,1 kg pomidor, chleb żytni, masło (zimne, niesolone),'),
+      ['1,1 kg pomidor', 'chleb żytni', 'masło (zimne, niesolone)']
+    );
   });
 }

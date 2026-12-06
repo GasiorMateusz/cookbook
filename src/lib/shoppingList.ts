@@ -19,6 +19,43 @@ export { formatAggregatedQuantity, formatUnitLabel, parseIngredientLine };
 
 export const CUSTOM_SHOPPING_SOURCE_LABEL = 'Dodane ręcznie';
 
+/**
+ * Splits a comma-separated custom ingredients input into individual entries,
+ * preserving decimal commas (e.g. "1,5 kg") and commas inside parentheses.
+ */
+export function splitCustomShoppingLines(rawInput: string): string[] {
+  const parts: string[] = [];
+  let current = '';
+  let parenDepth = 0;
+
+  for (let i = 0; i < rawInput.length; i++) {
+    const ch = rawInput[i];
+    if (ch === '(') {
+      parenDepth++;
+      current += ch;
+    } else if (ch === ')') {
+      if (parenDepth > 0) parenDepth--;
+      current += ch;
+    } else if (ch === ',' && parenDepth === 0) {
+      const prev = rawInput[i - 1] ?? '';
+      const next = rawInput[i + 1] ?? '';
+      if (/\d/.test(prev) && /\d/.test(next)) {
+        current += ch;
+      } else {
+        const trimmed = current.trim();
+        if (trimmed) parts.push(trimmed);
+        current = '';
+      }
+    } else {
+      current += ch;
+    }
+  }
+
+  const trimmed = current.trim();
+  if (trimmed) parts.push(trimmed);
+  return parts;
+}
+
 export function createCustomShoppingItem(rawLine: string, id?: string): CustomShoppingItem | null {
   const trimmed = rawLine.trim();
   if (!trimmed) return null;
@@ -134,7 +171,7 @@ export function formatCustomShoppingItemsText(items: CustomShoppingItem[]): stri
       const noteSuffix = item.note ? ` (${item.note})` : '';
       return qtyStr ? `${qtyStr} ${item.name}${noteSuffix}` : `${item.name}${noteSuffix}`;
     })
-    .join('\n');
+    .join(', ');
 }
 
 export function buildCustomShoppingItemsJson(items: CustomShoppingItem[]): string {
@@ -333,4 +370,23 @@ export function formatShoppingListText(
     'Lista składników:',
     ...ingredientLines,
   ].join('\n');
+}
+
+/**
+ * Inverts checked state for the given target ingredient keys while preserving
+ * any checked keys outside `targetKeys` (e.g. hidden pantry items).
+ */
+export function invertCheckedShoppingKeys(
+  currentChecked: string[],
+  targetKeys: string[]
+): string[] {
+  const prevSet = new Set(currentChecked);
+  const targetSet = new Set(targetKeys);
+  const next = currentChecked.filter((key) => !targetSet.has(key));
+  for (const key of targetKeys) {
+    if (!prevSet.has(key)) {
+      next.push(key);
+    }
+  }
+  return next;
 }

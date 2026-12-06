@@ -7,9 +7,12 @@ import type {
   ShoppingPlanItem,
 } from './types';
 import {
+  aggregateShoppingList,
   createCustomShoppingItem,
   getCustomItemBucketKey,
+  invertCheckedShoppingKeys,
   mergeCustomShoppingItem,
+  splitCustomShoppingLines,
 } from './lib/shoppingList';
 import { loadAllRecipes, parseRecipe } from './lib/recipeParser';
 import { RecipeList } from './components/RecipeList';
@@ -148,6 +151,18 @@ export default function App() {
     validateStringArray
   );
 
+  const shoppingIngredientsCount = useMemo(
+    () =>
+      aggregateShoppingList(
+        recipes,
+        shoppingPlan,
+        customShoppingItems,
+        shoppingOverrides,
+        excludedCustomKeys
+      ).length,
+    [recipes, shoppingPlan, customShoppingItems, shoppingOverrides, excludedCustomKeys]
+  );
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
@@ -255,25 +270,47 @@ export default function App() {
   };
 
   const handleAddCustomShoppingItem = (rawLine: string) => {
-    const item = createCustomShoppingItem(rawLine);
-    if (!item) return;
-    const { items: nextItems, merged, item: resultItem } = mergeCustomShoppingItem(
-      customShoppingItems,
-      item
-    );
-    setCustomShoppingItems(nextItems);
-    const resultKey = getCustomItemBucketKey(resultItem);
-    if (excludedCustomKeys.includes(resultKey)) {
-      setExcludedCustomKeys((prev = []) => prev.filter((k) => k !== resultKey));
+    const parts = splitCustomShoppingLines(rawLine);
+    if (parts.length === 0) return;
+
+    let nextItems = customShoppingItems;
+    let totalProcessed = 0;
+    let lastResult: { merged: boolean; item: CustomShoppingItem } | null = null;
+    const keysToUnexclude = new Set<string>();
+
+    for (const part of parts) {
+      const item = createCustomShoppingItem(part);
+      if (!item) continue;
+      const res = mergeCustomShoppingItem(nextItems, item);
+      nextItems = res.items;
+      lastResult = { merged: res.merged, item: res.item };
+      totalProcessed++;
+      keysToUnexclude.add(getCustomItemBucketKey(res.item));
     }
-    setToast({
-      message: merged
-        ? resultItem.quantity != null
-          ? `Zaktualizowano na liście: ${resultItem.name}`
-          : `Składnik już jest na liście: ${resultItem.name}`
-        : `Dodano do listy: ${resultItem.name}`,
-      autoCloseMs: 2500,
-    });
+
+    if (!lastResult) return;
+
+    setCustomShoppingItems(nextItems);
+    if (keysToUnexclude.size > 0) {
+      setExcludedCustomKeys((prev = []) => prev.filter((k) => !keysToUnexclude.has(k)));
+    }
+
+    if (totalProcessed === 1) {
+      const { merged, item: resultItem } = lastResult;
+      setToast({
+        message: merged
+          ? resultItem.quantity != null
+            ? `Zaktualizowano na liście: ${resultItem.name}`
+            : `Składnik już jest na liście: ${resultItem.name}`
+          : `Dodano do listy: ${resultItem.name}`,
+        autoCloseMs: 2500,
+      });
+    } else {
+      setToast({
+        message: `Dodano składniki do listy (${totalProcessed})`,
+        autoCloseMs: 2500,
+      });
+    }
   };
 
   const handleUpdateCustomShoppingItem = (
@@ -341,6 +378,10 @@ export default function App() {
     setCheckedShoppingKeys((prev = []) =>
       prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
     );
+  };
+
+  const handleInvertShoppingChecked = (keys: string[]) => {
+    setCheckedShoppingKeys((prev = []) => invertCheckedShoppingKeys(prev, keys));
   };
 
   const handleAddCookedDate = (slug: string, date: string) => {
@@ -512,9 +553,9 @@ export default function App() {
               }`}
             >
               <ShoppingBasketIcon className="w-5 h-5" />
-              {shoppingPlan.length + customShoppingItems.length > 0 && (
+              {shoppingIngredientsCount > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-neutral-950 text-[10px] font-bold flex items-center justify-center">
-                  {shoppingPlan.length + customShoppingItems.length}
+                  {shoppingIngredientsCount}
                 </span>
               )}
             </button>
@@ -619,6 +660,7 @@ export default function App() {
             onUpdateOverride={handleUpdateShoppingOverride}
             onClearPlan={handleClearShoppingPlan}
             onToggleChecked={handleToggleShoppingChecked}
+            onInvertChecked={handleInvertShoppingChecked}
             onClearChecked={() => setCheckedShoppingKeys([])}
             onSelectRecipe={(slug) => navigate(`#/recipe/${encodeURIComponent(slug)}`)}
             onBrowseCatalog={() => navigate('#/')}
