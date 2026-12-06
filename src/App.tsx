@@ -464,14 +464,14 @@ export default function App() {
             : 'bg-neutral-50/90 border-neutral-200/80'
         }`}
       >
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="max-w-3xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {route.type !== 'catalog' && (
               <button
                 type="button"
                 onClick={() => navigate('#/')}
                 aria-label="Powrót do listy przepisów"
-                className={`p-2 -ml-2 rounded-xl transition-colors cursor-pointer ${
+                className={`p-1.5 sm:p-2 -ml-1.5 sm:-ml-2 rounded-xl transition-colors cursor-pointer ${
                   isDark ? 'hover:bg-neutral-800 text-neutral-200' : 'hover:bg-neutral-200 text-neutral-800'
                 }`}
               >
@@ -490,7 +490,7 @@ export default function App() {
                   src={`${import.meta.env.BASE_URL}favicon.png`}
                   alt=""
                   aria-hidden="true"
-                  className="w-7 h-7 object-contain block"
+                  className="w-6 h-6 sm:w-7 sm:h-7 object-contain block"
                 />
               </button>
             )}
@@ -498,21 +498,21 @@ export default function App() {
             {!isOnline && (
               <span
                 title="Tryb offline"
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-800 text-neutral-300 border border-neutral-700"
+                className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] font-semibold bg-neutral-800 text-neutral-300 border border-neutral-700"
               >
                 <WifiOffIcon className="w-3 h-3" />
-                Offline
+                <span className="hidden sm:inline">Offline</span>
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
             {activeRecipe && (
               <button
                 type="button"
                 onClick={() => handleToggleFavorite(activeRecipe.slug)}
                 aria-label="Ulubiony przepis"
-                className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+                className={`p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
                   favorites.includes(activeRecipe.slug)
                     ? 'text-amber-400 hover:bg-amber-500/10'
                     : isDark
@@ -529,7 +529,7 @@ export default function App() {
               onClick={() => navigate(route.type === 'measurements' ? '#/' : '#/measurements')}
               aria-label="Miary kuchenne"
               title="Miary kuchenne"
-              className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+              className={`p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
                 route.type === 'measurements'
                   ? 'bg-amber-500/15 text-amber-500'
                   : isDark
@@ -545,7 +545,7 @@ export default function App() {
               onClick={() => navigate(route.type === 'history' ? '#/' : '#/history')}
               aria-label="Historia gotowania"
               title="Historia gotowania"
-              className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+              className={`p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
                 route.type === 'history'
                   ? 'bg-amber-500/15 text-amber-500'
                   : isDark
@@ -561,7 +561,7 @@ export default function App() {
               onClick={() => navigate(route.type === 'shopping' ? '#/' : '#/shopping')}
               aria-label="Lista zakupów i wybrane przepisy"
               title="Lista zakupów i wybrane przepisy"
-              className={`relative p-2.5 rounded-xl transition-colors cursor-pointer ${
+              className={`relative p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
                 route.type === 'shopping'
                   ? 'bg-amber-500/15 text-amber-500'
                   : isDark
@@ -582,7 +582,7 @@ export default function App() {
               onClick={() => setIsExportOpen(true)}
               aria-label="Eksportuj przepisy"
               title="Eksportuj przepisy do Git (.json / .zip)"
-              className={`relative p-2.5 rounded-xl transition-colors cursor-pointer ${
+              className={`relative p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
                 isDark
                   ? 'text-neutral-300 hover:bg-neutral-800'
                   : 'text-neutral-700 hover:bg-neutral-200'
@@ -604,7 +604,7 @@ export default function App() {
               }}
               aria-label="Dodaj przepis"
               title="Dodaj przepis"
-              className="p-2.5 rounded-xl bg-amber-500 text-neutral-950 hover:bg-amber-400 transition-colors cursor-pointer"
+              className="p-1.5 sm:p-2.5 rounded-xl bg-amber-500 text-neutral-950 hover:bg-amber-400 transition-colors cursor-pointer"
             >
               <PlusIcon className="w-5 h-5" />
             </button>
@@ -614,7 +614,7 @@ export default function App() {
               onClick={() => navigate(route.type === 'settings' ? '#/' : '#/settings')}
               aria-label="Ustawienia"
               title="Ustawienia"
-              className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+              className={`p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
                 route.type === 'settings'
                   ? 'bg-amber-500/15 text-amber-500'
                   : isDark
@@ -629,7 +629,7 @@ export default function App() {
               type="button"
               onClick={() => setTheme(isDark ? 'light' : 'dark')}
               aria-label={isDark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw'}
-              className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+              className={`p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
                 isDark
                   ? 'text-neutral-300 hover:bg-neutral-800'
                   : 'text-neutral-700 hover:bg-neutral-200'

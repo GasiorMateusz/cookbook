@@ -154,7 +154,7 @@ export function FloatingTimer({
   const hasTime = remainingSeconds > 0;
 
   return (
-    <div ref={containerRef} className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+    <div ref={containerRef} className="fixed bottom-15 right-5 z-40 flex flex-col items-end gap-2.5">
       {isOpen && (
         <div
           role="dialog"
