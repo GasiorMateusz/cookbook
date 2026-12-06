@@ -73,3 +73,33 @@ export function scaleServings(servings: string | undefined, scale: number): stri
 
   return `${servings} (×${formatQuantityNumber(scale)})`;
 }
+
+export interface TextSegment {
+  text: string;
+  bold: boolean;
+}
+
+const BOLD_SEGMENT_REGEX = /\*\*(.+?)\*\*/g;
+
+/**
+ * Splits text into plain and `**bold**` segments for safe inline rendering.
+ */
+export function parseBoldSegments(text: string): TextSegment[] {
+  const segments: TextSegment[] = [];
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(BOLD_SEGMENT_REGEX)) {
+    const matchIndex = match.index ?? 0;
+    if (matchIndex > lastIndex) {
+      segments.push({ text: text.slice(lastIndex, matchIndex), bold: false });
+    }
+    segments.push({ text: match[1], bold: true });
+    lastIndex = matchIndex + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    segments.push({ text: text.slice(lastIndex), bold: false });
+  }
+
+  return segments.length > 0 ? segments : [{ text, bold: false }];
+}

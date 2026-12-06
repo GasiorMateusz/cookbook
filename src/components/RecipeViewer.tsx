@@ -24,6 +24,7 @@ import { cuisineToSlug } from '../lib/search';
 import {
   RECIPE_SCALE_PRESETS,
   formatScaledIngredient,
+  parseBoldSegments,
   scaleServings,
   scaleStepText,
 } from '../lib/recipeScaling';
@@ -598,7 +599,15 @@ export function RecipeViewer({
                     style={{ fontSize: `${textSizePx}px` }}
                     className={`leading-relaxed flex-1 ${isDone ? 'line-through' : ''}`}
                   >
-                    {scaleStepText(step.text, scale)}
+                    {parseBoldSegments(scaleStepText(step.text, scale)).map((seg, i) =>
+                      seg.bold ? (
+                        <strong key={i} className="font-bold">
+                          {seg.text}
+                        </strong>
+                      ) : (
+                        <span key={i}>{seg.text}</span>
+                      )
+                    )}
                   </span>
                 </button>
               </li>
@@ -621,7 +630,17 @@ export function RecipeViewer({
           </h2>
           <ul className="list-disc pl-5 space-y-1 text-sm">
             {recipe.notes.map((note, idx) => (
-              <li key={idx}>{scaleStepText(note, scale)}</li>
+              <li key={idx}>
+                {parseBoldSegments(scaleStepText(note, scale)).map((seg, i) =>
+                  seg.bold ? (
+                    <strong key={i} className="font-bold">
+                      {seg.text}
+                    </strong>
+                  ) : (
+                    <span key={i}>{seg.text}</span>
+                  )
+                )}
+              </li>
             ))}
           </ul>
         </section>

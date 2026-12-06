@@ -1,6 +1,7 @@
 import { TestRunner, assert } from './helpers/test_framework.ts';
 import {
   formatScaledIngredient,
+  parseBoldSegments,
   scaleServings,
   scaleStepText,
 } from '../src/lib/recipeScaling.ts';
@@ -72,5 +73,20 @@ export async function runRecipeScalingTests(runner: TestRunner) {
     assert.strictEqual(scaleServings('na {2} blachy', 3), 'na 6 blachy');
     assert.strictEqual(scaleServings('duża porcja', 2), 'duża porcja (×2)');
     assert.strictEqual(scaleServings(undefined, 2), undefined);
+  });
+
+  await runner.test('parses **bold** segments in scaled step text', () => {
+    const step = 'Wymieszaj **{100} g wody** z **{2} g drożdży** i odstaw na 15 min.';
+    const scaled = scaleStepText(step, 2);
+    assert.deepStrictEqual(parseBoldSegments(scaled), [
+      { text: 'Wymieszaj ', bold: false },
+      { text: '200 g wody', bold: true },
+      { text: ' z ', bold: false },
+      { text: '4 g drożdży', bold: true },
+      { text: ' i odstaw na 15 min.', bold: false },
+    ]);
+    assert.deepStrictEqual(parseBoldSegments('Zwykły tekst bez **niedomknięcia'), [
+      { text: 'Zwykły tekst bez **niedomknięcia', bold: false },
+    ]);
   });
 }
