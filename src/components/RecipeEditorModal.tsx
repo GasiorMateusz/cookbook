@@ -566,7 +566,7 @@ export function RecipeEditorModal({
                           onChange={(e) => updateField('quantity', e.target.value)}
                           placeholder="Ilość"
                           aria-label={`Ilość składnika ${idx + 1}`}
-                          className={`w-20 shrink-0 px-2.5 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
+                          className={`w-24 shrink-0 px-2.5 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
                             isDark
                               ? 'bg-neutral-950 border-neutral-800 text-neutral-100 placeholder-neutral-500'
                               : 'bg-white border-neutral-300 text-neutral-900 placeholder-neutral-400'
@@ -577,7 +577,7 @@ export function RecipeEditorModal({
                           value={ing.unit}
                           onChange={(e) => updateField('unit', e.target.value)}
                           aria-label={`Jednostka składnika ${idx + 1}`}
-                          className={`w-28 shrink-0 px-2 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
+                          className={`flex-1 sm:w-36 sm:flex-none px-2 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
                             isDark
                               ? 'bg-neutral-950 border-neutral-800 text-neutral-100'
                               : 'bg-white border-neutral-300 text-neutral-900'
@@ -592,31 +592,6 @@ export function RecipeEditorModal({
                           {hasCustomUnit && <option value={ing.unit}>{ing.unit}</option>}
                         </select>
 
-                        <input
-                          ref={(el) => {
-                            ingredientInputRefs.current[idx] = el;
-                          }}
-                          type="text"
-                          value={ing.name}
-                          onChange={(e) => updateField('name', e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
-                              e.preventDefault();
-                              if (idx === ingredients.length - 1) {
-                                handleAddIngredient(true);
-                              } else {
-                                ingredientInputRefs.current[idx + 1]?.focus();
-                              }
-                            }
-                          }}
-                          placeholder={`Składnik ${idx + 1} (np. pomidor)`}
-                          className={`flex-1 min-w-0 px-3 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
-                            isDark
-                              ? 'bg-neutral-950 border-neutral-800 text-neutral-100 placeholder-neutral-500'
-                              : 'bg-white border-neutral-300 text-neutral-900 placeholder-neutral-400'
-                          }`}
-                        />
-
                         {ingredients.length > 1 && (
                           <button
                             type="button"
@@ -624,7 +599,7 @@ export function RecipeEditorModal({
                               setIngredients((prev) => prev.filter((_, i) => i !== idx))
                             }
                             aria-label={`Usuń składnik ${idx + 1}`}
-                            className={`p-2 rounded-lg border transition-colors shrink-0 cursor-pointer ${
+                            className={`ml-auto p-2 rounded-lg border transition-colors shrink-0 cursor-pointer ${
                               isDark
                                 ? 'border-neutral-800 text-neutral-400 hover:text-rose-400'
                                 : 'border-neutral-200 text-neutral-500 hover:text-rose-600'
@@ -634,6 +609,31 @@ export function RecipeEditorModal({
                           </button>
                         )}
                       </div>
+
+                      <input
+                        ref={(el) => {
+                          ingredientInputRefs.current[idx] = el;
+                        }}
+                        type="text"
+                        value={ing.name}
+                        onChange={(e) => updateField('name', e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            if (idx === ingredients.length - 1) {
+                              handleAddIngredient(true);
+                            } else {
+                              ingredientInputRefs.current[idx + 1]?.focus();
+                            }
+                          }
+                        }}
+                        placeholder={`Składnik ${idx + 1} (np. pomidor)`}
+                        className={`w-full px-3 py-2 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 ${
+                          isDark
+                            ? 'bg-neutral-950 border-neutral-800 text-neutral-100 placeholder-neutral-500'
+                            : 'bg-white border-neutral-300 text-neutral-900 placeholder-neutral-400'
+                        }`}
+                      />
 
                       <input
                         type="text"

@@ -1,5 +1,16 @@
 import { useEffect, useState, useMemo } from 'react';
-import type { IngredientMatchFilter, ParsedRecipe, ShoppingPlanItem } from './types';
+import type {
+  CustomShoppingItem,
+  IngredientMatchFilter,
+  ParsedRecipe,
+  ShoppingItemOverride,
+  ShoppingPlanItem,
+} from './types';
+import {
+  createCustomShoppingItem,
+  getCustomItemBucketKey,
+  mergeCustomShoppingItem,
+} from './lib/shoppingList';
 import { loadAllRecipes, parseRecipe } from './lib/recipeParser';
 import { RecipeList } from './components/RecipeList';
 import { RecipeViewer } from './components/RecipeViewer';
@@ -29,6 +40,8 @@ import {
   validateFontOffset,
   validateCustomRecipes,
   validateShoppingPlan,
+  validateCustomShoppingItems,
+  validateShoppingOverrides,
   validateCookedDatesMap,
   type CustomRecipeRecord,
 } from './hooks/useLocalStorage';
@@ -113,6 +126,21 @@ export default function App() {
     STORAGE_KEYS.SHOPPING_PLAN,
     [],
     validateShoppingPlan
+  );
+  const [customShoppingItems, setCustomShoppingItems] = useLocalStorage<CustomShoppingItem[]>(
+    STORAGE_KEYS.SHOPPING_CUSTOM,
+    [],
+    validateCustomShoppingItems
+  );
+  const [excludedCustomKeys, setExcludedCustomKeys] = useLocalStorage<string[]>(
+    STORAGE_KEYS.SHOPPING_EXCLUDED_CUSTOM,
+    [],
+    validateStringArray
+  );
+  const [shoppingOverrides, setShoppingOverrides] = useLocalStorage<Record<string, ShoppingItemOverride>>(
+    STORAGE_KEYS.SHOPPING_OVERRIDES,
+    {},
+    validateShoppingOverrides
   );
   const [checkedShoppingKeys, setCheckedShoppingKeys] = useLocalStorage<string[]>(
     STORAGE_KEYS.SHOPPING_CHECKED,
@@ -217,7 +245,96 @@ export default function App() {
   const handleClearShoppingPlan = () => {
     setShoppingPlan([]);
     setCheckedShoppingKeys([]);
-    setToast({ message: 'Wyczyszczono listę zakupów', autoCloseMs: 3000 });
+    setShoppingOverrides({});
+    setToast({ message: 'Wyczyszczono wybrane przepisy', autoCloseMs: 3000 });
+  };
+
+  const handleClearCustomShoppingItems = () => {
+    setCustomShoppingItems([]);
+    setToast({ message: 'Usunięto dodatkowe składniki', autoCloseMs: 3000 });
+  };
+
+  const handleAddCustomShoppingItem = (rawLine: string) => {
+    const item = createCustomShoppingItem(rawLine);
+    if (!item) return;
+    const { items: nextItems, merged, item: resultItem } = mergeCustomShoppingItem(
+      customShoppingItems,
+      item
+    );
+    setCustomShoppingItems(nextItems);
+    const resultKey = getCustomItemBucketKey(resultItem);
+    if (excludedCustomKeys.includes(resultKey)) {
+      setExcludedCustomKeys((prev = []) => prev.filter((k) => k !== resultKey));
+    }
+    setToast({
+      message: merged
+        ? resultItem.quantity != null
+          ? `Zaktualizowano na liście: ${resultItem.name}`
+          : `Składnik już jest na liście: ${resultItem.name}`
+        : `Dodano do listy: ${resultItem.name}`,
+      autoCloseMs: 2500,
+    });
+  };
+
+  const handleUpdateCustomShoppingItem = (
+    id: string,
+    updates: { name: string; quantity?: number | null; unit?: string | null; note?: string }
+  ) => {
+    const cleanName = updates.name.trim();
+    if (!cleanName) return;
+    const cleanNote = updates.note?.trim() || undefined;
+    const cleanQty =
+      typeof updates.quantity === 'number' && Number.isFinite(updates.quantity) && updates.quantity > 0
+        ? updates.quantity
+        : undefined;
+    const cleanUnit = cleanQty !== undefined && updates.unit?.trim() ? updates.unit.trim() : undefined;
+
+    setCustomShoppingItems((prev = []) =>
+      prev.map((item) =>
+        item.id === id
+          ? {
+              id: item.id,
+              name: cleanName,
+              ...(cleanQty !== undefined ? { quantity: cleanQty } : {}),
+              ...(cleanUnit ? { unit: cleanUnit } : {}),
+              ...(cleanNote ? { note: cleanNote } : {}),
+            }
+          : item
+      )
+    );
+    setToast({ message: `Zapisano zmiany: ${cleanName}`, autoCloseMs: 2500 });
+  };
+
+  const handleUpdateShoppingOverride = (key: string, override: ShoppingItemOverride | null) => {
+    setShoppingOverrides((prev = {}) => {
+      const next = { ...prev };
+      if (!override) {
+        delete next[key];
+      } else {
+        next[key] = override;
+      }
+      return next;
+    });
+    setToast({ message: 'Zaktualizowano pozycję na liście', autoCloseMs: 2500 });
+  };
+
+  const handleRemoveCustomShoppingItem = (id: string) => {
+    setCustomShoppingItems((prev = []) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleRemoveCustomShoppingByKey = (bucketKey: string) => {
+    setExcludedCustomKeys((prev = []) =>
+      prev.includes(bucketKey) ? prev : [...prev, bucketKey]
+    );
+    setToast({
+      message: 'Usunięto z listy zakupów (zachowano w dodatkowych)',
+      autoCloseMs: 2500,
+    });
+  };
+
+  const handleIncludeCustomShoppingByKey = (bucketKey: string) => {
+    setExcludedCustomKeys((prev = []) => prev.filter((k) => k !== bucketKey));
+    setToast({ message: 'Dodano ponownie do listy zakupów', autoCloseMs: 2500 });
   };
 
   const handleToggleShoppingChecked = (key: string) => {
@@ -395,9 +512,9 @@ export default function App() {
               }`}
             >
               <ShoppingBasketIcon className="w-5 h-5" />
-              {shoppingPlan.length > 0 && (
+              {shoppingPlan.length + customShoppingItems.length > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-neutral-950 text-[10px] font-bold flex items-center justify-center">
-                  {shoppingPlan.length}
+                  {shoppingPlan.length + customShoppingItems.length}
                 </span>
               )}
             </button>
@@ -487,9 +604,19 @@ export default function App() {
           <ShoppingListView
             recipes={recipes}
             plan={shoppingPlan}
+            customItems={customShoppingItems}
+            excludedCustomKeys={excludedCustomKeys}
+            overrides={shoppingOverrides}
             checkedKeys={checkedShoppingKeys}
             pantryItems={pantryItems}
             onUpdateCount={handleUpdateShoppingCount}
+            onAddCustomItem={handleAddCustomShoppingItem}
+            onUpdateCustomItem={handleUpdateCustomShoppingItem}
+            onRemoveCustomItem={handleRemoveCustomShoppingItem}
+            onRemoveCustomByKey={handleRemoveCustomShoppingByKey}
+            onIncludeCustomByKey={handleIncludeCustomShoppingByKey}
+            onClearCustomItems={handleClearCustomShoppingItems}
+            onUpdateOverride={handleUpdateShoppingOverride}
             onClearPlan={handleClearShoppingPlan}
             onToggleChecked={handleToggleShoppingChecked}
             onClearChecked={() => setCheckedShoppingKeys([])}

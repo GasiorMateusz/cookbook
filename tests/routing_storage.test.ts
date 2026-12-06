@@ -6,6 +6,8 @@ import {
   validateNumberArray,
   validateFontOffset,
   validateShoppingPlan,
+  validateCustomShoppingItems,
+  validateShoppingOverrides,
   validateCookedDatesMap,
   readStorage,
   writeStorage,
@@ -41,6 +43,28 @@ export async function runRoutingStorageTests(runner: TestRunner) {
         { slug: '', count: 3 },
       ]),
       [{ slug: 'szakszuka', count: 3 }]
+    );
+    assert.deepStrictEqual(
+      validateCustomShoppingItems([
+        { id: 'c1', name: 'ser', quantity: 200, unit: 'g' },
+        { id: 'c1', name: 'duplikat' },
+        { id: '', name: 'brak id' },
+        { id: 'c2', name: 'chleb', quantity: -5, unit: 'szt.' },
+      ]),
+      [
+        { id: 'c1', name: 'ser', quantity: 200, unit: 'g' },
+        { id: 'c2', name: 'chleb' },
+      ]
+    );
+    assert.deepStrictEqual(
+      validateShoppingOverrides({
+        'ser::g': { quantity: 300, unit: 'g', note: 'Mlekovita' },
+        '': { note: 'invalid' },
+        'bad::g': { quantity: -1 },
+      }),
+      {
+        'ser::g': { quantity: 300, unit: 'g', note: 'Mlekovita' },
+      }
     );
     assert.deepStrictEqual(
       validateCookedDatesMap({

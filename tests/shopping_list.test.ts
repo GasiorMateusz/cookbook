@@ -1,8 +1,15 @@
 import { TestRunner, assert } from './helpers/test_framework.ts';
 import {
   aggregateShoppingList,
+  buildCustomShoppingItemsJson,
+  createCustomShoppingItem,
+  CUSTOM_SHOPPING_SOURCE_LABEL,
+  filterCustomShoppingItems,
   formatAggregatedQuantity,
+  formatCustomShoppingItemsText,
   formatShoppingListText,
+  getCustomItemBucketKey,
+  mergeCustomShoppingItem,
   parseIngredientLine,
 } from '../src/lib/shoppingList.ts';
 import { parseRecipe } from '../src/lib/recipeParser.ts';
@@ -169,5 +176,128 @@ export async function runShoppingListTests(runner: TestRunner) {
     const txt = formatShoppingListText([{ recipe: r, count: 2 }], agg);
     assert.ok(txt.includes('Testowe danie (2×)'));
     assert.ok(txt.includes('- 4 jajko'));
+  });
+
+  await runner.test('creates and aggregates custom shopping items alongside or without recipes', () => {
+    assert.strictEqual(createCustomShoppingItem('   '), null);
+
+    const extraTomato = createCustomShoppingItem('300 g pomidor', 'c1');
+    const bread = createCustomShoppingItem('chleb żytni', 'c2');
+    assert.deepStrictEqual(extraTomato, {
+      id: 'c1',
+      name: 'pomidor',
+      quantity: 300,
+      unit: 'g',
+    });
+    assert.deepStrictEqual(bread, {
+      id: 'c2',
+      name: 'chleb żytni',
+    });
+
+    // Standalone custom items (no recipes selected)
+    const standalone = aggregateShoppingList([], [], [extraTomato!, bread!]);
+    assert.strictEqual(standalone.length, 2);
+    const standaloneTxt = formatShoppingListText([], standalone);
+    assert.ok(!standaloneTxt.includes('Wybrane przepisy:'));
+    assert.ok(standaloneTxt.includes('- 300 g pomidor'));
+    assert.ok(standaloneTxt.includes('- chleb żytni'));
+
+    // Extending an existing recipe ingredient
+    const r = parseRecipe(
+      JSON.stringify({
+        title: 'Sos pomidorowy',
+        cuisine: 'Włoska',
+        ingredients: [{ name: 'pomidor', quantity: 400, unit: 'g' }],
+        steps: ['Gotuj'],
+      }),
+      'sos'
+    );
+    const combined = aggregateShoppingList([r], [{ slug: 'sos', count: 1 }], [extraTomato!, bread!]);
+    const tomatoRow = combined.find((item) => item.normalized === 'pomidor');
+    assert.ok(tomatoRow);
+    assert.strictEqual(tomatoRow!.quantity, 700);
+    assert.strictEqual(tomatoRow!.unit, 'g');
+    assert.deepStrictEqual(tomatoRow!.sources, ['Sos pomidorowy', CUSTOM_SHOPPING_SOURCE_LABEL]);
+  });
+
+  await runner.test('deduplicates, searches, and exports custom shopping items', () => {
+    const t1 = createCustomShoppingItem('600 g pomidor', 'c1')!;
+    const t2 = createCustomShoppingItem('500 g pomidor', 'c2')!;
+    const bread = createCustomShoppingItem('chleb żytni', 'c3')!;
+    const breadDup = createCustomShoppingItem('chleb żytni', 'c4')!;
+
+    // Merging compatible quantities scales g -> kg without creating duplicate entry
+    const res1 = mergeCustomShoppingItem([t1, bread], t2);
+    assert.strictEqual(res1.merged, true);
+    assert.strictEqual(res1.items.length, 2);
+    assert.strictEqual(res1.item.quantity, 1.1);
+    assert.strictEqual(res1.item.unit, 'kg');
+
+    // Merging unquantified duplicate keeps single item
+    const res2 = mergeCustomShoppingItem(res1.items, breadDup);
+    assert.strictEqual(res2.merged, true);
+    assert.strictEqual(res2.items.length, 2);
+
+    // Quick search ignores leading quantities/units and Polish diacritics
+    const matches = filterCustomShoppingItems(res2.items, '2 szt. zytni');
+    assert.strictEqual(matches.length, 1);
+    assert.strictEqual(matches[0].name, 'chleb żytni');
+
+    // Export helpers
+    const txt = formatCustomShoppingItemsText(res2.items);
+    assert.ok(txt.includes('1,1 kg pomidor'));
+    assert.ok(txt.includes('chleb żytni'));
+
+    const json = JSON.parse(buildCustomShoppingItemsJson(res2.items));
+    assert.strictEqual(json.length, 2);
+    assert.strictEqual(json[0].name, 'pomidor');
+    assert.strictEqual(json[0].quantity, 1.1);
+    assert.strictEqual(json[0].unit, 'kg');
+  });
+
+  await runner.test('applies quantity, unit, and producer note overrides in aggregation and export', () => {
+    const r = parseRecipe(
+      JSON.stringify({
+        title: 'Kanapki',
+        cuisine: 'Polska',
+        ingredients: [{ name: 'ser żółty', quantity: 200, unit: 'g' }],
+        steps: ['Zrób kanapki'],
+      }),
+      'kanapki'
+    );
+    const custom = createCustomShoppingItem('250 g twaróg (Piątnica)', 'c1')!;
+    const baseAgg = aggregateShoppingList([r], [{ slug: 'kanapki', count: 1 }], [custom]);
+    const cheeseKey = baseAgg.find((i) => i.name === 'ser żółty')!.key;
+
+    const overridden = aggregateShoppingList(
+      [r],
+      [{ slug: 'kanapki', count: 1 }],
+      [custom],
+      { [cheeseKey]: { quantity: 350, unit: 'g', note: 'Mlekovita' } }
+    );
+
+    const cheeseRow = overridden.find((i) => i.key === cheeseKey)!;
+    assert.strictEqual(cheeseRow.quantity, 350);
+    assert.strictEqual(cheeseRow.unit, 'g');
+    assert.strictEqual(cheeseRow.note, 'Mlekovita');
+
+    const curdRow = overridden.find((i) => i.name === 'twaróg')!;
+    assert.strictEqual(curdRow.note, 'Piątnica');
+    assert.strictEqual(getCustomItemBucketKey(custom), curdRow.key);
+
+    const txt = formatShoppingListText([{ recipe: r, count: 1 }], overridden);
+    assert.ok(txt.includes('- 350 g ser żółty (Mlekovita)'));
+    assert.ok(txt.includes('- 250 g twaróg (Piątnica)'));
+
+    // Excluding custom item from active shopping list keeps custom item intact
+    const withExcluded = aggregateShoppingList(
+      [r],
+      [{ slug: 'kanapki', count: 1 }],
+      [custom],
+      {},
+      [curdRow.key]
+    );
+    assert.strictEqual(withExcluded.some((i) => i.name === 'twaróg'), false);
+    assert.strictEqual(withExcluded.some((i) => i.name === 'ser żółty'), true);
   });
 }

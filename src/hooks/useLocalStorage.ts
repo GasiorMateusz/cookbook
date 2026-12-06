@@ -1,6 +1,10 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-import type { ShoppingPlanItem } from '../types';
+import type {
+  CustomShoppingItem,
+  ShoppingItemOverride,
+  ShoppingPlanItem,
+} from '../types';
 import { normalizeCookedDates } from '../lib/cookedHistory';
 
 export const STORAGE_KEYS = {
@@ -9,6 +13,9 @@ export const STORAGE_KEYS = {
   CUSTOM_RECIPES: 'cookbook_custom_recipes',
   PANTRY: 'cookbook_pantry',
   SHOPPING_PLAN: 'cookbook_shopping_plan',
+  SHOPPING_CUSTOM: 'cookbook_shopping_custom',
+  SHOPPING_EXCLUDED_CUSTOM: 'cookbook_shopping_excluded_custom',
+  SHOPPING_OVERRIDES: 'cookbook_shopping_overrides',
   SHOPPING_CHECKED: 'cookbook_shopping_checked',
   COOKED_DATES: 'cookbook_cooked_dates',
   CHECKED_INGREDIENTS_PREFIX: 'cookbook_checked_ing_',
@@ -119,6 +126,67 @@ export function validateShoppingPlan(val: unknown): ShoppingPlanItem[] {
     }
   }
   return Array.from(bySlug.entries()).map(([slug, count]) => ({ slug, count }));
+}
+
+export function validateCustomShoppingItems(val: unknown): CustomShoppingItem[] {
+  if (!Array.isArray(val)) return [];
+  const seenIds = new Set<string>();
+  const valid: CustomShoppingItem[] = [];
+  for (const item of val) {
+    if (!item || typeof item !== 'object') continue;
+    const rec = item as CustomShoppingItem;
+    const id = typeof rec.id === 'string' ? rec.id.trim() : '';
+    const name = typeof rec.name === 'string' ? rec.name.trim() : '';
+    if (!id || !name || seenIds.has(id)) continue;
+    seenIds.add(id);
+
+    const qty =
+      typeof rec.quantity === 'number' && Number.isFinite(rec.quantity) && rec.quantity > 0
+        ? rec.quantity
+        : undefined;
+    const unit = qty !== undefined && typeof rec.unit === 'string' && rec.unit.trim() ? rec.unit.trim() : undefined;
+    const note = typeof rec.note === 'string' && rec.note.trim() ? rec.note.trim() : undefined;
+
+    valid.push({
+      id,
+      name,
+      ...(qty !== undefined ? { quantity: qty } : {}),
+      ...(unit ? { unit } : {}),
+      ...(note ? { note } : {}),
+    });
+  }
+  return valid;
+}
+
+export function validateShoppingOverrides(val: unknown): Record<string, ShoppingItemOverride> {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return {};
+  const result: Record<string, ShoppingItemOverride> = {};
+  for (const [key, raw] of Object.entries(val as Record<string, unknown>)) {
+    const cleanKey = key.trim();
+    if (!cleanKey || !raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+    const rec = raw as ShoppingItemOverride;
+    const qty =
+      rec.quantity === null
+        ? null
+        : typeof rec.quantity === 'number' && Number.isFinite(rec.quantity) && rec.quantity > 0
+          ? rec.quantity
+          : undefined;
+    const unit =
+      rec.unit === null
+        ? null
+        : typeof rec.unit === 'string' && rec.unit.trim()
+          ? rec.unit.trim()
+          : undefined;
+    const note = typeof rec.note === 'string' && rec.note.trim() ? rec.note.trim() : undefined;
+    if (qty !== undefined || unit !== undefined || note !== undefined) {
+      result[cleanKey] = {
+        ...(qty !== undefined ? { quantity: qty } : {}),
+        ...(unit !== undefined ? { unit } : {}),
+        ...(note !== undefined ? { note } : {}),
+      };
+    }
+  }
+  return result;
 }
 
 export function validateCookedDatesMap(val: unknown): Record<string, string[]> {

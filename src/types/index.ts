@@ -74,6 +74,20 @@ export interface ShoppingPlanItem {
   count: number;
 }
 
+export interface CustomShoppingItem {
+  id: string;
+  name: string;
+  quantity?: number | null;
+  unit?: string | null;
+  note?: string;
+}
+
+export interface ShoppingItemOverride {
+  quantity?: number | null;
+  unit?: string | null;
+  note?: string;
+}
+
 export interface AggregatedIngredient {
   /** Unique stable key for checkbox state & React keys */
   key: string;
@@ -83,6 +97,8 @@ export interface AggregatedIngredient {
   quantity: number | null;
   /** Normalized display unit (e.g. "g", "kg", "ml", "l", "łyżka", "ząbek"), or null */
   unit: string | null;
+  /** Optional note/comment (e.g. producer name) */
+  note?: string;
   /** Number of occurrences summed (useful for unquantified items like "sól do smaku") */
   occurrences: number;
   /** Titles of recipes contributing to this ingredient */

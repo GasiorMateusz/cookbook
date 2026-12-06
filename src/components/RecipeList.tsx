@@ -17,6 +17,7 @@ import {
   extractPopularIngredients,
   filterAndRankRecipesByIngredients,
 } from '../lib/ingredientMatch';
+import { ExpandableChipStrip } from './ChipPicker';
 
 interface RecipeListProps {
   recipes: ParsedRecipe[];
@@ -77,7 +78,7 @@ export function RecipeList({
   );
 
   const popularIngredients = useMemo(
-    () => extractPopularIngredients(recipes, 14),
+    () => extractPopularIngredients(recipes, 30),
     [recipes]
   );
 
@@ -183,51 +184,32 @@ export function RecipeList({
 
         {/* Selected pantry chips */}
         {hasPantry && (
-          <div className="flex flex-wrap gap-1.5">
-            {pantryItems.map((item) => (
-              <span
-                key={item}
-                className="inline-flex items-center gap-1 pl-3 pr-1.5 py-1 rounded-full text-xs font-semibold bg-amber-500 text-neutral-950"
-              >
-                <span>{item}</span>
-                <button
-                  type="button"
-                  onClick={() => removePantryItem(item)}
-                  aria-label={`Usuń ${item}`}
-                  className="p-0.5 rounded-full hover:bg-black/15 transition-colors cursor-pointer"
-                >
-                  <XIcon className="w-3.5 h-3.5" />
-                </button>
-              </span>
-            ))}
-          </div>
+          <ExpandableChipStrip
+            isDark={isDark}
+            expandThreshold={2}
+            items={pantryItems.map((item) => ({
+              key: item,
+              label: item,
+              active: true,
+              onRemove: () => removePantryItem(item),
+              removeAriaLabel: `Usuń ${item}`,
+            }))}
+          />
         )}
 
         {/* Quick popular ingredient suggestions */}
-        {popularIngredients.length > 0 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <span className={`text-[11px] shrink-0 ${isDark ? 'text-neutral-500' : 'text-neutral-400'}`}>
-              Popularne:
-            </span>
-            {popularIngredients
-              .filter((ing) => !pantryItems.some((p) => p.toLowerCase() === ing.toLowerCase()))
-              .slice(0, 10)
-              .map((ing) => (
-                <button
-                  key={ing}
-                  type="button"
-                  onClick={() => addIngredientsFromInput(ing)}
-                  className={`px-2.5 py-1 rounded-full text-xs border transition-colors shrink-0 cursor-pointer ${
-                    isDark
-                      ? 'bg-neutral-950 border-neutral-800 text-neutral-300 hover:border-amber-500/60 hover:text-amber-400'
-                      : 'bg-neutral-50 border-neutral-200 text-neutral-700 hover:border-amber-500 hover:text-amber-700'
-                  }`}
-                >
-                  + {ing}
-                </button>
-              ))}
-          </div>
-        )}
+        <ExpandableChipStrip
+          label="Popularne:"
+          isDark={isDark}
+          expandThreshold={2}
+          items={popularIngredients
+            .filter((ing) => !pantryItems.some((p) => p.toLowerCase() === ing.toLowerCase()))
+            .map((ing) => ({
+              key: ing,
+              label: `+ ${ing}`,
+              onSelect: () => addIngredientsFromInput(ing),
+            }))}
+        />
 
         {/* Match mode controls */}
         {hasPantry && (
@@ -309,56 +291,38 @@ export function RecipeList({
       </div>
 
       {/* Cuisine & Tag Filters + Favorites */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button
-          type="button"
-          onClick={onToggleFavoritesOnly}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors shrink-0 cursor-pointer ${
-            showFavoritesOnly
-              ? 'bg-amber-500 text-neutral-950 border-amber-500'
-              : isDark
-                ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-700'
-                : 'bg-white border-neutral-200 text-neutral-700 hover:border-neutral-300'
-          }`}
-        >
-          <StarIcon className="w-3.5 h-3.5" filled={showFavoritesOnly} />
-          <span>Ulubione</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onSelectTag(null)}
-          className={`px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors shrink-0 cursor-pointer ${
-            selectedTag === null && !showFavoritesOnly
-              ? 'bg-amber-500 text-neutral-950 border-amber-500'
-              : isDark
-                ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-700'
-                : 'bg-white border-neutral-200 text-neutral-700 hover:border-neutral-300'
-          }`}
-        >
-          Wszystkie ({allRecipesCount})
-        </button>
-
-        {availableTags.map((tag) => {
-          const active = selectedTag === tag;
-          return (
-            <button
-              key={tag}
-              type="button"
-              onClick={() => onSelectTag(active ? null : tag)}
-              className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-colors shrink-0 cursor-pointer ${
-                active
-                  ? 'bg-amber-500 text-neutral-950 border-amber-500'
-                  : isDark
-                    ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-700'
-                    : 'bg-white border-neutral-200 text-neutral-700 hover:border-neutral-300'
-              }`}
-            >
-              {tag}
-            </button>
-          );
-        })}
-      </div>
+      <ExpandableChipStrip
+        isDark={isDark}
+        expandThreshold={2}
+        items={[
+          {
+            key: '__favorites__',
+            active: showFavoritesOnly,
+            onSelect: onToggleFavoritesOnly,
+            label: (
+              <>
+                <StarIcon className="w-3.5 h-3.5" filled={showFavoritesOnly} />
+                <span>Ulubione</span>
+              </>
+            ),
+          },
+          {
+            key: '__all__',
+            active: selectedTag === null && !showFavoritesOnly,
+            onSelect: () => onSelectTag(null),
+            label: `Wszystkie (${allRecipesCount})`,
+          },
+          ...availableTags.map((tag) => {
+            const active = selectedTag === tag;
+            return {
+              key: tag,
+              active,
+              onSelect: () => onSelectTag(active ? null : tag),
+              label: tag,
+            };
+          }),
+        ]}
+      />
 
       {/* Results list */}
       {rankedResults.length === 0 ? (
