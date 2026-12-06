@@ -1,0 +1,113 @@
+{
+  "title": "Szarpane boczniaki z soczewicą",
+  "cuisine": "Polska",
+  "servings": "4 porcje",
+  "source": "https://ervegan.com/2021/01/szarpane-boczniaki-z-soczewica/",
+  "tags": [
+    "kanapki",
+    "przekąska",
+    "obiad",
+    "wegańskie",
+    "wegetariańskie",
+    "bezglutenowe"
+  ],
+  "ingredients": [
+    {
+      "name": "boczniak",
+      "quantity": 250,
+      "unit": "g"
+    },
+    {
+      "name": "sos sojowy",
+      "quantity": 3,
+      "unit": "łyżka"
+    },
+    {
+      "name": "wędzona papryka",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "1-2 łyżeczki"
+    },
+    {
+      "name": "płatki drożdżowe",
+      "quantity": 3,
+      "unit": "łyżka"
+    },
+    {
+      "name": "syrop klonowy",
+      "quantity": 1,
+      "unit": "łyżka",
+      "note": "opcjonalnie"
+    },
+    {
+      "name": "koncentrat pomidorowy",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "opcjonalnie"
+    },
+    {
+      "name": "soczewica",
+      "quantity": 0.5,
+      "unit": "szklanka",
+      "note": "ugotowana czerwona lub zielona"
+    },
+    {
+      "name": "biała cebula",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "mała"
+    },
+    {
+      "name": "czosnek",
+      "quantity": 3,
+      "unit": "ząbek"
+    },
+    {
+      "name": "pieczywo",
+      "quantity": 4,
+      "unit": "szt.",
+      "note": "ulubione, np. pełnoziarniste bułeczki, bagietki lub ciabatty"
+    },
+    {
+      "name": "roślinne smarowidło",
+      "quantity": 2,
+      "unit": "łyżeczka",
+      "note": "np. Flora Original"
+    },
+    {
+      "name": "szczypiorek",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "posiekany"
+    },
+    {
+      "name": "papryczka chili",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "mała, opcjonalnie"
+    },
+    {
+      "name": "sałata",
+      "note": "ulubiona, do podania"
+    },
+    {
+      "name": "sól",
+      "note": "do smaku"
+    },
+    {
+      "name": "pieprz",
+      "note": "do smaku"
+    },
+    {
+      "name": "woda",
+      "note": "odrobina do duszenia i ewentualnie podlania"
+    }
+  ],
+  "steps": [
+    "Umyj boczniaki i pokrój wzdłuż na cienkie paski, a cebulę i czosnek posiekaj.",
+    "Podduś boczniaki, cebulę i czosnek na patelni, podlewając odrobiną wody, aż zmiękną, a następnie porozdzieraj boczniaki widelcem, aby powstały włókna.",
+    "W małej misce wymieszaj sos sojowy, syrop klonowy, koncentrat pomidorowy, wędzoną paprykę oraz płatki drożdżowe, dodaj na patelnię z boczniakami i cebulą, po czym dokładnie wymieszaj i podgrzej krótko do połączenia składników.",
+    "Na koniec dodaj ugotowaną soczewicę, w razie potrzeby dolej odrobinę wody, jeśli całość jest zbyt sucha, i dopraw solą oraz pieprzem.",
+    "Posmaruj pieczywo roślinnym smarowidłem, połóż sałatę i szarpane boczniaki, a na wierzch wyłóż posiekany szczypiorek oraz papryczkę chili."
+  ]
+}

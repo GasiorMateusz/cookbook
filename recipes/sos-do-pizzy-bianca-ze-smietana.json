@@ -1,0 +1,50 @@
+{
+  "title": "Sos do pizzy bianca ze śmietaną",
+  "cuisine": "Polska",
+  "source": "https://pizzablog.pl/bialy-sos-do-pizzy-przepisy-i-inspiracje/",
+  "tags": [
+    "sos",
+    "pizza",
+    "wegetariańskie"
+  ],
+  "ingredients": [
+    {
+      "name": "mascarpone",
+      "quantity": 200,
+      "unit": "g"
+    },
+    {
+      "name": "śmietana",
+      "quantity": 100,
+      "unit": "ml",
+      "note": "30%"
+    },
+    {
+      "name": "szalotka",
+      "quantity": 4,
+      "unit": "szt."
+    },
+    {
+      "name": "oliwa z oliwek",
+      "quantity": 1,
+      "unit": "łyżeczka"
+    },
+    {
+      "name": "pieprz",
+      "note": "do smaku"
+    },
+    {
+      "name": "gałka muszkatołowa",
+      "note": "do smaku"
+    },
+    {
+      "name": "sól",
+      "note": "do smaku"
+    }
+  ],
+  "steps": [
+    "Pokrój szalotkę w kostkę i podsmaż przez chwilę na rozgrzanej oliwie z oliwek.",
+    "Wlej śmietanę i dodaj mascarpone, po czym podgrzewaj, aż powstanie kremowy sos.",
+    "Dopraw sos solą, gałką muszkatołową oraz pieprzem do smaku."
+  ]
+}

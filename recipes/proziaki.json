@@ -1,0 +1,60 @@
+{
+  "title": "Proziaki",
+  "cuisine": "Polska",
+  "prepTime": "10 min",
+  "cookTime": "20 min",
+  "servings": "16 proziaków",
+  "source": "https://aniagotuje.pl/przepis/proziaki",
+  "tags": [
+    "śniadanie",
+    "pieczywo",
+    "wegetariańskie",
+    "niskotłuszczowe",
+    "niskocukrowe"
+  ],
+  "ingredients": [
+    {
+      "name": "mąka pszenna",
+      "quantity": 500,
+      "unit": "g",
+      "note": "tortowa lub poznańska"
+    },
+    {
+      "name": "kefir",
+      "quantity": 250,
+      "unit": "ml",
+      "note": "1 szklanka, lub maślanka albo zsiadłe mleko, wyjęte wcześniej z lodówki"
+    },
+    {
+      "name": "jajko",
+      "quantity": 1,
+      "unit": "szt.",
+      "note": "średnie lub większe, wyjęte wcześniej z lodówki"
+    },
+    {
+      "name": "soda oczyszczona",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "płaska"
+    },
+    {
+      "name": "sól",
+      "quantity": 0.5,
+      "unit": "łyżeczka",
+      "note": "pół płaskiej łyżeczki"
+    },
+    {
+      "name": "cukier",
+      "quantity": 0.5,
+      "unit": "łyżeczka"
+    }
+  ],
+  "steps": [
+    "Przesiej mąkę pszenną razem z solą i sodą oczyszczoną do dużej miski.",
+    "Wbij jajko, wlej kefir, maślankę lub zsiadłe mleko, dodaj cukier i wyrabiaj dłońmi przez kilka minut na jednolite, lekko klejące ciasto.",
+    "Przełóż ciasto na suchy blat lub stolnicę lekko oprószoną mąką i rozwałkuj na placek o grubości około 1 cm.",
+    "Wykrawaj krążki o średnicy około 7-8 cm za pomocą wykrawaczki lub szklanki, zagniataj i rozwałkowuj resztki ciasta aż do zużycia całości, a wycięte placki układaj na desce.",
+    "Przykryj surowe proziaki bawełnianą ściereczką i odstaw w ciepłe, nieprzewiewne miejsce na 15 minut.",
+    "Praż placki na suchej, nienatłuszczonej, rozgrzanej do średniej mocy patelni z grubym dnem przez 10-12 minut na partię, obracając je co 1-2 minuty, lub piecz w piekarniku nagrzanym do 190-200 stopni Celsjusza przez 12-18 minut."
+  ]
+}

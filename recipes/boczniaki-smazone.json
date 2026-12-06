@@ -1,0 +1,60 @@
+{
+  "title": "Boczniaki smażone",
+  "cuisine": "Polska",
+  "prepTime": "5 min",
+  "cookTime": "6 min",
+  "servings": "1 porcja",
+  "source": "https://aniagotuje.pl/przepis/boczniaki-smazone",
+  "tags": [
+    "obiad",
+    "śniadanie",
+    "kolacja",
+    "wegetariańskie",
+    "wegańskie",
+    "bezglutenowe",
+    "szybkie"
+  ],
+  "ingredients": [
+    {
+      "name": "boczniak",
+      "quantity": 250,
+      "unit": "g",
+      "note": "świeże"
+    },
+    {
+      "name": "olej",
+      "quantity": 2,
+      "unit": "łyżka",
+      "note": "roślinny do smażenia"
+    },
+    {
+      "name": "natka pietruszki",
+      "quantity": 1,
+      "unit": "garść",
+      "note": "mała, świeżo siekana"
+    },
+    {
+      "name": "syrop klonowy",
+      "quantity": 1,
+      "unit": "łyżeczka",
+      "note": "płaska, lub cukier trzcinowy"
+    },
+    {
+      "name": "sól",
+      "note": "spora szczypta, do smaku"
+    },
+    {
+      "name": "pieprz",
+      "note": "spora szczypta, do smaku"
+    },
+    {
+      "name": "ostra papryka",
+      "note": "spora szczypta, np. płatki Gochugaru"
+    }
+  ],
+  "steps": [
+    "Oczyść świeże boczniaki z zanieczyszczeń, przepłucz, osusz i pokrój na mniejsze kawałki.",
+    "Dobrze nagrzej patelnię z grubym dnem, wlej olej i dodaj boczniaki. Smaż na dość dużej mocy palnika przez 5-7 minut, kontrolując stopień zrumienienia i przewracając na drugą stronę.",
+    "Dodaj posiekaną natkę pietruszki, sól, pieprz, ostrą paprykę oraz syrop klonowy lub cukier. Wymieszaj i smaż jeszcze przez około 3 minuty na mniejszej mocy palnika, po czym dopraw do smaku."
+  ]
+}
