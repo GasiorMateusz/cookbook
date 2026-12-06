@@ -468,19 +468,21 @@ export default function App() {
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={() => navigate('#/')}
-              aria-label="Przepisy"
-              className="shrink-0 rounded-lg cursor-pointer"
-            >
-              <img
-                src={`${import.meta.env.BASE_URL}favicon.png`}
-                alt=""
-                aria-hidden="true"
-                className="w-7 h-7 object-contain block"
-              />
-            </button>
+            {route.type !== 'recipe' && (
+              <button
+                type="button"
+                onClick={() => navigate('#/')}
+                aria-label="Przepisy"
+                className="shrink-0 rounded-lg cursor-pointer"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}favicon.png`}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-7 h-7 object-contain block"
+                />
+              </button>
+            )}
 
             {!isOnline && (
               <span
