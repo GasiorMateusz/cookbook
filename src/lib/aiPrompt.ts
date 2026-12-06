@@ -19,7 +19,7 @@ export const AI_RECIPE_PROMPT = `Przeanalizuj przepis z podanego linku i wygener
     { "name": "sól i pieprz", "note": "do smaku" }
   ],
   "steps": [
-    "Krótka, konkretna instrukcja pierwszego kroku bez numeru na początku.",
+    "Wymieszaj {400} g pomidorów z {2} ząbkami czosnku i duś przez 10 minut (bez numeru na początku).",
     "Instrukcja drugiego kroku."
   ],
   "notes": [
@@ -35,6 +35,7 @@ Zasady:
   - "unit" (opcjonalne, tekst): używaj wyłącznie podstawowych jednostek: "g", "kg", "ml", "l", "łyżka", "łyżeczka", "ząbek", "szklanka", "puszka", "opakowanie", "garść", "pęczek", "plaster", "kawałek", "liść", "gałązka", "szczypta", "szt.". Przy sztukach bez jednostki (np. jajka, cebula) możesz pominąć "unit".
   - "note" (opcjonalne, tekst): forma lub wskazówka (np. "krojonych", "świeża", "do smaku").
 - Każdy krok przygotowania ma być osobnym elementem tablicy "steps" (bez numeracji "1.", "2.").
+- Jeśli w treści kroków ("steps") lub porcji ("servings", gdy liczba nie stoi na początku, np. "ok. {44} pierogi") pojawia się skalowalna ilość składnika lub liczba porcji, ujmij samą liczbę w nawiasy klamrowe {}, np. "dodaj {100} g wody", "podziel ciasto na {2} części". Nie ujmuj w {} czasu (minut, godzin) ani temperatury.
 - W polu "source" wstaw wyłącznie czysty, prosty URL jako zwykły tekst (np. "https://aniagotuje.pl/przepis/..."), BEZ formatowania Markdown typu [url](url) ani nawiasów.
 - Jeśli brakuje czasu, porcji lub uwag, pomiń te pola.
 

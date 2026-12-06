@@ -53,12 +53,14 @@ export function scaleStepText(text: string, scale: number): string {
  * Scales a servings label (e.g. "2 pizze" -> "4 pizze" at scale 2).
  */
 export function scaleServings(servings: string | undefined, scale: number): string | undefined {
-  if (!servings || scale === 1) return servings;
+  if (!servings) return servings;
 
   if (STEP_TOKEN_REGEX.test(servings)) {
     STEP_TOKEN_REGEX.lastIndex = 0;
     return scaleStepText(servings, scale);
   }
+
+  if (scale === 1) return servings;
 
   const leadingMatch = servings.match(/^(\d+(?:[.,]\d+)?|\d+\/\d+)(\s+.*)?$/);
   if (leadingMatch) {
