@@ -38,8 +38,8 @@ Zasady:
   - "note" (opcjonalne, tekst): forma lub wskazówka (np. "krojonych", "świeża", "do smaku").
 - Wszystkie składniki podane w przepisie źródłowym w jednostkach objętości ("ml", "l", "szklanka", "łyżka", "łyżeczka") przelicz na masę w gramach ("unit": "g") według typowej gęstości składnika (np. woda/bulion 1 ml = 1 g, mleko 1 ml ≈ 1,03 g, olej/oliwa 1 łyżka ≈ 14 g), a oryginalną ilość i jednostkę zachowaj w polu "note" (np. "250 ml", "1 łyżka", lub po przecinku, jeśli jest już inna uwaga, np. "30%, 100 ml"). Aplikacja automatycznie wyświetla pole "note" w nawiasie obok składnika.
 - Każdy krok przygotowania ma być osobnym elementem tablicy "steps" (bez numeracji "1.", "2.").
-- W treści kroków ("steps") pogrubiaj nazwy składników wraz z ich ilością i jednostką za pomocą podwójnych gwiazdek **...**, np. "dodaj **{100} g wody**", "dopraw **solą i pieprzem**".
-- Jeśli w treści kroków ("steps") lub porcji ("servings", gdy liczba nie stoi na początku, np. "ok. {44} pierogi") pojawia się skalowalna ilość składnika lub liczba porcji, ujmij samą liczbę w nawiasy klamrowe {}, np. "dodaj **{100} g wody**", "podziel ciasto na {2} części". Nie ujmuj w {} czasu (minut, godzin) ani temperatury.
+- W treści kroków ("steps") oraz uwag ("notes") pogrubiaj nazwy składników wraz z ich ilością i jednostką za pomocą podwójnych gwiazdek **...**, np. "dodaj **{100} g wody**", "dopraw **solą i pieprzem**".
+- Jeśli w treści kroków ("steps"), uwag ("notes") lub porcji ("servings", gdy liczba nie stoi na początku, np. "ok. {44} pierogi") pojawia się skalowalna ilość składnika lub liczba porcji, ujmij samą liczbę w nawiasy klamrowe {}, np. "dodaj **{100} g wody**", "podziel ciasto na {2} części". Nie ujmuj w {} czasu (minut, godzin) ani temperatury.
 - W polu "source" wstaw wyłącznie czysty, prosty URL jako zwykły tekst (np. "https://aniagotuje.pl/przepis/..."), BEZ formatowania Markdown typu [url](url) ani nawiasów.
 - Jeśli brakuje czasu, porcji lub uwag, pomiń te pola.
 

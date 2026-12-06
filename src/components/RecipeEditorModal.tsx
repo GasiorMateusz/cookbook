@@ -5,7 +5,7 @@ import { formatRecipeFile } from '../lib/recipeParser';
 import { CANONICAL_UNITS, toCleanStructuredIngredient } from '../lib/ingredientSchema';
 import { parsePastedRecipeText } from '../lib/jsonLdParser';
 import { normalizeSearchText } from '../lib/search';
-import { PlusIcon, TrashIcon, XIcon, CopyIcon, CheckIcon } from './Icons';
+import { PlusIcon, TrashIcon, XIcon, CopyIcon, CheckIcon, HelpCircleIcon } from './Icons';
 import { AI_RECIPE_PROMPT } from '../lib/aiPrompt';
 
 interface IngredientFormRow {
@@ -63,16 +63,20 @@ export function RecipeEditorModal({
   const [tagInput, setTagInput] = useState('');
   const [ingredients, setIngredients] = useState<IngredientFormRow[]>([{ ...EMPTY_INGREDIENT_ROW }]);
   const [steps, setSteps] = useState<string[]>(['']);
+  const [notes, setNotes] = useState<string[]>([]);
   const [pasteInput, setPasteInput] = useState('');
   const [promptCopied, setPromptCopied] = useState(false);
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const ingredientInputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const stepInputRefs = useRef<Array<HTMLTextAreaElement | null>>([]);
+  const noteInputRefs = useRef<Array<HTMLTextAreaElement | null>>([]);
 
   useEffect(() => {
     if (!isOpen) return;
     setActiveTab('form');
+    setIsGuideOpen(false);
     setError(null);
     setPasteInput('');
     setTagInput('');
@@ -95,6 +99,7 @@ export function RecipeEditorModal({
           ? initialRecipe.steps.map((s) => s.text)
           : ['']
       );
+      setNotes(initialRecipe.notes ?? []);
     } else {
       setTitle('');
       setCuisine('Polska');
@@ -105,6 +110,7 @@ export function RecipeEditorModal({
       setTags([]);
       setIngredients([{ ...EMPTY_INGREDIENT_ROW }]);
       setSteps(['']);
+      setNotes([]);
     }
   }, [isOpen, initialRecipe]);
 
@@ -154,6 +160,18 @@ export function RecipeEditorModal({
     });
   };
 
+  const handleAddNote = (focusNew = true) => {
+    setNotes((prev) => {
+      const next = [...prev, ''];
+      if (focusNew) {
+        setTimeout(() => {
+          noteInputRefs.current[next.length - 1]?.focus();
+        }, 0);
+      }
+      return next;
+    });
+  };
+
   const handleImportFromPaste = () => {
     if (!pasteInput.trim()) {
       setError('Wklej treść przepisu lub kod JSON-LD.');
@@ -176,6 +194,9 @@ export function RecipeEditorModal({
     }
     if (parsed.steps.length > 0) {
       setSteps(parsed.steps.map((s) => s.text));
+    }
+    if (parsed.notes && parsed.notes.length > 0) {
+      setNotes(parsed.notes);
     }
     setError(null);
     setActiveTab('form');
@@ -200,6 +221,7 @@ export function RecipeEditorModal({
       })
       .filter((x): x is StructuredIngredient => x !== null);
     const cleanSteps = steps.map((s) => s.trim()).filter(Boolean);
+    const cleanNotes = notes.map((n) => n.trim()).filter(Boolean);
 
     if (!cleanTitle) {
       setError('Podaj nazwę przepisu.');
@@ -242,7 +264,7 @@ export function RecipeEditorModal({
       source: source.trim() || undefined,
       ingredients: cleanIngredients,
       steps: cleanSteps,
-      notes: initialRecipe?.notes,
+      notes: cleanNotes.length > 0 ? cleanNotes : undefined,
       cookedDates: initialRecipe?.cookedDates,
     });
 
@@ -286,16 +308,32 @@ export function RecipeEditorModal({
           <h2 id="recipe-editor-title" className="text-lg font-bold">
             {isEditing ? 'Edytuj przepis' : 'Nowy przepis'}
           </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Zamknij okno"
-            className={`p-2 rounded-xl transition-colors cursor-pointer ${
-              isDark ? 'hover:bg-neutral-800 text-neutral-400' : 'hover:bg-neutral-100 text-neutral-600'
-            }`}
-          >
-            <XIcon className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setIsGuideOpen(true)}
+              aria-label="Instrukcja i formatowanie"
+              title="Jak dodać przepis i formatować tekst"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                isDark
+                  ? 'border-neutral-800 bg-neutral-950 text-amber-400 hover:border-amber-500/50'
+                  : 'border-neutral-200 bg-neutral-50 text-amber-700 hover:border-amber-400'
+              }`}
+            >
+              <HelpCircleIcon className="w-4 h-4" />
+              <span>Pomoc</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Zamknij okno"
+              className={`p-2 rounded-xl transition-colors cursor-pointer ${
+                isDark ? 'hover:bg-neutral-800 text-neutral-400' : 'hover:bg-neutral-100 text-neutral-600'
+              }`}
+            >
+              <XIcon className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Mode Tabs */}
@@ -676,7 +714,7 @@ export function RecipeEditorModal({
                       ref={(el) => {
                         stepInputRefs.current[idx] = el;
                       }}
-                      rows={2}
+                      rows={4}
                       value={step}
                       onChange={(e) => {
                         const val = e.target.value;
@@ -705,6 +743,56 @@ export function RecipeEditorModal({
               </div>
             </div>
 
+            {/* Notes list */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-semibold opacity-80">Uwagi (opcjonalnie)</label>
+                <button
+                  type="button"
+                  onClick={() => handleAddNote(true)}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 hover:text-amber-300 cursor-pointer"
+                >
+                  <PlusIcon className="w-3.5 h-3.5" />
+                  <span>Dodaj uwagę</span>
+                </button>
+              </div>
+              {notes.length > 0 && (
+                <div className="space-y-2">
+                  {notes.map((note, idx) => (
+                    <div key={idx} className="flex items-start gap-2">
+                      <textarea
+                        ref={(el) => {
+                          noteInputRefs.current[idx] = el;
+                        }}
+                        rows={2}
+                        value={note}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setNotes((prev) => prev.map((item, i) => (i === idx ? val : item)));
+                          setError(null);
+                        }}
+                        placeholder={`Uwaga ${idx + 1}...`}
+                        aria-label={`Uwaga ${idx + 1}`}
+                        className={inputClass}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setNotes((prev) => prev.filter((_, i) => i !== idx))}
+                        aria-label={`Usuń uwagę ${idx + 1}`}
+                        className={`p-3 rounded-xl border transition-colors shrink-0 cursor-pointer ${
+                          isDark
+                            ? 'border-neutral-800 text-neutral-400 hover:text-rose-400'
+                            : 'border-neutral-200 text-neutral-500 hover:text-rose-600'
+                        }`}
+                      >
+                        <TrashIcon className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {error && <p className="text-sm text-rose-400">{error}</p>}
 
             <div className="flex justify-end gap-2 pt-2 pb-1 sticky bottom-0 bg-inherit">
@@ -729,6 +817,113 @@ export function RecipeEditorModal({
           </form>
         )}
       </div>
+
+      {isGuideOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center sm:p-4 bg-black/75 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="recipe-guide-title"
+          onClick={() => setIsGuideOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl border shadow-2xl overflow-hidden max-h-[88vh] flex flex-col ${
+              isDark
+                ? 'bg-neutral-900 border-neutral-800 text-neutral-100'
+                : 'bg-white border-neutral-200 text-neutral-900'
+            }`}
+          >
+            <div
+              className={`flex items-center justify-between px-5 py-4 border-b shrink-0 ${
+                isDark ? 'border-neutral-800' : 'border-neutral-200'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <HelpCircleIcon className="w-5 h-5 text-amber-500" />
+                <h3 id="recipe-guide-title" className="text-base font-bold">
+                  Jak dodać przepis i formatować tekst
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsGuideOpen(false)}
+                aria-label="Zamknij pomoc"
+                className={`p-2 rounded-xl transition-colors cursor-pointer ${
+                  isDark ? 'hover:bg-neutral-800 text-neutral-400' : 'hover:bg-neutral-100 text-neutral-600'
+                }`}
+              >
+                <XIcon className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4 overflow-y-auto text-sm">
+              <div className="space-y-1.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-amber-500">
+                  Sposoby dodawania
+                </h4>
+                <ul className={`space-y-1.5 text-xs leading-relaxed ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
+                  <li>
+                    <strong>Formularz:</strong> wpisz nazwę, kuchnię, składniki, kroki oraz opcjonalne uwagi na dole formularza.
+                  </li>
+                  <li>
+                    <strong>Wklej tekst / JSON-LD:</strong> wklej zwykły tekst przepisu (z sekcjami <em>Składniki</em> i <em>Przygotowanie</em>), kod strony lub JSON wygenerowany przez AI (przycisk <em>Kopiuj prompt dla AI</em>).
+                  </li>
+                </ul>
+              </div>
+
+              <div className="space-y-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-amber-500">
+                  Dostępne opcje formatowania
+                </h4>
+                <div
+                  className={`rounded-xl border p-3 space-y-2.5 text-xs leading-relaxed ${
+                    isDark ? 'bg-neutral-950/70 border-neutral-800 text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-700'
+                  }`}
+                >
+                  <div>
+                    <div className="font-semibold text-amber-500">Pogrubienie: **tekst**</div>
+                    <p>Działa w krokach i uwagach, np. <code className="px-1 py-0.5 rounded bg-amber-500/15">dodaj **200 g mąki**</code>.</p>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-amber-500">Skalowanie ilości: {'{liczba}'} lub {'{liczba jednostka}'}</div>
+                    <p>
+                      Działa w krokach, uwagach i porcjach (np. <code className="px-1 py-0.5 rounded bg-amber-500/15">ok. {'{44}'} pierogi</code>).
+                      Obsługuje liczby całkowite, dziesiętne (<code className="px-1 py-0.5 rounded bg-amber-500/15">{'{1.5}'}</code>) i ułamki (<code className="px-1 py-0.5 rounded bg-amber-500/15">{'{1/2}'}</code>).
+                      Nie ujmuj w klamry czasu ani temperatury.
+                    </p>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-amber-500">Składniki i jednostki</div>
+                    <p>
+                      Podawaj nazwę w liczbie pojedynczej (np. <em>pomidor</em>, <em>jajko</em>), aby poprawnie sumować listę zakupów.
+                      Dla płynów/łyżek możesz podać wagę w <code className="px-1 py-0.5 rounded bg-amber-500/15">g</code>, a oryginalną miarę (np. <em>1 łyżka</em>, <em>250 ml</em>) wpisać w polu uwagi składnika.
+                    </p>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-amber-500">Link źródłowy</div>
+                    <p>Wklej czysty adres URL (<code className="px-1 py-0.5 rounded bg-amber-500/15">https://...</code>), bez składni Markdown.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              className={`px-5 py-3 border-t flex justify-end shrink-0 ${
+                isDark ? 'border-neutral-800' : 'border-neutral-200'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => setIsGuideOpen(false)}
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 text-neutral-950 hover:bg-amber-400 transition-colors cursor-pointer"
+              >
+                Rozumiem
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
