@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ParsedRecipe } from '../types';
 import {
   useLocalStorage,
@@ -21,6 +21,12 @@ import {
   TrashIcon,
 } from './Icons';
 import { cuisineToSlug } from '../lib/search';
+import {
+  RECIPE_SCALE_PRESETS,
+  formatScaledIngredient,
+  scaleServings,
+  scaleStepText,
+} from '../lib/recipeScaling';
 import { buildRecipeJson, downloadRecipeJson } from '../lib/recipeExport';
 import {
   formatCookedDate,
@@ -75,6 +81,18 @@ export function RecipeViewer({
   const cookedDates = recipe.cookedDates ?? [];
   const cookedToday = cookedDates.includes(todayStr);
   const [customDate, setCustomDate] = useState(todayStr);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    setScale(1);
+  }, [recipe.slug]);
+
+  const adjustScale = (delta: number) => {
+    setScale((prev) => {
+      const next = Math.round((prev + delta) * 100) / 100;
+      return Math.min(10, Math.max(0.5, next));
+    });
+  };
 
   const checkedIngSet = useMemo(() => new Set(checkedIngredients), [checkedIngredients]);
   const checkedStepSet = useMemo(() => new Set(checkedSteps), [checkedSteps]);
@@ -94,7 +112,7 @@ export function RecipeViewer({
   const handleCopyShoppingList = async () => {
     const unchecked = recipe.ingredients.filter((_, idx) => !checkedIngSet.has(idx));
     const listToCopy = unchecked.length > 0 ? unchecked : recipe.ingredients;
-    const text = `${recipe.title} — lista zakupów:\n${listToCopy.map((i) => `- ${i.raw}`).join('\n')}`;
+    const text = `${recipe.title}${scale !== 1 ? ` (×${scale})` : ''} — lista zakupów:\n${listToCopy.map((i) => `- ${formatScaledIngredient(i, scale)}`).join('\n')}`;
 
     try {
       await navigator.clipboard.writeText(text);
@@ -136,7 +154,7 @@ export function RecipeViewer({
           )}
           {recipe.servings && (
             <span className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-600'}`}>
-              Porcje: {recipe.servings}
+              Porcje: {scaleServings(recipe.servings, scale)}
             </span>
           )}
           {cookedDates.length > 0 && (
@@ -381,7 +399,61 @@ export function RecipeViewer({
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <div
+              role="group"
+              aria-label="Mnożnik porcji"
+              className={`inline-flex items-center rounded-xl border overflow-hidden ${
+                isDark ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => adjustScale(-0.5)}
+                disabled={scale <= 0.5}
+                aria-label="Zmniejsz mnożnik"
+                className={`px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                  isDark ? 'hover:bg-neutral-800 text-neutral-300' : 'hover:bg-neutral-200 text-neutral-700'
+                }`}
+              >
+                −
+              </button>
+              {RECIPE_SCALE_PRESETS.map((preset) => {
+                const active = scale === preset;
+                return (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setScale(preset)}
+                    className={`px-2 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-amber-500 text-neutral-950'
+                        : isDark
+                          ? 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                          : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200'
+                    }`}
+                  >
+                    {preset}×
+                  </button>
+                );
+              })}
+              {!RECIPE_SCALE_PRESETS.includes(scale as (typeof RECIPE_SCALE_PRESETS)[number]) && (
+                <span className="px-2 py-1.5 text-xs font-semibold bg-amber-500 text-neutral-950">
+                  {scale}×
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => adjustScale(0.5)}
+                disabled={scale >= 10}
+                aria-label="Zwiększ mnożnik"
+                className={`px-2.5 py-1.5 text-xs font-bold transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                  isDark ? 'hover:bg-neutral-800 text-neutral-300' : 'hover:bg-neutral-200 text-neutral-700'
+                }`}
+              >
+                +
+              </button>
+            </div>
             <button
               type="button"
               onClick={handleCopyShoppingList}
@@ -450,7 +522,7 @@ export function RecipeViewer({
                       isChecked ? 'line-through opacity-45' : ''
                     }`}
                   >
-                    {ing.raw}
+                    {formatScaledIngredient(ing, scale)}
                   </span>
                   {inPantry && !isChecked && (
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
@@ -526,7 +598,7 @@ export function RecipeViewer({
                     style={{ fontSize: `${textSizePx}px` }}
                     className={`leading-relaxed flex-1 ${isDone ? 'line-through' : ''}`}
                   >
-                    {step.text}
+                    {scaleStepText(step.text, scale)}
                   </span>
                 </button>
               </li>
@@ -549,7 +621,7 @@ export function RecipeViewer({
           </h2>
           <ul className="list-disc pl-5 space-y-1 text-sm">
             {recipe.notes.map((note, idx) => (
-              <li key={idx}>{note}</li>
+              <li key={idx}>{scaleStepText(note, scale)}</li>
             ))}
           </ul>
         </section>

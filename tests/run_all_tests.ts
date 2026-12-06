@@ -22,6 +22,7 @@ async function main() {
     { name: 'Recipe Export (.json & .zip)', entry: 'tests/recipe_export.test.ts', fnName: 'runRecipeExportTests' },
     { name: 'Shopping List Aggregation', entry: 'tests/shopping_list.test.ts', fnName: 'runShoppingListTests' },
     { name: 'Cooking Date History', entry: 'tests/cooked_history.test.ts', fnName: 'runCookedHistoryTests' },
+    { name: 'Recipe Scaling', entry: 'tests/recipe_scaling.test.ts', fnName: 'runRecipeScalingTests' },
   ];
 
   for (const t of tiers) {
