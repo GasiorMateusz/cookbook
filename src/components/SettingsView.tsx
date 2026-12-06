@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { TimerSettings } from '../types';
 import { DEFAULT_TIMER_SETTINGS, playTimerBeep } from '../lib/cookingTimer';
-import { MoonIcon, SettingsIcon, SunIcon, TimerIcon } from './Icons';
+import { DownloadIcon, MoonIcon, SettingsIcon, SunIcon, TimerIcon } from './Icons';
 
 interface NumericSettingInputProps {
   value: number;
@@ -72,6 +72,8 @@ interface SettingsViewProps {
   onChangeTimerSettings: (next: TimerSettings) => void;
   isDark: boolean;
   onToggleTheme: () => void;
+  customRecipesCount: number;
+  onOpenExport: () => void;
 }
 
 export function SettingsView({
@@ -79,6 +81,8 @@ export function SettingsView({
   onChangeTimerSettings,
   isDark,
   onToggleTheme,
+  customRecipesCount,
+  onOpenExport,
 }: SettingsViewProps) {
   const updateField = <K extends keyof TimerSettings>(key: K, value: TimerSettings[K]) => {
     onChangeTimerSettings({
@@ -314,6 +318,40 @@ export function SettingsView({
         >
           {isDark ? <SunIcon className="w-4 h-4 text-amber-400" /> : <MoonIcon className="w-4 h-4 text-amber-500" />}
           <span>{isDark ? 'Przełącz na jasny' : 'Przełącz na ciemny'}</span>
+        </button>
+      </div>
+
+      {/* Export Recipes */}
+      <div
+        className={`rounded-2xl border p-4 sm:p-5 flex items-center justify-between gap-4 ${
+          isDark
+            ? 'bg-neutral-900/60 border-neutral-800'
+            : 'bg-white border-neutral-200 shadow-sm'
+        }`}
+      >
+        <div>
+          <h2 className="text-sm font-semibold">Eksport przepisów</h2>
+          <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
+            Pobierz własne i edytowane przepisy jako pliki .json lub archiwum .zip
+            {customRecipesCount > 0 ? ` (${customRecipesCount} zmienionych)` : ''}.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onOpenExport}
+          className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0 ${
+            isDark
+              ? 'bg-neutral-950 border-neutral-800 text-neutral-200 hover:border-amber-500/60'
+              : 'bg-neutral-50 border-neutral-200 text-neutral-800 hover:border-amber-500'
+          }`}
+        >
+          <DownloadIcon className="w-4 h-4 text-amber-500" />
+          <span>Eksportuj</span>
+          {customRecipesCount > 0 && (
+            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-neutral-950 text-[10px] font-bold flex items-center justify-center">
+              {customRecipesCount}
+            </span>
+          )}
         </button>
       </div>
     </section>

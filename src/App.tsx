@@ -30,7 +30,6 @@ import {
   StarIcon,
   WifiOffIcon,
   PlusIcon,
-  DownloadIcon,
   ShoppingBasketIcon,
   CalendarIcon,
   ScaleIcon,
@@ -579,25 +578,6 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setIsExportOpen(true)}
-              aria-label="Eksportuj przepisy"
-              title="Eksportuj przepisy do Git (.json / .zip)"
-              className={`relative p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
-                isDark
-                  ? 'text-neutral-300 hover:bg-neutral-800'
-                  : 'text-neutral-700 hover:bg-neutral-200'
-              }`}
-            >
-              <DownloadIcon className="w-5 h-5" />
-              {customRecipes.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-neutral-950 text-[10px] font-bold flex items-center justify-center">
-                  {customRecipes.length}
-                </span>
-              )}
-            </button>
-
-            <button
-              type="button"
               onClick={() => {
                 setEditingRecipe(null);
                 setIsEditorOpen(true);
@@ -716,6 +696,8 @@ export default function App() {
             onChangeTimerSettings={setTimerSettings}
             isDark={isDark}
             onToggleTheme={() => setTheme(isDark ? 'light' : 'dark')}
+            customRecipesCount={customRecipes.length}
+            onOpenExport={() => setIsExportOpen(true)}
           />
         ) : route.type === 'not-found' ? (
           <div className="text-center py-12 space-y-3">
