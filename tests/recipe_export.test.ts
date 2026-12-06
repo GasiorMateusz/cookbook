@@ -1,6 +1,7 @@
 import { TestRunner, assert } from './helpers/test_framework.ts';
 import { parseRecipe } from '../src/lib/recipeParser.ts';
 import { buildRecipeJson, createZipBytes } from '../src/lib/recipeExport.ts';
+import { buildFructoseJson } from '../src/lib/fructoseData.ts';
 
 export async function runRecipeExportTests(runner: TestRunner) {
   runner.setTier('Recipe Export (.json & .zip)');
@@ -53,5 +54,29 @@ export async function runRecipeExportTests(runner: TestRunner) {
     assert.ok(decoded.includes('recipes/zurek.json'));
     assert.ok(decoded.includes('recipes/pasta.json'));
     assert.ok(decoded.includes('"title":"Żurek"'));
+  });
+
+  await runner.test('createZipBytes includes fructose/ingredients.json alongside recipes', () => {
+    const fructoseJson = buildFructoseJson([
+      {
+        id: 'fruit-kiwi',
+        name: 'Kiwi',
+        rating: 'safe',
+        category: 'Owoce',
+        fructoseGlucoseRatio: '1.06:1',
+        isCustom: false,
+        isEdited: true,
+      },
+    ]);
+    const zip = createZipBytes([
+      { name: 'recipes/zurek.json', content: '{"title":"Żurek"}\n' },
+      { name: 'fructose/ingredients.json', content: fructoseJson },
+    ]);
+
+    const decoded = new TextDecoder().decode(zip);
+    assert.ok(decoded.includes('recipes/zurek.json'));
+    assert.ok(decoded.includes('fructose/ingredients.json'));
+    assert.ok(decoded.includes('"name": "Kiwi"'));
+    assert.ok(!decoded.includes('"isEdited"'));
   });
 }

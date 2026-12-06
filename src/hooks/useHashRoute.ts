@@ -28,6 +28,10 @@ export function parseHashRoute(hash: string): Route {
     return { type: 'measurements' };
   }
 
+  if (keyword === 'fructose' && segments.length === 1) {
+    return { type: 'fructose' };
+  }
+
   if (keyword === 'settings' && segments.length === 1) {
     return { type: 'settings' };
   }
@@ -53,6 +57,7 @@ export function areRoutesEqual(a: Route, b: Route): boolean {
     a.type === 'shopping' ||
     a.type === 'history' ||
     a.type === 'measurements' ||
+    a.type === 'fructose' ||
     a.type === 'settings'
   ) {
     return true;

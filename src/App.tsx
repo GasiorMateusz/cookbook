@@ -1,8 +1,10 @@
 import { useEffect, useState, useMemo } from 'react';
 import type {
   CustomShoppingItem,
+  FructoseEntry,
   IngredientMatchFilter,
   ParsedRecipe,
+  PersonalTolerance,
   ShoppingItemOverride,
   ShoppingPlanItem,
   TimerSettings,
@@ -16,11 +18,17 @@ import {
   splitCustomShoppingLines,
 } from './lib/shoppingList';
 import { loadAllRecipes, parseRecipe } from './lib/recipeParser';
+import {
+  loadBundledFructoseEntries,
+  mergeFructoseEntries,
+  upsertFructoseEntry,
+} from './lib/fructoseData';
 import { RecipeList } from './components/RecipeList';
 import { RecipeViewer } from './components/RecipeViewer';
 import { ShoppingListView } from './components/ShoppingListView';
 import { CookingHistoryView } from './components/CookingHistoryView';
 import { KitchenMeasurementsView } from './components/KitchenMeasurementsView';
+import { FructoseGuideView } from './components/FructoseGuideView';
 import { SettingsView } from './components/SettingsView';
 import { DEFAULT_TIMER_SETTINGS } from './lib/cookingTimer';
 import {
@@ -34,6 +42,8 @@ import {
   CalendarIcon,
   ScaleIcon,
   SettingsIcon,
+  LeafIcon,
+  UtensilsIcon,
 } from './components/Icons';
 import { Toast } from './components/Toast';
 import { FloatingTimer } from './components/FloatingTimer';
@@ -53,6 +63,8 @@ import {
   validateShoppingOverrides,
   validateCookedDatesMap,
   validateTimerSettings,
+  validateFructoseEntries,
+  validatePersonalToleranceMap,
   type CustomRecipeRecord,
 } from './hooks/useLocalStorage';
 import {
@@ -161,6 +173,22 @@ export default function App() {
     STORAGE_KEYS.TIMER_SETTINGS,
     DEFAULT_TIMER_SETTINGS,
     validateTimerSettings
+  );
+  const [customFructoseEntries, setCustomFructoseEntries] = useLocalStorage<FructoseEntry[]>(
+    STORAGE_KEYS.FRUCTOSE_CUSTOM_ITEMS,
+    [],
+    validateFructoseEntries
+  );
+  const [personalTolerance, setPersonalTolerance] = useLocalStorage<Record<string, PersonalTolerance>>(
+    STORAGE_KEYS.FRUCTOSE_TOLERANCE,
+    {},
+    validatePersonalToleranceMap
+  );
+
+  const bundledFructoseEntries = useMemo(() => loadBundledFructoseEntries(), []);
+  const fructoseEntries = useMemo(
+    () => mergeFructoseEntries(bundledFructoseEntries, customFructoseEntries),
+    [bundledFructoseEntries, customFructoseEntries]
   );
 
   const shoppingIngredientsCount = useMemo(
@@ -428,6 +456,49 @@ export default function App() {
     });
   };
 
+  const handleSaveFructoseEntry = (entry: FructoseEntry) => {
+    const isUpdate = fructoseEntries.some((item) => item.id === entry.id);
+    setCustomFructoseEntries((prev = []) => upsertFructoseEntry(prev, entry));
+    setToast({
+      message: isUpdate ? `Zapisano zmiany: ${entry.name}` : `Dodano składnik: ${entry.name}`,
+      autoCloseMs: 2500,
+    });
+  };
+
+  const handleRemoveFructoseEntry = (id: string) => {
+    const isBundled = bundledFructoseEntries.some((item) => item.id === id);
+    setCustomFructoseEntries((prev = []) => prev.filter((item) => item.id !== id));
+    setToast({
+      message: isBundled ? 'Przywrócono wersję domyślną' : 'Usunięto własny składnik',
+      autoCloseMs: 2500,
+    });
+  };
+
+  const handleImportFructoseEntries = (imported: FructoseEntry[]) => {
+    setCustomFructoseEntries((prev = []) => {
+      let next = prev;
+      for (const item of imported) {
+        next = upsertFructoseEntry(next, item);
+      }
+      return next;
+    });
+    setToast({
+      message: `Zaimportowano składniki (${imported.length})`,
+      autoCloseMs: 3000,
+    });
+  };
+
+  const handleCycleFructoseTolerance = (id: string) => {
+    const order = [undefined, 'happy', 'neutral', 'sad'] as const;
+    setPersonalTolerance((prev = {}) => {
+      const nextVal = order[(order.indexOf(prev[id]) + 1) % order.length];
+      const next = { ...prev };
+      if (nextVal) next[id] = nextVal;
+      else delete next[id];
+      return next;
+    });
+  };
+
   const availableTags = useMemo(() => extractCatalogTags(recipes), [recipes]);
   const existingSlugs = useMemo(() => new Set(recipes.map((r) => r.slug)), [recipes]);
 
@@ -522,6 +593,38 @@ export default function App() {
                 <StarIcon className="w-5 h-5" filled={favorites.includes(activeRecipe.slug)} />
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => navigate('#/')}
+              aria-label="Przepisy"
+              title="Przepisy"
+              className={`p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
+                route.type === 'catalog' || route.type === 'cuisine' || route.type === 'recipe'
+                  ? 'bg-amber-500/15 text-amber-500'
+                  : isDark
+                    ? 'text-neutral-300 hover:bg-neutral-800'
+                    : 'text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              <UtensilsIcon className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate(route.type === 'fructose' ? '#/' : '#/fructose')}
+              aria-label="Nietolerancja fruktozy"
+              title="Nietolerancja fruktozy"
+              className={`p-1.5 sm:p-2.5 rounded-xl transition-colors cursor-pointer ${
+                route.type === 'fructose'
+                  ? 'bg-emerald-500/15 text-emerald-500'
+                  : isDark
+                    ? 'text-neutral-300 hover:bg-neutral-800'
+                    : 'text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              <LeafIcon className="w-5 h-5" />
+            </button>
 
             <button
               type="button"
@@ -690,6 +793,19 @@ export default function App() {
           />
         ) : route.type === 'measurements' ? (
           <KitchenMeasurementsView isDark={isDark} />
+        ) : route.type === 'fructose' ? (
+          <FructoseGuideView
+            entries={fructoseEntries}
+            personalTolerance={personalTolerance}
+            onCycleTolerance={handleCycleFructoseTolerance}
+            onClearTolerance={() => setPersonalTolerance({})}
+            onSaveEntry={handleSaveFructoseEntry}
+            onRemoveEntry={handleRemoveFructoseEntry}
+            onImportEntries={handleImportFructoseEntries}
+            onOpenExport={() => setIsExportOpen(true)}
+            onNotify={(message) => setToast({ message, autoCloseMs: 3500 })}
+            isDark={isDark}
+          />
         ) : route.type === 'settings' ? (
           <SettingsView
             timerSettings={timerSettings}
@@ -697,6 +813,7 @@ export default function App() {
             isDark={isDark}
             onToggleTheme={() => setTheme(isDark ? 'light' : 'dark')}
             customRecipesCount={customRecipes.length}
+            customFructoseCount={customFructoseEntries.length}
             onOpenExport={() => setIsExportOpen(true)}
           />
         ) : route.type === 'not-found' ? (
@@ -757,6 +874,7 @@ export default function App() {
         onClose={() => setIsExportOpen(false)}
         customRecipes={customRecipes}
         allRecipes={recipes}
+        customFructoseEntries={customFructoseEntries}
         onNotify={(message) => setToast({ message, autoCloseMs: 3500 })}
         isDark={isDark}
       />

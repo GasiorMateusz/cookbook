@@ -44,3 +44,25 @@ Zasady:
 - Jeśli brakuje czasu, porcji lub uwag, pomiń te pola.
 
 Link do przepisu: `;
+
+/**
+ * Prompt for an AI assistant to verify an ingredient against external food composition
+ * and FODMAP databases and output a JSON object for FructoseGuideView import.
+ */
+export const AI_FRUCTOSE_PROMPT = `Zweryfikuj podany składnik pod kątem nietolerancji fruktozy (zespół złego wchłaniania fruktozy oraz FODMAP) wyłącznie na podstawie zewnętrznych baz danych, nie z pamięci:
+1. USDA FoodData Central (https://fdc.nal.usda.gov/) — sprawdź zawartość fruktozy i glukozy na 100 g oraz oblicz stosunek F:G.
+2. Monash University FODMAP (https://www.monashfodmap.com/) — sprawdź obecność nadmiaru fruktozy, sorbitolu/polioli i fruktanów.
+3. Open Food Facts (https://world.openfoodfacts.org/) — dla produktów przetworzonych sprawdź obecność syropu glukozowo-fruktozowego (HFCS), miodu, agawy, inuliny i polioli.
+
+Wygeneruj WYŁĄCZNIE poprawny obiekt JSON (bez żadnego dodatkowego tekstu przed ani po JSON-ie) w dokładnie takim schemacie:
+
+{
+  "name": "Nazwa składnika po polsku",
+  "rating": "safe | caution | avoid",
+  "category": "Owoce | Warzywa | Słodziki i cukry | Zboża i pieczywo | Nabiał i jaja | Mięso, ryby i tłuszcze | Przyprawy, zioła i dodatki | Napoje i inne",
+  "fructoseGlucoseRatio": "np. 2.43:1 (opcjonalnie — pomiń, jeśli brak danych o fruktozie i glukozie w USDA)",
+  "reason": "krótki powód po polsku z konkretnymi wartościami na 100 g (opcjonalnie)",
+  "note": "opcjonalna uwaga o bezpiecznej porcji lub zamienniku"
+}
+
+Składnik do sprawdzenia: `;

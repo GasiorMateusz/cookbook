@@ -12,6 +12,8 @@ import {
   validateStepDoneTimes,
   validateOptionalTimestamp,
   validateTimerSettings,
+  validateFructoseEntries,
+  validatePersonalToleranceMap,
   getStepDoneTimesKey,
   getStepsStartedKey,
   readStorage,
@@ -30,7 +32,9 @@ export async function runRoutingStorageTests(runner: TestRunner) {
     assert.deepStrictEqual(parseHashRoute('#/shopping'), { type: 'shopping' });
     assert.deepStrictEqual(parseHashRoute('#/history'), { type: 'history' });
     assert.deepStrictEqual(parseHashRoute('#/measurements'), { type: 'measurements' });
+    assert.deepStrictEqual(parseHashRoute('#/fructose'), { type: 'fructose' });
     assert.deepStrictEqual(parseHashRoute('#/settings'), { type: 'settings' });
+    assert.strictEqual(areRoutesEqual({ type: 'fructose' }, { type: 'fructose' }), true);
     assert.strictEqual(areRoutesEqual({ type: 'settings' }, { type: 'settings' }), true);
     assert.strictEqual(areRoutesEqual({ type: 'settings' }, { type: 'catalog' }), false);
     assert.deepStrictEqual(parseHashRoute('#/unknown/path'), { type: 'not-found', path: '/unknown/path' });
@@ -144,6 +148,54 @@ export async function runRoutingStorageTests(runner: TestRunner) {
     assert.deepStrictEqual(validateTimerSettings(['bad']), validateTimerSettings(null));
     assert.strictEqual(getStepDoneTimesKey('pizza'), 'cookbook_step_times_pizza');
     assert.strictEqual(getStepsStartedKey('pizza'), 'cookbook_steps_started_pizza');
+    assert.deepStrictEqual(validateFructoseEntries('not-an-array'), []);
+    assert.deepStrictEqual(
+      validateFructoseEntries([
+        {
+          id: ' f1 ',
+          name: ' Marakuja ',
+          rating: 'caution',
+          category: 'Owoce',
+          fructoseGlucoseRatio: ' 1.15:1 ',
+          reason: ' mała porcja ',
+          note: ' świeża ',
+          isCustom: true,
+          isEdited: false,
+        },
+        { id: 'f1', name: 'Duplikat', rating: 'safe', category: 'Owoce' },
+        { id: 'f2', name: 'Zły rating', rating: 'unknown', category: 'Owoce' },
+        { id: 'f3', name: 'Zła kategoria', rating: 'safe', category: 'Nieznana' },
+        { id: '', name: 'Brak id', rating: 'safe', category: 'Owoce' },
+      ]),
+      [
+        {
+          id: 'f1',
+          name: 'Marakuja',
+          rating: 'caution',
+          category: 'Owoce',
+          fructoseGlucoseRatio: '1.15:1',
+          reason: 'mała porcja',
+          note: 'świeża',
+          isCustom: true,
+          isEdited: false,
+        },
+      ]
+    );
+    assert.deepStrictEqual(validatePersonalToleranceMap(['bad']), {});
+    assert.deepStrictEqual(
+      validatePersonalToleranceMap({
+        'fruit-jablko': 'sad',
+        'fruit-banan-niedojrzaly': 'happy',
+        'fruit-pomidor': 'neutral',
+        'bad-value': 'unknown',
+        '': 'happy',
+      }),
+      {
+        'fruit-jablko': 'sad',
+        'fruit-banan-niedojrzaly': 'happy',
+        'fruit-pomidor': 'neutral',
+      }
+    );
   });
 
   await runner.test('readStorage and writeStorage work in Node memory fallback', () => {

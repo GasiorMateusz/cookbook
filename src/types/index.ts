@@ -5,8 +5,36 @@ export type Route =
   | { type: 'shopping' }
   | { type: 'history' }
   | { type: 'measurements' }
+  | { type: 'fructose' }
   | { type: 'settings' }
   | { type: 'not-found'; path: string };
+
+export type FructoseRating = 'safe' | 'caution' | 'avoid';
+
+export type PersonalTolerance = 'happy' | 'neutral' | 'sad';
+
+export type FructoseCategory =
+  | 'Owoce'
+  | 'Warzywa'
+  | 'Słodziki i cukry'
+  | 'Zboża i pieczywo'
+  | 'Nabiał i jaja'
+  | 'Mięso, ryby i tłuszcze'
+  | 'Przyprawy, zioła i dodatki'
+  | 'Napoje i inne';
+
+export interface FructoseEntry {
+  id: string;
+  name: string;
+  rating: FructoseRating;
+  category: FructoseCategory;
+  /** Optional fructose-to-glucose ratio (e.g. "2.43:1") from food composition databases */
+  fructoseGlucoseRatio?: string;
+  reason?: string;
+  note?: string;
+  isCustom?: boolean;
+  isEdited?: boolean;
+}
 
 export interface TimerSettings {
   autoStart: boolean;

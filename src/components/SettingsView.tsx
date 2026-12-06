@@ -73,6 +73,7 @@ interface SettingsViewProps {
   isDark: boolean;
   onToggleTheme: () => void;
   customRecipesCount: number;
+  customFructoseCount: number;
   onOpenExport: () => void;
 }
 
@@ -82,8 +83,10 @@ export function SettingsView({
   isDark,
   onToggleTheme,
   customRecipesCount,
+  customFructoseCount,
   onOpenExport,
 }: SettingsViewProps) {
+  const exportCount = customRecipesCount + customFructoseCount;
   const updateField = <K extends keyof TimerSettings>(key: K, value: TimerSettings[K]) => {
     onChangeTimerSettings({
       ...timerSettings,
@@ -330,10 +333,10 @@ export function SettingsView({
         }`}
       >
         <div>
-          <h2 className="text-sm font-semibold">Eksport przepisów</h2>
+          <h2 className="text-sm font-semibold">Eksport danych</h2>
           <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
-            Pobierz własne i edytowane przepisy jako pliki .json lub archiwum .zip
-            {customRecipesCount > 0 ? ` (${customRecipesCount} zmienionych)` : ''}.
+            Pobierz własne i edytowane przepisy oraz składniki jako pliki .json lub archiwum .zip
+            {exportCount > 0 ? ` (${exportCount} zmienionych)` : ''}.
           </p>
         </div>
         <button
@@ -347,9 +350,9 @@ export function SettingsView({
         >
           <DownloadIcon className="w-4 h-4 text-amber-500" />
           <span>Eksportuj</span>
-          {customRecipesCount > 0 && (
+          {exportCount > 0 && (
             <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-neutral-950 text-[10px] font-bold flex items-center justify-center">
-              {customRecipesCount}
+              {exportCount}
             </span>
           )}
         </button>

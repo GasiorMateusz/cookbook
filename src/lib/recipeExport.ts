@@ -147,11 +147,17 @@ export function downloadRecipeJson(recipe: ParsedRecipe): void {
   downloadBlob(`${recipe.slug}.json`, json, 'application/json;charset=utf-8');
 }
 
-export function downloadRecipesZip(recipes: ParsedRecipe[]): void {
-  const files = recipes.map((r) => ({
-    name: `recipes/${r.slug}.json`,
-    content: buildRecipeJson(r),
-  }));
+export function downloadRecipesZip(
+  recipes: ParsedRecipe[],
+  extraFiles: Array<{ name: string; content: string }> = []
+): void {
+  const files = [
+    ...recipes.map((r) => ({
+      name: `recipes/${r.slug}.json`,
+      content: buildRecipeJson(r),
+    })),
+    ...extraFiles,
+  ];
   const zipBytes = createZipBytes(files);
   const buffer = zipBytes.buffer.slice(
     zipBytes.byteOffset,

@@ -1,0 +1,546 @@
+[
+  {
+    "id": "fruit-banan-niedojrzaly",
+    "name": "Banan (lekko niedojrzały / żółty)",
+    "rating": "safe",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "0.97:1",
+    "reason": "korzystny stosunek glukozy do fruktozy (4,85 g / 4,98 g na 100 g)",
+    "note": "Bardzo dojrzałe banany mają więcej wolnej fruktozy i fruktanów."
+  },
+  {
+    "id": "fruit-borowki",
+    "name": "Borówki amerykańskie",
+    "rating": "safe",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "1.02:1",
+    "reason": "równowaga fruktozy i glukozy (4,97 g / 4,88 g na 100 g), brak sorbitolu"
+  },
+  {
+    "id": "fruit-truskawki",
+    "name": "Truskawki",
+    "rating": "safe",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "1.23:1",
+    "reason": "niska zawartość cukrów (2,44 g fruktozy / 1,99 g glukozy na 100 g)"
+  },
+  {
+    "id": "fruit-maliny",
+    "name": "Maliny",
+    "rating": "safe",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "1.26:1",
+    "reason": "niska zawartość fruktozy w porcji (2,40 g / 1,90 g na 100 g)",
+    "note": "Porcja ok. 60–80 g jest zazwyczaj dobrze tolerowana."
+  },
+  {
+    "id": "fruit-cytryna-limonka",
+    "name": "Cytryna / limonka",
+    "rating": "safe",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "1.11:1",
+    "reason": "śladowe ilości fruktozy (ok. 1,10 g / 0,99 g w 100 g soku z cytryny)"
+  },
+  {
+    "id": "fruit-pomarancza-mandarynka",
+    "name": "Pomarańcza / mandarynka",
+    "rating": "safe",
+    "category": "Owoce",
+    "reason": "równowaga glukozy i fruktozy (głównie sacharoza)"
+  },
+  {
+    "id": "fruit-kiwi",
+    "name": "Kiwi",
+    "rating": "safe",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "1.06:1",
+    "reason": "dobry stosunek fruktozy do glukozy (4,35 g / 4,11 g na 100 g)"
+  },
+  {
+    "id": "fruit-ananas",
+    "name": "Ananas świeży",
+    "rating": "caution",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "1.23:1",
+    "reason": "umiarkowana fruktoza (2,12 g / 1,73 g na 100 g + sacharoza)",
+    "note": "Mała porcja (ok. 100 g) bywa tolerowana; unikaj wersji z puszki w syropie."
+  },
+  {
+    "id": "fruit-winogrona",
+    "name": "Winogrona",
+    "rating": "caution",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "1.11:1",
+    "reason": "dużo cukru w porcji (8,10 g fruktozy / 7,30 g glukozy na 100 g)",
+    "note": "Wysoka gęstość cukrów — bezpieczniejsze w małej garści."
+  },
+  {
+    "id": "fruit-awokado",
+    "name": "Awokado",
+    "rating": "caution",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "0.32:1",
+    "reason": "śladowa fruktoza (0,12 g / 0,37 g na 100 g), ale zawiera poliole (perseit)",
+    "note": "W dużych porcjach może działać przez poliole (ok. 1/4–1/2 szt. OK)."
+  },
+  {
+    "id": "fruit-jablko",
+    "name": "Jabłko",
+    "rating": "avoid",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "2.43:1",
+    "reason": "duży nadmiar fruktozy (5,90 g / 2,43 g na 100 g) + sorbitol"
+  },
+  {
+    "id": "fruit-gruszka",
+    "name": "Gruszka",
+    "rating": "avoid",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "2.47:1",
+    "reason": "bardzo dużo wolnej fruktozy (6,42 g / 2,60 g na 100 g) i sorbitolu"
+  },
+  {
+    "id": "fruit-arbuz",
+    "name": "Arbuz",
+    "rating": "avoid",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "2.13:1",
+    "reason": "nadmiar fruktozy (3,36 g / 1,58 g na 100 g) i fruktany"
+  },
+  {
+    "id": "fruit-mango",
+    "name": "Mango",
+    "rating": "avoid",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "2.33:1",
+    "reason": "wysoki nadmiar fruktozy względem glukozy (4,68 g / 2,01 g na 100 g)"
+  },
+  {
+    "id": "fruit-czeresnie-wisnie",
+    "name": "Czereśnie / wiśnie",
+    "rating": "avoid",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "0.82:1",
+    "reason": "wysoka zawartość sorbitolu i duża ilość fruktozy (5,43 g / 6,59 g na 100 g)"
+  },
+  {
+    "id": "fruit-sliwki-brzoskwinie",
+    "name": "Śliwki / brzoskwinie / nektarynki / morele",
+    "rating": "avoid",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "0.61–0.79:1",
+    "reason": "owoce pestkowe bogate w sorbitol mimo korzystnego stosunku F:G"
+  },
+  {
+    "id": "fruit-suszone",
+    "name": "Owoce suszone (rodzynki, daktyle, figi, śliwki)",
+    "rating": "avoid",
+    "category": "Owoce",
+    "fructoseGlucoseRatio": "0.95–1.14:1",
+    "reason": "ekstremalne stężenie cukrów (rodzynki 34,7 g F / 30,5 g G; daktyle 32 g F / 33,7 g G na 100 g) + sorbitol"
+  },
+  {
+    "id": "veg-ziemniak",
+    "name": "Ziemniaki",
+    "rating": "safe",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "~0.50:1",
+    "reason": "praktycznie bez fruktozy (0,02 g F / 0,04 g G na 100 g — skrobia)"
+  },
+  {
+    "id": "veg-marchew",
+    "name": "Marchew",
+    "rating": "safe",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "~0.93:1",
+    "reason": "niska zawartość wolnej fruktozy (~0,62 g F / ~0,67 g G na 100 g)"
+  },
+  {
+    "id": "veg-ogorek",
+    "name": "Ogórek",
+    "rating": "safe",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "1.14:1",
+    "reason": "minimalna zawartość cukrów (0,87 g F / 0,76 g G na 100 g)"
+  },
+  {
+    "id": "veg-rzodkiewka",
+    "name": "Rzodkiewka",
+    "rating": "safe",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "0.68:1",
+    "reason": "mało fruktozy i korzystny stosunek do glukozy (0,71 g F / 1,05 g G na 100 g)",
+    "note": "Niska zawartość FODMAP według Monash (porcja 75 g i większe dobrze tolerowane)."
+  },
+  {
+    "id": "veg-salata-szpinak",
+    "name": "Sałata / szpinak / rukola / jarmuż",
+    "rating": "safe",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "1.19–1.33:1",
+    "reason": "śladowe ilości cukrów (szpinak 0,04 g F / 0,03 g G; sałata 0,43 g F / 0,36 g G na 100 g)"
+  },
+  {
+    "id": "veg-cukinia",
+    "name": "Cukinia",
+    "rating": "safe",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "~1.00:1",
+    "reason": "bardzo niska zawartość cukrów (~1,0 g F / ~1,0 g G na 100 g)"
+  },
+  {
+    "id": "veg-papryka-zielona",
+    "name": "Papryka zielona",
+    "rating": "safe",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "~1.00:1",
+    "reason": "mniej cukrów niż papryka czerwona (~1,3 g F / ~1,3 g G na 100 g)"
+  },
+  {
+    "id": "veg-pomidor",
+    "name": "Pomidor świeży",
+    "rating": "caution",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "1.10:1",
+    "reason": "umiarkowana fruktoza (1,37 g F / 1,25 g G na 100 g)",
+    "note": "Świeży w małej porcji zwykle OK; koncentrat (5,0 g F / 4,9 g G) ma wyższe stężenie."
+  },
+  {
+    "id": "veg-papryka-czerwona",
+    "name": "Papryka czerwona / żółta",
+    "rating": "caution",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "~0.96:1",
+    "reason": "wyższa zawartość cukrów niż w zielonej (~2,3 g F / ~2,4 g G na 100 g)",
+    "note": "W małej ilości zazwyczaj dobrze tolerowana."
+  },
+  {
+    "id": "veg-brokul-kalafior",
+    "name": "Brokuł / kalafior",
+    "rating": "caution",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "1.39:1",
+    "reason": "mało fruktozy (brokuł 0,68 g F / 0,49 g G na 100 g), ale wzdymające (poliole/rafinaza)",
+    "note": "Różyczki brokułu są lepiej tolerowane niż łodyga."
+  },
+  {
+    "id": "veg-batat",
+    "name": "Bataty",
+    "rating": "caution",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "0.76:1",
+    "reason": "umiarkowana zawartość cukrów (0,65 g F / 0,85 g G na 100 g) i polioli",
+    "note": "Bezpieczniejsze w porcji do ok. 75 g."
+  },
+  {
+    "id": "veg-cebula",
+    "name": "Cebula (biała, czerwona, szalotka)",
+    "rating": "avoid",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "0.50:1",
+    "reason": "bardzo bogata we fruktany (mimo niskiej wolnej fruktozy: 0,99 g F / 1,97 g G na 100 g)"
+  },
+  {
+    "id": "veg-czosnek",
+    "name": "Czosnek",
+    "rating": "avoid",
+    "category": "Warzywa",
+    "reason": "bardzo wysoka zawartość fruktanów (śladowe ilości wolnej fruktozy i glukozy)",
+    "note": "Alternatywa: oliwa smakowa z czosnkiem (fruktany nie rozpuszczają się w tłuszczu)."
+  },
+  {
+    "id": "veg-por-szparagi",
+    "name": "Por (biała część) / szparagi / karczoch",
+    "rating": "avoid",
+    "category": "Warzywa",
+    "fructoseGlucoseRatio": "1.54:1",
+    "reason": "wysokie fruktany i nadmiar fruktozy (szparagi 1,00 g F / 0,65 g G na 100 g)",
+    "note": "Zielona część szczypiorku lub pora bywa tolerowana."
+  },
+  {
+    "id": "veg-groszek-cukrowy",
+    "name": "Groszek cukrowy / buraki",
+    "rating": "avoid",
+    "category": "Warzywa",
+    "reason": "fruktany i wolna fruktoza"
+  },
+  {
+    "id": "sweet-glukoza",
+    "name": "Glukoza (dekstroza)",
+    "rating": "safe",
+    "category": "Słodziki i cukry",
+    "fructoseGlucoseRatio": "0:1",
+    "reason": "czysta glukoza — brak fruktozy",
+    "note": "Najbezpieczniejszy cukier prosty przy nietolerancji fruktozy."
+  },
+  {
+    "id": "sweet-syrop-ryzowy",
+    "name": "Syrop ryżowy (brązowy)",
+    "rating": "safe",
+    "category": "Słodziki i cukry",
+    "fructoseGlucoseRatio": "0:1",
+    "reason": "oparty na glukozie i maltozie, bez fruktozy"
+  },
+  {
+    "id": "sweet-stewia",
+    "name": "Stewia (czysta)",
+    "rating": "safe",
+    "category": "Słodziki i cukry",
+    "reason": "brak fruktozy i polioli",
+    "note": "Sprawdzaj skład — czasem bywa mieszana z erytrytolem lub inuliną."
+  },
+  {
+    "id": "sweet-syrop-klonowy",
+    "name": "Syrop klonowy (100% czysty)",
+    "rating": "caution",
+    "category": "Słodziki i cukry",
+    "fructoseGlucoseRatio": "0.33:1",
+    "reason": "mało wolnej fruktozy (0,52 g F / 1,60 g G na 100 g), głównie sacharoza (58,3 g)",
+    "note": "W małej ilości przy malabsorpcji bywa tolerowany; zakazany przy HFI."
+  },
+  {
+    "id": "sweet-cukier-bialy",
+    "name": "Cukier biały / trzcinowy (sacharoza)",
+    "rating": "caution",
+    "category": "Słodziki i cukry",
+    "fructoseGlucoseRatio": "1:1",
+    "reason": "50% glukoza, 50% fruktoza po rozkładzie",
+    "note": "Małe ilości zwykle OK przy złym wchłanianiu fruktozy; zakazany przy HFI."
+  },
+  {
+    "id": "sweet-erytrytol",
+    "name": "Erytrytol",
+    "rating": "caution",
+    "category": "Słodziki i cukry",
+    "reason": "poliol — nie zawiera fruktozy, ale może drażnić jelita",
+    "note": "Lepiej tolerowany niż ksylitol czy sorbitol, ale w małych dawkach."
+  },
+  {
+    "id": "sweet-miod",
+    "name": "Miód",
+    "rating": "avoid",
+    "category": "Słodziki i cukry",
+    "fructoseGlucoseRatio": "1.14:1",
+    "reason": "duży nadmiar i stężenie wolnej fruktozy (40,9 g F / 35,8 g G na 100 g)"
+  },
+  {
+    "id": "sweet-agawy",
+    "name": "Syrop z agawy",
+    "rating": "avoid",
+    "category": "Słodziki i cukry",
+    "fructoseGlucoseRatio": "~5.1:1",
+    "reason": "skrajny nadmiar fruktozy (~55,8 g F / ~11 g G na 100 g)"
+  },
+  {
+    "id": "sweet-hfcs",
+    "name": "Syrop glukozowo-fruktozowy (HFCS)",
+    "rating": "avoid",
+    "category": "Słodziki i cukry",
+    "fructoseGlucoseRatio": "1.2–1.4:1",
+    "reason": "wysoka zawartość wolnej fruktozy (zwykle 55% F / 42% G)"
+  },
+  {
+    "id": "sweet-sorbitol-ksylitol",
+    "name": "Sorbitol (E420) / ksylitol / maltitol",
+    "rating": "avoid",
+    "category": "Słodziki i cukry",
+    "reason": "poliole hamujące wchłanianie fruktozy"
+  },
+  {
+    "id": "sweet-inulina",
+    "name": "Inulina / fruktooligosacharydy (FOS) / cykoria",
+    "rating": "avoid",
+    "category": "Słodziki i cukry",
+    "reason": "czyste fruktany (polimery fruktozy)"
+  },
+  {
+    "id": "grain-ryz",
+    "name": "Ryż (biały, basmati, jaśminowy, brązowy)",
+    "rating": "safe",
+    "category": "Zboża i pieczywo",
+    "reason": "brak fruktozy i fruktanów"
+  },
+  {
+    "id": "grain-platki-owsiane",
+    "name": "Płatki owsiane",
+    "rating": "safe",
+    "category": "Zboża i pieczywo",
+    "reason": "niska zawartość fruktanów w standardowej porcji"
+  },
+  {
+    "id": "grain-komosa-kasza-jaglana",
+    "name": "Komosa ryżowa / kasza jaglana / gryczana",
+    "rating": "safe",
+    "category": "Zboża i pieczywo",
+    "reason": "bez fruktanów i wolnej fruktozy"
+  },
+  {
+    "id": "grain-maka-kukurydziana-ziemniaczana",
+    "name": "Mąka kukurydziana / ziemniaczana / ryżowa",
+    "rating": "safe",
+    "category": "Zboża i pieczywo",
+    "reason": "czysta skrobia bez fruktozy"
+  },
+  {
+    "id": "grain-chleb-orkiszowy-na-zakwasie",
+    "name": "Chleb orkiszowy na prawdziwym zakwasie",
+    "rating": "caution",
+    "category": "Zboża i pieczywo",
+    "reason": "fermentacja na zakwasie obniża ilość fruktanów",
+    "note": "Zwykły chleb na drożdżach ma ich znacznie więcej."
+  },
+  {
+    "id": "grain-pszenica-zyto",
+    "name": "Pszenica / żyto (makaron, białe pieczywo)",
+    "rating": "avoid",
+    "category": "Zboża i pieczywo",
+    "reason": "źródło fruktanów w większych porcjach",
+    "note": "Małe ilości bywają tolerowane indywidualnie."
+  },
+  {
+    "id": "dairy-jaja",
+    "name": "Jajka",
+    "rating": "safe",
+    "category": "Nabiał i jaja",
+    "reason": "zero fruktozy i cukrów"
+  },
+  {
+    "id": "dairy-sery-twarde",
+    "name": "Sery twarde i dojrzewające (parmezan, cheddar, gouda, mozzarella)",
+    "rating": "safe",
+    "category": "Nabiał i jaja",
+    "reason": "brak fruktozy"
+  },
+  {
+    "id": "dairy-maslo",
+    "name": "Masło",
+    "rating": "safe",
+    "category": "Nabiał i jaja",
+    "reason": "czysty tłuszcz mleczny bez fruktozy"
+  },
+  {
+    "id": "dairy-jogurt-naturalny",
+    "name": "Jogurt naturalny / kefir / twaróg / śmietana",
+    "rating": "safe",
+    "category": "Nabiał i jaja",
+    "reason": "brak fruktozy",
+    "note": "Bez dodatków smakowych i owoców. Przy współistniejącej nietolerancji laktozy wybierz wersję bez laktozy."
+  },
+  {
+    "id": "dairy-jogurty-owocowe",
+    "name": "Jogurty owocowe / desery mleczne",
+    "rating": "avoid",
+    "category": "Nabiał i jaja",
+    "reason": "często dosładzane syropem glukozowo-fruktozowym lub koncentratem"
+  },
+  {
+    "id": "meat-swieze",
+    "name": "Mięso świeże (drób, wołowina, wieprzowina)",
+    "rating": "safe",
+    "category": "Mięso, ryby i tłuszcze",
+    "reason": "brak fruktozy (nieprzetworzone)"
+  },
+  {
+    "id": "meat-ryby-owoce-morza",
+    "name": "Ryby i owoce morza (świeże)",
+    "rating": "safe",
+    "category": "Mięso, ryby i tłuszcze",
+    "reason": "brak fruktozy"
+  },
+  {
+    "id": "meat-oleje-oliwa",
+    "name": "Oliwa z oliwek / olej rzepakowy / kokosowy",
+    "rating": "safe",
+    "category": "Mięso, ryby i tłuszcze",
+    "reason": "czyste tłuszcze — zero fruktozy"
+  },
+  {
+    "id": "meat-wedliny-marynowane",
+    "name": "Wędliny / mięsa marynowane / parówki",
+    "rating": "caution",
+    "category": "Mięso, ryby i tłuszcze",
+    "reason": "mogą zawierać syropy, cukier, czosnek w proszku lub cebulę",
+    "note": "Zawsze sprawdzaj etykietę."
+  },
+  {
+    "id": "spice-sol-pieprz-ziola",
+    "name": "Sól, pieprz, bazylia, oregano, tymianek, koperek, rozmaryn",
+    "rating": "safe",
+    "category": "Przyprawy, zioła i dodatki",
+    "reason": "bez fruktozy i fruktanów"
+  },
+  {
+    "id": "spice-imbir-kurkuma",
+    "name": "Imbir świeży / kurkuma / cynamon",
+    "rating": "safe",
+    "category": "Przyprawy, zioła i dodatki",
+    "reason": "śladowe ilości cukrów"
+  },
+  {
+    "id": "spice-szczypiorek",
+    "name": "Szczypiorek (zielona część)",
+    "rating": "safe",
+    "category": "Przyprawy, zioła i dodatki",
+    "reason": "dobry zamiennik cebuli bez nadmiaru fruktanów"
+  },
+  {
+    "id": "spice-sos-sojowy",
+    "name": "Sos sojowy",
+    "rating": "safe",
+    "category": "Przyprawy, zioła i dodatki",
+    "reason": "zwykle bez fruktozy",
+    "note": "Uwaga na słodkie sosy typu teriyaki lub z dodatkiem syropu."
+  },
+  {
+    "id": "spice-koncentrat-ketchup",
+    "name": "Koncentrat pomidorowy / ketchup",
+    "rating": "avoid",
+    "category": "Przyprawy, zioła i dodatki",
+    "fructoseGlucoseRatio": "1.02:1",
+    "reason": "skoncentrowane pomidory (5,00 g F / 4,92 g G na 100 g) + często cukier/HFCS/cebula"
+  },
+  {
+    "id": "spice-czosnek-cebula-proszek",
+    "name": "Czosnek / cebula granulowana i mieszanki przypraw",
+    "rating": "avoid",
+    "category": "Przyprawy, zioła i dodatki",
+    "reason": "skoncentrowane fruktany"
+  },
+  {
+    "id": "bev-woda-herbata-kawa",
+    "name": "Woda, czarna kawa, herbata czarna/zielona/miętowa",
+    "rating": "safe",
+    "category": "Napoje i inne",
+    "reason": "brak fruktozy"
+  },
+  {
+    "id": "bev-kakao-gorzka-czekolada",
+    "name": "Kakao naturalne / gorzka czekolada (≥85%)",
+    "rating": "safe",
+    "category": "Napoje i inne",
+    "reason": "bardzo niska zawartość cukru",
+    "note": "W małej porcji (20–30 g) dobrze tolerowana."
+  },
+  {
+    "id": "bev-soki-owocowe",
+    "name": "Soki owocowe / smoothie / nektary",
+    "rating": "avoid",
+    "category": "Napoje i inne",
+    "fructoseGlucoseRatio": "2.18:1 (jabłkowy)",
+    "reason": "duża dawka płynnej fruktozy bez błonnika (sok jabłkowy 5,73 g F / 2,63 g G na 100 g)"
+  },
+  {
+    "id": "bev-napoje-gazowane",
+    "name": "Napoje słodzone / energetyki / herbatki mrożone",
+    "rating": "avoid",
+    "category": "Napoje i inne",
+    "reason": "często słodzone syropem glukozowo-fruktozowym"
+  },
+  {
+    "id": "bev-rumianek",
+    "name": "Herbata rumiankowa / z kopru włoskiego",
+    "rating": "avoid",
+    "category": "Napoje i inne",
+    "reason": "zawiera fruktany (FODMAP)"
+  }
+]

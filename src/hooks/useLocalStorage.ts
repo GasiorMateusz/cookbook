@@ -2,10 +2,13 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 
 import type {
   CustomShoppingItem,
+  FructoseEntry,
+  PersonalTolerance,
   ShoppingItemOverride,
   ShoppingPlanItem,
   TimerSettings,
 } from '../types';
+import { normalizeFructoseEntry } from '../lib/fructoseData';
 import { normalizeCookedDates } from '../lib/cookedHistory';
 import { DEFAULT_TIMER_SETTINGS } from '../lib/cookingTimer';
 
@@ -26,6 +29,8 @@ export const STORAGE_KEYS = {
   STEPS_STARTED_PREFIX: 'cookbook_steps_started_',
   TIMER_SETTINGS: 'cookbook_timer_settings',
   FONT_OFFSET: 'cookbook_font_offset',
+  FRUCTOSE_CUSTOM_ITEMS: 'cookbook_fructose_custom',
+  FRUCTOSE_TOLERANCE: 'cookbook_fructose_tolerance',
 } as const;
 
 export function getCheckedIngredientsKey(slug: string): string {
@@ -287,6 +292,34 @@ export function validateCustomRecipes(val: unknown): CustomRecipeRecord[] {
     }
   }
   return valid;
+}
+
+export function validateFructoseEntries(val: unknown): FructoseEntry[] {
+  if (!Array.isArray(val)) return [];
+  const seenIds = new Set<string>();
+  const valid: FructoseEntry[] = [];
+  for (const item of val) {
+    const entry = normalizeFructoseEntry(item, { strict: true });
+    if (!entry || seenIds.has(entry.id)) continue;
+    seenIds.add(entry.id);
+    valid.push(entry);
+  }
+  return valid;
+}
+
+const VALID_PERSONAL_TOLERANCES = new Set<PersonalTolerance>(['happy', 'neutral', 'sad']);
+
+export function validatePersonalToleranceMap(val: unknown): Record<string, PersonalTolerance> {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return {};
+  const result: Record<string, PersonalTolerance> = {};
+  for (const [id, raw] of Object.entries(val as Record<string, unknown>)) {
+    const cleanId = id.trim();
+    if (!cleanId) continue;
+    if (typeof raw === 'string' && VALID_PERSONAL_TOLERANCES.has(raw as PersonalTolerance)) {
+      result[cleanId] = raw as PersonalTolerance;
+    }
+  }
+  return result;
 }
 
 export function useLocalStorage<T>(

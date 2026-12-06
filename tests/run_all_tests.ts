@@ -24,6 +24,7 @@ async function main() {
     { name: 'Cooking Date History', entry: 'tests/cooked_history.test.ts', fnName: 'runCookedHistoryTests' },
     { name: 'Recipe Scaling', entry: 'tests/recipe_scaling.test.ts', fnName: 'runRecipeScalingTests' },
     { name: 'Cooking Timer & Step Timing', entry: 'tests/cooking_timer.test.ts', fnName: 'runCookingTimerTests' },
+    { name: 'Fructose Intolerance Guide', entry: 'tests/fructose_guide.test.ts', fnName: 'runFructoseGuideTests' },
   ];
 
   for (const t of tiers) {
