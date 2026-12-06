@@ -34,7 +34,6 @@ import { DEFAULT_TIMER_SETTINGS } from './lib/cookingTimer';
 import {
   SunIcon,
   MoonIcon,
-  ArrowLeftIcon,
   StarIcon,
   WifiOffIcon,
   PlusIcon,
@@ -536,34 +535,19 @@ export default function App() {
       >
         <div className="max-w-3xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {route.type !== 'catalog' && (
-              <button
-                type="button"
-                onClick={() => navigate('#/')}
-                aria-label="Powrót do listy przepisów"
-                className={`p-1.5 sm:p-2 -ml-1.5 sm:-ml-2 rounded-xl transition-colors cursor-pointer ${
-                  isDark ? 'hover:bg-neutral-800 text-neutral-200' : 'hover:bg-neutral-200 text-neutral-800'
-                }`}
-              >
-                <ArrowLeftIcon className="w-5 h-5" />
-              </button>
-            )}
-
-            {route.type === 'catalog' && (
-              <button
-                type="button"
-                onClick={() => navigate('#/')}
-                aria-label="Cookberry"
-                className="shrink-0 rounded-lg cursor-pointer"
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}favicon.png`}
-                  alt=""
-                  aria-hidden="true"
-                  className="w-6 h-6 sm:w-7 sm:h-7 object-contain block"
-                />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => navigate('#/')}
+              aria-label="Cookberry"
+              className="shrink-0 rounded-lg cursor-pointer"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}favicon.png`}
+                alt=""
+                aria-hidden="true"
+                className="w-6 h-6 sm:w-7 sm:h-7 object-contain block"
+              />
+            </button>
 
             {!isOnline && (
               <span
