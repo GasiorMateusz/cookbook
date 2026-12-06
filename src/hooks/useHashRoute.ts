@@ -24,6 +24,10 @@ export function parseHashRoute(hash: string): Route {
     return { type: 'history' };
   }
 
+  if (keyword === 'measurements' && segments.length === 1) {
+    return { type: 'measurements' };
+  }
+
   if ((keyword === 'recipe' || keyword === 'cuisine') && segments.length === 2 && segments[1]) {
     let slug = segments[1];
     try {
@@ -40,7 +44,7 @@ export function parseHashRoute(hash: string): Route {
 export function areRoutesEqual(a: Route, b: Route): boolean {
   if (a === b) return true;
   if (a.type !== b.type) return false;
-  if (a.type === 'catalog' || a.type === 'shopping' || a.type === 'history') return true;
+  if (a.type === 'catalog' || a.type === 'shopping' || a.type === 'history' || a.type === 'measurements') return true;
   if (a.type === 'not-found') return a.path === (b as typeof a).path;
   return a.slug === (b as typeof a).slug;
 }

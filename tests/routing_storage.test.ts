@@ -24,6 +24,7 @@ export async function runRoutingStorageTests(runner: TestRunner) {
     assert.deepStrictEqual(parseHashRoute('#/cuisine/wloska?ref=1'), { type: 'cuisine', slug: 'wloska' });
     assert.deepStrictEqual(parseHashRoute('#/shopping'), { type: 'shopping' });
     assert.deepStrictEqual(parseHashRoute('#/history'), { type: 'history' });
+    assert.deepStrictEqual(parseHashRoute('#/measurements'), { type: 'measurements' });
     assert.deepStrictEqual(parseHashRoute('#/unknown/path'), { type: 'not-found', path: '/unknown/path' });
   });
 

@@ -4,6 +4,7 @@ export type Route =
   | { type: 'cuisine'; slug: string }
   | { type: 'shopping' }
   | { type: 'history' }
+  | { type: 'measurements' }
   | { type: 'not-found'; path: string };
 
 export interface StructuredIngredient {

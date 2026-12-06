@@ -19,6 +19,7 @@ import { RecipeList } from './components/RecipeList';
 import { RecipeViewer } from './components/RecipeViewer';
 import { ShoppingListView } from './components/ShoppingListView';
 import { CookingHistoryView } from './components/CookingHistoryView';
+import { KitchenMeasurementsView } from './components/KitchenMeasurementsView';
 import {
   SunIcon,
   MoonIcon,
@@ -29,6 +30,7 @@ import {
   DownloadIcon,
   ShoppingBasketIcon,
   CalendarIcon,
+  ScaleIcon,
 } from './components/Icons';
 import { Toast } from './components/Toast';
 import { RecipeEditorModal } from './components/RecipeEditorModal';
@@ -466,7 +468,7 @@ export default function App() {
               </button>
             )}
 
-            {route.type === 'cuisine' || route.type === 'shopping' || route.type === 'history' ? (
+            {route.type === 'cuisine' || route.type === 'shopping' || route.type === 'history' || route.type === 'measurements' ? (
               <button
                 type="button"
                 onClick={() => navigate('#/')}
@@ -476,7 +478,9 @@ export default function App() {
                   ? `Kuchnia: ${cuisineFilterRecipes[0]?.cuisine ?? route.slug}`
                   : route.type === 'shopping'
                     ? 'Lista zakupów'
-                    : 'Historia gotowania'}
+                    : route.type === 'history'
+                      ? 'Historia gotowania'
+                      : 'Miary kuchenne'}
               </button>
             ) : (
               <button
@@ -522,6 +526,22 @@ export default function App() {
                 <StarIcon className="w-5 h-5" filled={favorites.includes(activeRecipe.slug)} />
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => navigate(route.type === 'measurements' ? '#/' : '#/measurements')}
+              aria-label="Miary kuchenne"
+              title="Miary kuchenne"
+              className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+                route.type === 'measurements'
+                  ? 'bg-amber-500/15 text-amber-500'
+                  : isDark
+                    ? 'text-neutral-300 hover:bg-neutral-800'
+                    : 'text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              <ScaleIcon className="w-5 h-5" />
+            </button>
 
             <button
               type="button"
@@ -675,6 +695,8 @@ export default function App() {
             onBrowseCatalog={() => navigate('#/')}
             isDark={isDark}
           />
+        ) : route.type === 'measurements' ? (
+          <KitchenMeasurementsView isDark={isDark} />
         ) : route.type === 'not-found' ? (
           <div className="text-center py-12 space-y-3">
             <p className="text-lg font-semibold">Nieznana ścieżka: {route.path}</p>
