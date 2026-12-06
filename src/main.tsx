@@ -8,7 +8,7 @@ if (typeof window !== 'undefined') {
   registerSW({
     immediate: true,
     onOfflineReady() {
-      console.log('[PWA] Przepisy gotowe do pracy offline');
+      console.log('[PWA] Cookberry gotowe do pracy offline');
     },
   });
 }

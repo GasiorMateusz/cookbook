@@ -472,7 +472,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigate('#/')}
-                aria-label="Przepisy"
+                aria-label="Cookberry"
                 className="shrink-0 rounded-lg cursor-pointer"
               >
                 <img
