@@ -5,7 +5,18 @@ export type Route =
   | { type: 'shopping' }
   | { type: 'history' }
   | { type: 'measurements' }
+  | { type: 'settings' }
   | { type: 'not-found'; path: string };
+
+export interface TimerSettings {
+  autoStart: boolean;
+  autoHidePopup: boolean;
+  autoHideDelaySec: number;
+  closeOnBlur: boolean;
+  repeatBeep: boolean;
+  repeatIntervalSec: number;
+  repeatDurationSec: number;
+}
 
 export interface StructuredIngredient {
   /** Base ingredient name, e.g. "pomidor" */

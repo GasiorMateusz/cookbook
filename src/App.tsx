@@ -5,6 +5,7 @@ import type {
   ParsedRecipe,
   ShoppingItemOverride,
   ShoppingPlanItem,
+  TimerSettings,
 } from './types';
 import {
   aggregateShoppingList,
@@ -20,6 +21,8 @@ import { RecipeViewer } from './components/RecipeViewer';
 import { ShoppingListView } from './components/ShoppingListView';
 import { CookingHistoryView } from './components/CookingHistoryView';
 import { KitchenMeasurementsView } from './components/KitchenMeasurementsView';
+import { SettingsView } from './components/SettingsView';
+import { DEFAULT_TIMER_SETTINGS } from './lib/cookingTimer';
 import {
   SunIcon,
   MoonIcon,
@@ -31,8 +34,10 @@ import {
   ShoppingBasketIcon,
   CalendarIcon,
   ScaleIcon,
+  SettingsIcon,
 } from './components/Icons';
 import { Toast } from './components/Toast';
+import { FloatingTimer } from './components/FloatingTimer';
 import { RecipeEditorModal } from './components/RecipeEditorModal';
 import { ExportModal } from './components/ExportModal';
 import { cuisineToSlug, matchRecipeByText, extractCatalogTags } from './lib/search';
@@ -48,6 +53,7 @@ import {
   validateCustomShoppingItems,
   validateShoppingOverrides,
   validateCookedDatesMap,
+  validateTimerSettings,
   type CustomRecipeRecord,
 } from './hooks/useLocalStorage';
 import {
@@ -151,6 +157,11 @@ export default function App() {
     STORAGE_KEYS.SHOPPING_CHECKED,
     [],
     validateStringArray
+  );
+  const [timerSettings, setTimerSettings] = useLocalStorage<TimerSettings>(
+    STORAGE_KEYS.TIMER_SETTINGS,
+    DEFAULT_TIMER_SETTINGS,
+    validateTimerSettings
   );
 
   const shoppingIngredientsCount = useMemo(
@@ -468,7 +479,7 @@ export default function App() {
               </button>
             )}
 
-            {route.type !== 'recipe' && (
+            {route.type === 'catalog' && (
               <button
                 type="button"
                 onClick={() => navigate('#/')}
@@ -600,6 +611,22 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => navigate(route.type === 'settings' ? '#/' : '#/settings')}
+              aria-label="Ustawienia"
+              title="Ustawienia"
+              className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
+                route.type === 'settings'
+                  ? 'bg-amber-500/15 text-amber-500'
+                  : isDark
+                    ? 'text-neutral-300 hover:bg-neutral-800'
+                    : 'text-neutral-700 hover:bg-neutral-200'
+              }`}
+            >
+              <SettingsIcon className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
               onClick={() => setTheme(isDark ? 'light' : 'dark')}
               aria-label={isDark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw'}
               className={`p-2.5 rounded-xl transition-colors cursor-pointer ${
@@ -683,6 +710,13 @@ export default function App() {
           />
         ) : route.type === 'measurements' ? (
           <KitchenMeasurementsView isDark={isDark} />
+        ) : route.type === 'settings' ? (
+          <SettingsView
+            timerSettings={timerSettings}
+            onChangeTimerSettings={setTimerSettings}
+            isDark={isDark}
+            onToggleTheme={() => setTheme(isDark ? 'light' : 'dark')}
+          />
         ) : route.type === 'not-found' ? (
           <div className="text-center py-12 space-y-3">
             <p className="text-lg font-semibold">Nieznana ścieżka: {route.path}</p>
@@ -744,6 +778,8 @@ export default function App() {
         onNotify={(message) => setToast({ message, autoCloseMs: 3500 })}
         isDark={isDark}
       />
+
+      <FloatingTimer isDark={isDark} settings={timerSettings} />
 
       {toast && (
         <Toast

@@ -4,7 +4,11 @@ import {
   useLocalStorage,
   getCheckedIngredientsKey,
   getCheckedStepsKey,
+  getStepDoneTimesKey,
+  getStepsStartedKey,
   validateNumberArray,
+  validateStepDoneTimes,
+  validateOptionalTimestamp,
 } from '../hooks/useLocalStorage';
 import { useWakeLock } from '../hooks/useWakeLock';
 import {
@@ -19,7 +23,10 @@ import {
   ShoppingBasketIcon,
   CalendarIcon,
   TrashIcon,
+  PlayIcon,
+  XIcon,
 } from './Icons';
+import { formatClockTime } from '../lib/cookingTimer';
 import { cuisineToSlug } from '../lib/search';
 import {
   RECIPE_SCALE_PRESETS,
@@ -77,6 +84,18 @@ export function RecipeViewer({
     validateNumberArray
   );
 
+  const [stepDoneTimes, setStepDoneTimes] = useLocalStorage<Record<string, number>>(
+    getStepDoneTimesKey(recipe.slug),
+    {},
+    validateStepDoneTimes
+  );
+
+  const [stepsStartedAt, setStepsStartedAt] = useLocalStorage<number | null>(
+    getStepsStartedKey(recipe.slug),
+    null,
+    validateOptionalTimestamp
+  );
+
   const wakeLock = useWakeLock();
   const todayStr = getTodayDateString();
   const cookedDates = recipe.cookedDates ?? [];
@@ -105,9 +124,28 @@ export function RecipeViewer({
   };
 
   const toggleStep = (stepNumber: number) => {
+    const isCurrentlyChecked = checkedSteps.includes(stepNumber);
     setCheckedSteps((prev = []) =>
       prev.includes(stepNumber) ? prev.filter((s) => s !== stepNumber) : [...prev, stepNumber]
     );
+    const key = String(stepNumber);
+    if (isCurrentlyChecked) {
+      setStepDoneTimes((prev = {}) => {
+        if (!(key in prev)) return prev;
+        const next = { ...prev };
+        delete next[key];
+        return next;
+      });
+    } else {
+      const now = Date.now();
+      setStepDoneTimes((prev = {}) => ({ ...prev, [key]: now }));
+    }
+  };
+
+  const handleResetSteps = () => {
+    setCheckedSteps([]);
+    setStepDoneTimes({});
+    setStepsStartedAt(null);
   };
 
   const handleCopyShoppingList = async () => {
@@ -546,31 +584,69 @@ export function RecipeViewer({
             : 'bg-white border-neutral-200 shadow-sm'
         }`}
       >
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-bold">Przygotowanie</h2>
             <p className={`text-xs ${isDark ? 'text-neutral-400' : 'text-neutral-500'}`}>
               Dotknij kroku, aby oznaczyć postęp ({checkedSteps.length}/{recipe.steps.length})
             </p>
           </div>
-          {checkedSteps.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setCheckedSteps([])}
-              className={`px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
-                isDark
-                  ? 'text-neutral-400 hover:text-white hover:bg-neutral-800'
-                  : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100'
-              }`}
-            >
-              Resetuj kroki
-            </button>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {stepsStartedAt !== null ? (
+              <div
+                className={`inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1.5 rounded-xl text-xs font-semibold border ${
+                  isDark
+                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                }`}
+              >
+                <ClockIcon className="w-3.5 h-3.5 shrink-0" />
+                <span className="tabular-nums">Start: {formatClockTime(stepsStartedAt)}</span>
+                <button
+                  type="button"
+                  onClick={() => setStepsStartedAt(null)}
+                  aria-label="Wyczyść czas rozpoczęcia"
+                  title="Wyczyść czas rozpoczęcia"
+                  className="p-0.5 rounded-md hover:bg-emerald-500/20 transition-colors cursor-pointer"
+                >
+                  <XIcon className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setStepsStartedAt(Date.now())}
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                  isDark
+                    ? 'bg-neutral-950 border-neutral-800 text-neutral-200 hover:border-amber-500/60'
+                    : 'bg-neutral-50 border-neutral-200 text-neutral-800 hover:border-amber-500'
+                }`}
+              >
+                <PlayIcon className="w-3.5 h-3.5 text-amber-500" />
+                <span>Rozpocznij</span>
+              </button>
+            )}
+
+            {(checkedSteps.length > 0 || stepsStartedAt !== null) && (
+              <button
+                type="button"
+                onClick={handleResetSteps}
+                className={`px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                  isDark
+                    ? 'text-neutral-400 hover:text-white hover:bg-neutral-800'
+                    : 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100'
+                }`}
+              >
+                Resetuj kroki
+              </button>
+            )}
+          </div>
         </div>
 
         <ol className="space-y-3">
           {recipe.steps.map((step) => {
             const isDone = checkedStepSet.has(step.index);
+            const doneAt = stepDoneTimes[String(step.index)];
             return (
               <li key={step.index}>
                 <button
@@ -579,8 +655,8 @@ export function RecipeViewer({
                   className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3.5 cursor-pointer ${
                     isDone
                       ? isDark
-                        ? 'bg-neutral-950/60 border-neutral-800/60 opacity-55'
-                        : 'bg-neutral-50 border-neutral-200 opacity-60'
+                        ? 'bg-neutral-950/60 border-neutral-800/60'
+                        : 'bg-neutral-50 border-neutral-200'
                       : isDark
                         ? 'bg-neutral-950/80 border-neutral-800 hover:border-amber-500/40'
                         : 'bg-neutral-50/70 border-neutral-200 hover:border-amber-500'
@@ -597,7 +673,7 @@ export function RecipeViewer({
                   </span>
                   <span
                     style={{ fontSize: `${textSizePx}px` }}
-                    className={`leading-relaxed flex-1 ${isDone ? 'line-through' : ''}`}
+                    className={`leading-relaxed flex-1 ${isDone ? 'line-through opacity-55' : ''}`}
                   >
                     {parseBoldSegments(scaleStepText(step.text, scale)).map((seg, i) =>
                       seg.bold ? (
@@ -609,6 +685,18 @@ export function RecipeViewer({
                       )
                     )}
                   </span>
+                  {isDone && typeof doneAt === 'number' && (
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium tabular-nums shrink-0 mt-0.5 ${
+                        isDark
+                          ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                          : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      }`}
+                    >
+                      <ClockIcon className="w-3 h-3" />
+                      {formatClockTime(doneAt)}
+                    </span>
+                  )}
                 </button>
               </li>
             );

@@ -1,5 +1,5 @@
 import { TestRunner, assert } from './helpers/test_framework.ts';
-import { parseHashRoute } from '../src/hooks/useHashRoute.ts';
+import { parseHashRoute, areRoutesEqual } from '../src/hooks/useHashRoute.ts';
 import {
   validateTheme,
   validateStringArray,
@@ -9,6 +9,11 @@ import {
   validateCustomShoppingItems,
   validateShoppingOverrides,
   validateCookedDatesMap,
+  validateStepDoneTimes,
+  validateOptionalTimestamp,
+  validateTimerSettings,
+  getStepDoneTimesKey,
+  getStepsStartedKey,
   readStorage,
   writeStorage,
   clearMemoryStore,
@@ -25,6 +30,9 @@ export async function runRoutingStorageTests(runner: TestRunner) {
     assert.deepStrictEqual(parseHashRoute('#/shopping'), { type: 'shopping' });
     assert.deepStrictEqual(parseHashRoute('#/history'), { type: 'history' });
     assert.deepStrictEqual(parseHashRoute('#/measurements'), { type: 'measurements' });
+    assert.deepStrictEqual(parseHashRoute('#/settings'), { type: 'settings' });
+    assert.strictEqual(areRoutesEqual({ type: 'settings' }, { type: 'settings' }), true);
+    assert.strictEqual(areRoutesEqual({ type: 'settings' }, { type: 'catalog' }), false);
     assert.deepStrictEqual(parseHashRoute('#/unknown/path'), { type: 'not-found', path: '/unknown/path' });
   });
 
@@ -74,6 +82,68 @@ export async function runRoutingStorageTests(runner: TestRunner) {
       }),
       { szakszuka: ['2026-12-05', '2026-12-01'] }
     );
+    assert.deepStrictEqual(
+      validateStepDoneTimes({
+        '1': 1700000000000,
+        '2': -5,
+        abc: 1700000000000,
+        '3': 'bad',
+      }),
+      { '1': 1700000000000 }
+    );
+    assert.strictEqual(validateOptionalTimestamp(1700000000000), 1700000000000);
+    assert.strictEqual(validateOptionalTimestamp(0), null);
+    assert.strictEqual(validateOptionalTimestamp(-10), null);
+    assert.strictEqual(validateOptionalTimestamp('123'), null);
+    assert.deepStrictEqual(validateTimerSettings(null), {
+      autoStart: false,
+      autoHidePopup: true,
+      autoHideDelaySec: 3,
+      closeOnBlur: true,
+      repeatBeep: true,
+      repeatIntervalSec: 3,
+      repeatDurationSec: 10,
+    });
+    assert.deepStrictEqual(
+      validateTimerSettings({
+        autoStart: true,
+        autoHidePopup: false,
+        autoHideDelaySec: 120,
+        closeOnBlur: false,
+        repeatBeep: false,
+        repeatIntervalSec: 0,
+        repeatDurationSec: 999,
+      }),
+      {
+        autoStart: true,
+        autoHidePopup: false,
+        autoHideDelaySec: 60,
+        closeOnBlur: false,
+        repeatBeep: false,
+        repeatIntervalSec: 1,
+        repeatDurationSec: 300,
+      }
+    );
+    assert.deepStrictEqual(
+      validateTimerSettings({
+        autoStart: 'yes',
+        autoHideDelaySec: 2.6,
+        repeatIntervalSec: Number.NaN,
+        repeatDurationSec: Infinity,
+      }),
+      {
+        autoStart: false,
+        autoHidePopup: true,
+        autoHideDelaySec: 3,
+        closeOnBlur: true,
+        repeatBeep: true,
+        repeatIntervalSec: 3,
+        repeatDurationSec: 10,
+      }
+    );
+    assert.deepStrictEqual(validateTimerSettings(['bad']), validateTimerSettings(null));
+    assert.strictEqual(getStepDoneTimesKey('pizza'), 'cookbook_step_times_pizza');
+    assert.strictEqual(getStepsStartedKey('pizza'), 'cookbook_steps_started_pizza');
   });
 
   await runner.test('readStorage and writeStorage work in Node memory fallback', () => {

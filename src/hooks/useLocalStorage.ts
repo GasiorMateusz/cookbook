@@ -4,8 +4,10 @@ import type {
   CustomShoppingItem,
   ShoppingItemOverride,
   ShoppingPlanItem,
+  TimerSettings,
 } from '../types';
 import { normalizeCookedDates } from '../lib/cookedHistory';
+import { DEFAULT_TIMER_SETTINGS } from '../lib/cookingTimer';
 
 export const STORAGE_KEYS = {
   THEME: 'cookbook_theme',
@@ -20,6 +22,9 @@ export const STORAGE_KEYS = {
   COOKED_DATES: 'cookbook_cooked_dates',
   CHECKED_INGREDIENTS_PREFIX: 'cookbook_checked_ing_',
   CHECKED_STEPS_PREFIX: 'cookbook_checked_steps_',
+  STEP_DONE_TIMES_PREFIX: 'cookbook_step_times_',
+  STEPS_STARTED_PREFIX: 'cookbook_steps_started_',
+  TIMER_SETTINGS: 'cookbook_timer_settings',
   FONT_OFFSET: 'cookbook_font_offset',
 } as const;
 
@@ -29,6 +34,14 @@ export function getCheckedIngredientsKey(slug: string): string {
 
 export function getCheckedStepsKey(slug: string): string {
   return `${STORAGE_KEYS.CHECKED_STEPS_PREFIX}${slug}`;
+}
+
+export function getStepDoneTimesKey(slug: string): string {
+  return `${STORAGE_KEYS.STEP_DONE_TIMES_PREFIX}${slug}`;
+}
+
+export function getStepsStartedKey(slug: string): string {
+  return `${STORAGE_KEYS.STEPS_STARTED_PREFIX}${slug}`;
 }
 
 const memoryStore = new Map<string, string>();
@@ -198,6 +211,49 @@ export function validateCookedDatesMap(val: unknown): Record<string, string[]> {
     result[cleanSlug] = normalizeCookedDates(dates);
   }
   return result;
+}
+
+export function validateStepDoneTimes(val: unknown): Record<string, number> {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) return {};
+  const result: Record<string, number> = {};
+  for (const [key, ts] of Object.entries(val as Record<string, unknown>)) {
+    const cleanKey = key.trim();
+    if (!/^\d+$/.test(cleanKey)) continue;
+    if (typeof ts === 'number' && Number.isFinite(ts) && ts > 0) {
+      result[cleanKey] = ts;
+    }
+  }
+  return result;
+}
+
+export function validateOptionalTimestamp(val: unknown): number | null {
+  if (typeof val === 'number' && Number.isFinite(val) && val > 0) {
+    return val;
+  }
+  return null;
+}
+
+function clampInt(val: unknown, min: number, max: number, fallback: number): number {
+  return typeof val === 'number' && Number.isFinite(val)
+    ? Math.max(min, Math.min(max, Math.round(val)))
+    : fallback;
+}
+
+export function validateTimerSettings(val: unknown): TimerSettings {
+  if (!val || typeof val !== 'object' || Array.isArray(val)) {
+    return { ...DEFAULT_TIMER_SETTINGS };
+  }
+  const rec = val as Partial<TimerSettings>;
+  const bool = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
+  return {
+    autoStart: bool(rec.autoStart, DEFAULT_TIMER_SETTINGS.autoStart),
+    autoHidePopup: bool(rec.autoHidePopup, DEFAULT_TIMER_SETTINGS.autoHidePopup),
+    autoHideDelaySec: clampInt(rec.autoHideDelaySec, 1, 60, DEFAULT_TIMER_SETTINGS.autoHideDelaySec),
+    closeOnBlur: bool(rec.closeOnBlur, DEFAULT_TIMER_SETTINGS.closeOnBlur),
+    repeatBeep: bool(rec.repeatBeep, DEFAULT_TIMER_SETTINGS.repeatBeep),
+    repeatIntervalSec: clampInt(rec.repeatIntervalSec, 1, 60, DEFAULT_TIMER_SETTINGS.repeatIntervalSec),
+    repeatDurationSec: clampInt(rec.repeatDurationSec, 0, 300, DEFAULT_TIMER_SETTINGS.repeatDurationSec),
+  };
 }
 
 export interface CustomRecipeRecord {
