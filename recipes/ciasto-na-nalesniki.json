@@ -26,21 +26,21 @@
     },
     {
       "name": "mleko",
-      "quantity": 250,
-      "unit": "ml",
-      "note": "1 szklanka"
+      "quantity": 258,
+      "unit": "g",
+      "note": "1 szklanka, 250 ml"
     },
     {
       "name": "woda",
       "quantity": 250,
-      "unit": "ml",
-      "note": "1 szklanka (zwykła lub gazowana)"
+      "unit": "g",
+      "note": "1 szklanka (zwykła lub gazowana), 250 ml"
     },
     {
       "name": "olej roślinny",
-      "quantity": 4,
-      "unit": "łyżka",
-      "note": "ok. 40 ml"
+      "quantity": 37,
+      "unit": "g",
+      "note": "ok. 40 ml, 4 łyżki"
     },
     {
       "name": "sól",
@@ -49,7 +49,7 @@
     }
   ],
   "steps": [
-    "Do miski wsyp mąkę pszenną, wbij jajka, wlej mleko, wodę oraz olej roślinny i dodaj szczyptę soli.",
+    "Do miski wsyp **mąkę pszenną**, wbij **jajka**, wlej **mleko**, **wodę** oraz **olej roślinny** i dodaj **szczyptę soli**.",
     "Miksuj ciasto przez kilka minut na gładką masę bez grudek. Opcjonalnie odstaw na 30 minut, aby odpoczęło.",
     "Dobrze rozgrzej patelnię do naleśników na średniej mocy palnika. Przed smażeniem zamieszaj ciasto.",
     "Wylewaj małą chochlą cienką warstwę ciasta, rozprowadzając je po całej powierzchni patelni. Smaż przez ok. 40–50 sekund, następnie przewróć na drugą stronę i smaż o połowę krócej.",

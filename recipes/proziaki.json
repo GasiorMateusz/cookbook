@@ -21,9 +21,9 @@
     },
     {
       "name": "kefir",
-      "quantity": 250,
-      "unit": "ml",
-      "note": "1 szklanka, lub maślanka albo zsiadłe mleko, wyjęte wcześniej z lodówki"
+      "quantity": 258,
+      "unit": "g",
+      "note": "1 szklanka, lub maślanka albo zsiadłe mleko, wyjęte wcześniej z lodówki, 250 ml"
     },
     {
       "name": "jajko",
@@ -33,26 +33,27 @@
     },
     {
       "name": "soda oczyszczona",
-      "quantity": 1,
-      "unit": "łyżeczka",
-      "note": "płaska"
+      "quantity": 5,
+      "unit": "g",
+      "note": "płaska, 1 łyżeczka"
     },
     {
       "name": "sól",
-      "quantity": 0.5,
-      "unit": "łyżeczka",
+      "quantity": 3,
+      "unit": "g",
       "note": "pół płaskiej łyżeczki"
     },
     {
       "name": "cukier",
-      "quantity": 0.5,
-      "unit": "łyżeczka"
+      "quantity": 2,
+      "unit": "g",
+      "note": "0,5 łyżeczki"
     }
   ],
   "steps": [
-    "Przesiej mąkę pszenną razem z solą i sodą oczyszczoną do dużej miski.",
-    "Wbij jajko, wlej kefir, maślankę lub zsiadłe mleko, dodaj cukier i wyrabiaj dłońmi przez kilka minut na jednolite, lekko klejące ciasto.",
-    "Przełóż ciasto na suchy blat lub stolnicę lekko oprószoną mąką i rozwałkuj na placek o grubości około 1 cm.",
+    "Przesiej **mąkę pszenną** razem z **solą** i **sodą oczyszczoną** do dużej miski.",
+    "Wbij **jajko**, wlej **kefir**, **maślankę** lub **zsiadłe mleko**, dodaj **cukier** i wyrabiaj dłońmi przez kilka minut na jednolite, lekko klejące ciasto.",
+    "Przełóż ciasto na suchy blat lub stolnicę lekko oprószoną **mąką** i rozwałkuj na placek o grubości około 1 cm.",
     "Wykrawaj krążki o średnicy około 7-8 cm za pomocą wykrawaczki lub szklanki, zagniataj i rozwałkowuj resztki ciasta aż do zużycia całości, a wycięte placki układaj na desce.",
     "Przykryj surowe proziaki bawełnianą ściereczką i odstaw w ciepłe, nieprzewiewne miejsce na 15 minut.",
     "Praż placki na suchej, nienatłuszczonej, rozgrzanej do średniej mocy patelni z grubym dnem przez 10-12 minut na partię, obracając je co 1-2 minuty, lub piecz w piekarniku nagrzanym do 190-200 stopni Celsjusza przez 12-18 minut."

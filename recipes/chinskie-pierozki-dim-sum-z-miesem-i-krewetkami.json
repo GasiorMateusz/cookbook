@@ -29,39 +29,39 @@
     },
     {
       "name": "sos sojowy",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "nadzienie"
+      "quantity": 36,
+      "unit": "g",
+      "note": "nadzienie, 2 łyżki"
     },
     {
       "name": "olej sezamowy",
-      "quantity": 2,
-      "unit": "łyżeczka",
-      "note": "nadzienie"
+      "quantity": 9,
+      "unit": "g",
+      "note": "nadzienie, 2 łyżeczki"
     },
     {
       "name": "ocet ryżowy",
-      "quantity": 2,
-      "unit": "łyżeczka",
-      "note": "nadzienie"
+      "quantity": 10,
+      "unit": "g",
+      "note": "nadzienie, 2 łyżeczki"
     },
     {
       "name": "por",
-      "quantity": 1.5,
-      "unit": "łyżka",
-      "note": "nadzienie, posiekany"
+      "quantity": 11,
+      "unit": "g",
+      "note": "nadzienie, posiekany, 1,5 łyżki"
     },
     {
       "name": "cebula",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "nadzienie, starta"
+      "quantity": 7,
+      "unit": "g",
+      "note": "nadzienie, starta, 1 łyżka"
     },
     {
       "name": "imbir",
-      "quantity": 2,
-      "unit": "łyżeczka",
-      "note": "nadzienie, starty"
+      "quantity": 4,
+      "unit": "g",
+      "note": "nadzienie, starty, 2 łyżeczki"
     },
     {
       "name": "białko jajka",
@@ -75,33 +75,33 @@
     },
     {
       "name": "sos sojowy",
-      "quantity": 0.33,
-      "unit": "szklanka",
-      "note": "sos do maczania"
+      "quantity": 97,
+      "unit": "g",
+      "note": "sos do maczania, 0,33 szklanki"
     },
     {
       "name": "ocet ryżowy",
-      "quantity": 1.5,
-      "unit": "łyżka",
-      "note": "sos do maczania"
+      "quantity": 23,
+      "unit": "g",
+      "note": "sos do maczania, 1,5 łyżki"
     },
     {
       "name": "olej sezamowy",
-      "quantity": 3,
-      "unit": "łyżeczka",
-      "note": "sos do maczania"
+      "quantity": 14,
+      "unit": "g",
+      "note": "sos do maczania, 3 łyżeczki"
     },
     {
       "name": "por",
-      "quantity": 1.5,
-      "unit": "łyżka",
-      "note": "sos do maczania, drobno posiekany"
+      "quantity": 11,
+      "unit": "g",
+      "note": "sos do maczania, drobno posiekany, 1,5 łyżki"
     },
     {
       "name": "imbir",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "sos do maczania, tarty"
+      "quantity": 6,
+      "unit": "g",
+      "note": "sos do maczania, tarty, 1 łyżka"
     },
     {
       "name": "szczypiorek lub por",
@@ -109,11 +109,11 @@
     }
   ],
   "steps": [
-    "Przygotuj ciasto lub rozmroź gotowe płaty na wontony (pokrój w kwadraty o boku ok. 6–7 cm).",
-    "Sos do maczania: Wszystkie składniki sosu wymieszaj w miseczce.",
-    "Nadzienie: Krewetki rozmroź, oczyść i drobno posiekaj. Wymieszaj z mielonym mięsem oraz pozostałymi składnikami nadzienia i dopraw świeżo zmielonym pieprzem.",
+    "Przygotuj ciasto lub rozmroź **gotowe płaty na wontony** (pokrój w kwadraty o boku ok. 6–7 cm).",
+    "Sos do maczania: Wszystkie składniki sosu (**sos sojowy**, **ocet ryżowy**, **olej sezamowy**, **por**, **imbir**) wymieszaj w miseczce.",
+    "Nadzienie: **Krewetki** rozmroź, oczyść i drobno posiekaj. Wymieszaj z **mielonym mięsem** oraz pozostałymi składnikami nadzienia (**sosem sojowym**, **olejem sezamowym**, **octem ryżowym**, **porem**, **cebulą**, **imbirem**, **białkiem jajka**) i dopraw **świeżo zmielonym pieprzem**.",
     "Na środek każdego kwadratu ciasta nakładaj po łyżce nadzienia. Zbieraj boki ciasta do środka, tworząc otwartą sakiewkę (nie sklejaj do końca).",
     "Koszyczek do gotowania na parze wyłóż krążkiem z papieru do pieczenia z wyciętymi kilkoma otworami, posmaruj cienko olejem i ułóż pierwszą partię pierożków. Przykryj i gotuj na dużej parze przez ok. 7 minut.",
-    "Posyp posiekanym porem lub szczypiorkiem, skrop odrobiną sosu i podawaj z resztą sosu do maczania."
+    "Posyp **posiekanym porem lub szczypiorkiem**, skrop odrobiną sosu i podawaj z resztą sosu do maczania."
   ]
 }

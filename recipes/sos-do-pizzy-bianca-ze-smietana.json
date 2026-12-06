@@ -16,8 +16,8 @@
     {
       "name": "śmietana",
       "quantity": 100,
-      "unit": "ml",
-      "note": "30%"
+      "unit": "g",
+      "note": "30%, 100 ml"
     },
     {
       "name": "szalotka",
@@ -26,8 +26,9 @@
     },
     {
       "name": "oliwa z oliwek",
-      "quantity": 1,
-      "unit": "łyżeczka"
+      "quantity": 5,
+      "unit": "g",
+      "note": "1 łyżeczka"
     },
     {
       "name": "pieprz",
@@ -43,8 +44,8 @@
     }
   ],
   "steps": [
-    "Pokrój szalotkę w kostkę i podsmaż przez chwilę na rozgrzanej oliwie z oliwek.",
-    "Wlej śmietanę i dodaj mascarpone, po czym podgrzewaj, aż powstanie kremowy sos.",
-    "Dopraw sos solą, gałką muszkatołową oraz pieprzem do smaku."
+    "Pokrój **szalotkę** w kostkę i podsmaż przez chwilę na rozgrzanej **oliwie z oliwek**.",
+    "Wlej **śmietanę** i dodaj **mascarpone**, po czym podgrzewaj, aż powstanie kremowy sos.",
+    "Dopraw sos **solą**, **gałką muszkatołową** oraz **pieprzem** do smaku."
   ]
 }

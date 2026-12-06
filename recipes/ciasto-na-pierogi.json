@@ -18,8 +18,8 @@
     {
       "name": "woda",
       "quantity": 250,
-      "unit": "ml",
-      "note": "przegotowana, bardzo ciepła (nie wrząca)"
+      "unit": "g",
+      "note": "przegotowana, bardzo ciepła (nie wrząca), 250 ml"
     },
     {
       "name": "żółtko",
@@ -29,9 +29,9 @@
     },
     {
       "name": "masło",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "płaskie, miękkie"
+      "quantity": 28,
+      "unit": "g",
+      "note": "płaskie, miękkie, 2 łyżki"
     },
     {
       "name": "sól",
@@ -40,11 +40,11 @@
     }
   ],
   "steps": [
-    "Mąkę przesiać do miski i dodać sól.",
-    "Gorącą wodę stopniowo wlewać do mąki, mieszając wszystko łyżką.",
-    "Dodać żółtko, miękkie masło i połączyć wszystkie składniki.",
-    "Zagnieść gładkie ciasto, wyłożyć na podsypany mąką blat i wygniatać przez około 7–8 minut.",
+    "**Mąkę** przesiać do miski i dodać **sól**.",
+    "**Gorącą wodę** stopniowo wlewać do **mąki**, mieszając wszystko łyżką.",
+    "Dodać **żółtko**, **miękkie masło** i połączyć wszystkie składniki.",
+    "Zagnieść gładkie ciasto, wyłożyć na podsypany **mąką** blat i wygniatać przez około 7–8 minut.",
     "Zawinąć w folię i odstawić na około 30 minut.",
-    "Ciasto podzielić na 4 części i kolejno rozwałkowywać na cienki placek o grubości ok. 2–3 mm, obsypując w razie potrzeby stolnicę mąką."
+    "Ciasto podzielić na 4 części i kolejno rozwałkowywać na cienki placek o grubości ok. 2–3 mm, obsypując w razie potrzeby stolnicę **mąką**."
   ]
 }

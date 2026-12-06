@@ -42,8 +42,9 @@
     },
     {
       "name": "olej roślinny",
-      "quantity": 4,
-      "unit": "łyżka"
+      "quantity": 56,
+      "unit": "g",
+      "note": "4 łyżki"
     },
     {
       "name": "tofu",
@@ -63,8 +64,9 @@
     },
     {
       "name": "sos sriracha",
-      "quantity": 2,
-      "unit": "łyżeczka"
+      "quantity": 12,
+      "unit": "g",
+      "note": "2 łyżeczki"
     },
     {
       "name": "kiełki fasoli mung",
@@ -74,15 +76,15 @@
     },
     {
       "name": "orzeszki ziemne",
-      "quantity": 4,
-      "unit": "łyżka",
-      "note": "prażone i solone, posiekane"
+      "quantity": 36,
+      "unit": "g",
+      "note": "prażone i solone, posiekane, 4 łyżki"
     },
     {
       "name": "szczypiorek",
-      "quantity": 4,
-      "unit": "łyżka",
-      "note": "posiekany"
+      "quantity": 16,
+      "unit": "g",
+      "note": "posiekany, 4 łyżki"
     },
     {
       "name": "sól",
@@ -90,14 +92,14 @@
     }
   ],
   "steps": [
-    "Makaron ryżowy włóż do garnka, zalej gorącą wodą i odstaw na 15–20 minut do namoczenia.",
-    "Czerwoną cebulę pokrój w półplasterki, marchewkę w cienkie plasterki, a paprykę i cukinię w podłużne kawałki.",
-    "Rozgrzej wok lub dużą głęboką patelnię, wlej łyżkę oleju i obsmaż pokrojone w kosteczkę tofu na złoty kolor przez ok. 4 minuty, po czym odłóż na talerz.",
-    "Wlej kolejną łyżkę oleju i smaż warzywa przez ok. 4 minuty, często mieszając; dopraw solą.",
-    "Przesuń warzywa na brzeg woka, wlej ostatnią łyżkę oleju i roztrzepane jajka. Smaż bez mieszania przez 1–2 minuty jak omlet, następnie połącz z warzywami.",
-    "Dodaj pastę Pad Thai (lub domowy sos), odłożone tofu oraz sos sriracha i wymieszaj.",
-    "Wyłów makaron z wody i przełóż do woka. Smaż często mieszając, aż makaron będzie miękki (w razie potrzeby podlewaj wodą z moczenia makaronu).",
-    "Na koniec wmieszaj odsączone kiełki, posiekane orzeszki ziemne i szczypiorek, chwilę podsmaż i podawaj."
+    "**Makaron ryżowy** włóż do garnka, zalej gorącą wodą i odstaw na 15–20 minut do namoczenia.",
+    "**Czerwoną cebulę** pokrój w półplasterki, **marchewkę** w cienkie plasterki, a **paprykę** i **cukinię** w podłużne kawałki.",
+    "Rozgrzej wok lub dużą głęboką patelnię, wlej **łyżkę oleju** i obsmaż pokrojone w kosteczkę **tofu** na złoty kolor przez ok. 4 minuty, po czym odłóż na talerz.",
+    "Wlej kolejną **łyżkę oleju** i smaż warzywa przez ok. 4 minuty, często mieszając; dopraw **solą**.",
+    "Przesuń warzywa na brzeg woka, wlej ostatnią **łyżkę oleju** i roztrzepane **jajka**. Smaż bez mieszania przez 1–2 minuty jak omlet, następnie połącz z warzywami.",
+    "Dodaj **pastę Pad Thai** (lub domowy sos), odłożone **tofu** oraz **sos sriracha** i wymieszaj.",
+    "Wyłów **makaron** z wody i przełóż do woka. Smaż często mieszając, aż makaron będzie miękki (w razie potrzeby podlewaj wodą z moczenia makaronu).",
+    "Na koniec wmieszaj **odsączone kiełki**, **posiekane orzeszki ziemne** i **szczypiorek**, chwilę podsmaż i podawaj."
   ],
   "notes": [
     "Domowy sos Pad Thai (zamiast gotowej pasty): 6 łyżek sosu rybnego, 2 łyżki soku z limonki, 3 łyżki cukru, 4 łyżki wody i 2 łyżeczki pasty tamaryndowej."

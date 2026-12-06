@@ -17,8 +17,9 @@
     },
     {
       "name": "oliwa z oliwek",
-      "quantity": 1,
-      "unit": "łyżka"
+      "quantity": 14,
+      "unit": "g",
+      "note": "1 łyżka"
     },
     {
       "name": "cebula",
@@ -32,37 +33,39 @@
     },
     {
       "name": "masło",
-      "quantity": 1,
-      "unit": "łyżka"
+      "quantity": 14,
+      "unit": "g",
+      "note": "1 łyżka"
     },
     {
       "name": "pieprz czarny",
-      "quantity": 0.5,
-      "unit": "łyżeczka",
-      "note": "zmielony"
+      "quantity": 1,
+      "unit": "g",
+      "note": "zmielony, 0,5 łyżeczki"
     },
     {
       "name": "sok z cytryny",
-      "quantity": 2,
-      "unit": "łyżeczka",
-      "note": "plus cząstki cytryny do podania"
+      "quantity": 10,
+      "unit": "g",
+      "note": "plus cząstki cytryny do podania, 2 łyżeczki"
     },
     {
       "name": "koperek",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "posiekany"
+      "quantity": 8,
+      "unit": "g",
+      "note": "posiekany, 2 łyżki"
     },
     {
       "name": "śmietanka 30%",
-      "quantity": 0.5,
-      "unit": "szklanka"
+      "quantity": 125,
+      "unit": "g",
+      "note": "0,5 szklanki"
     }
   ],
   "steps": [
-    "Ugotuj makaron w osolonej wodzie al dente, odcedź i przesyp do miski.",
-    "Garnek po makaronie postaw z powrotem na palniku, wlej oliwę i zeszklij pokrojoną w kosteczkę cebulę.",
-    "Dodaj pokrojonego łososia, masło oraz zmielony pieprz i smaż mieszając przez ok. 1 minutę.",
-    "Dodaj sok z cytryny, koperek, ugotowany makaron oraz śmietankę. Wymieszaj i podgrzewaj przez ok. 1 minutę, aż całość będzie gorąca."
+    "Ugotuj **makaron** w osolonej wodzie al dente, odcedź i przesyp do miski.",
+    "Garnek po makaronie postaw z powrotem na palniku, wlej **oliwę** i zeszklij pokrojoną w kosteczkę **cebulę**.",
+    "Dodaj pokrojonego **łososia**, **masło** oraz **zmielony pieprz** i smaż mieszając przez ok. 1 minutę.",
+    "Dodaj **sok z cytryny**, **koperek**, ugotowany **makaron** oraz **śmietankę**. Wymieszaj i podgrzewaj przez ok. 1 minutę, aż całość będzie gorąca."
   ]
 }

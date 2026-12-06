@@ -19,37 +19,39 @@
     },
     {
       "name": "sos sojowy",
-      "quantity": 3,
-      "unit": "łyżka"
+      "quantity": 54,
+      "unit": "g",
+      "note": "3 łyżki"
     },
     {
       "name": "wędzona papryka",
-      "quantity": 1,
-      "unit": "łyżeczka",
+      "quantity": 3,
+      "unit": "g",
       "note": "1-2 łyżeczki"
     },
     {
       "name": "płatki drożdżowe",
-      "quantity": 3,
-      "unit": "łyżka"
+      "quantity": 15,
+      "unit": "g",
+      "note": "3 łyżki"
     },
     {
       "name": "syrop klonowy",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "opcjonalnie"
+      "quantity": 20,
+      "unit": "g",
+      "note": "opcjonalnie, 1 łyżka"
     },
     {
       "name": "koncentrat pomidorowy",
-      "quantity": 1,
-      "unit": "łyżeczka",
-      "note": "opcjonalnie"
+      "quantity": 6,
+      "unit": "g",
+      "note": "opcjonalnie, 1 łyżeczka"
     },
     {
       "name": "soczewica",
-      "quantity": 0.5,
-      "unit": "szklanka",
-      "note": "ugotowana czerwona lub zielona"
+      "quantity": 100,
+      "unit": "g",
+      "note": "ugotowana czerwona lub zielona, 0,5 szklanki"
     },
     {
       "name": "biała cebula",
@@ -70,15 +72,15 @@
     },
     {
       "name": "roślinne smarowidło",
-      "quantity": 2,
-      "unit": "łyżeczka",
-      "note": "np. Flora Original"
+      "quantity": 10,
+      "unit": "g",
+      "note": "np. Flora Original, 2 łyżeczki"
     },
     {
       "name": "szczypiorek",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "posiekany"
+      "quantity": 8,
+      "unit": "g",
+      "note": "posiekany, 2 łyżki"
     },
     {
       "name": "papryczka chili",
@@ -104,10 +106,10 @@
     }
   ],
   "steps": [
-    "Umyj boczniaki i pokrój wzdłuż na cienkie paski, a cebulę i czosnek posiekaj.",
-    "Podduś boczniaki, cebulę i czosnek na patelni, podlewając odrobiną wody, aż zmiękną, a następnie porozdzieraj boczniaki widelcem, aby powstały włókna.",
-    "W małej misce wymieszaj sos sojowy, syrop klonowy, koncentrat pomidorowy, wędzoną paprykę oraz płatki drożdżowe, dodaj na patelnię z boczniakami i cebulą, po czym dokładnie wymieszaj i podgrzej krótko do połączenia składników.",
-    "Na koniec dodaj ugotowaną soczewicę, w razie potrzeby dolej odrobinę wody, jeśli całość jest zbyt sucha, i dopraw solą oraz pieprzem.",
-    "Posmaruj pieczywo roślinnym smarowidłem, połóż sałatę i szarpane boczniaki, a na wierzch wyłóż posiekany szczypiorek oraz papryczkę chili."
+    "Umyj **boczniaki** i pokrój wzdłuż na cienkie paski, a **cebulę** i **czosnek** posiekaj.",
+    "Podduś **boczniaki**, **cebulę** i **czosnek** na patelni, podlewając **odrobiną wody**, aż zmiękną, a następnie porozdzieraj **boczniaki** widelcem, aby powstały włókna.",
+    "W małej misce wymieszaj **sos sojowy**, **syrop klonowy**, **koncentrat pomidorowy**, **wędzoną paprykę** oraz **płatki drożdżowe**, dodaj na patelnię z **boczniakami** i **cebulą**, po czym dokładnie wymieszaj i podgrzej krótko do połączenia składników.",
+    "Na koniec dodaj **ugotowaną soczewicę**, w razie potrzeby dolej **odrobinę wody**, jeśli całość jest zbyt sucha, i dopraw **solą** oraz **pieprzem**.",
+    "Posmaruj **pieczywo** **roślinnym smarowidłem**, połóż **sałatę** i **szarpane boczniaki**, a na wierzch wyłóż **posiekany szczypiorek** oraz **papryczkę chili**."
   ]
 }

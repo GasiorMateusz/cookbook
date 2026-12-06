@@ -22,8 +22,9 @@
     },
     {
       "name": "olej roślinny",
-      "quantity": 3,
-      "unit": "łyżka"
+      "quantity": 42,
+      "unit": "g",
+      "note": "3 łyżki"
     },
     {
       "name": "papryka czerwona",
@@ -45,9 +46,9 @@
     },
     {
       "name": "imbir",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "drobno starty"
+      "quantity": 6,
+      "unit": "g",
+      "note": "drobno starty, 1 łyżka"
     },
     {
       "name": "czosnek",
@@ -56,9 +57,9 @@
     },
     {
       "name": "pieprz syczuański",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "ziarna"
+      "quantity": 5,
+      "unit": "g",
+      "note": "ziarna, 1 łyżka"
     },
     {
       "name": "papryczka chili suszona",
@@ -67,72 +68,73 @@
     },
     {
       "name": "orzeszki ziemne",
-      "quantity": 0.5,
-      "unit": "szklanka"
+      "quantity": 70,
+      "unit": "g",
+      "note": "0,5 szklanki"
     },
     {
       "name": "sos sojowy",
-      "quantity": 30,
-      "unit": "ml",
-      "note": "marynata"
+      "quantity": 35,
+      "unit": "g",
+      "note": "marynata, 30 ml"
     },
     {
       "name": "skrobia ziemniaczana",
-      "quantity": 1,
-      "unit": "łyżeczka",
-      "note": "marynata"
+      "quantity": 4,
+      "unit": "g",
+      "note": "marynata, 1 łyżeczka"
     },
     {
       "name": "wino ryżowe Shaoxing",
       "quantity": 30,
-      "unit": "ml",
-      "note": "marynata (lub mirin / białe wino)"
+      "unit": "g",
+      "note": "marynata (lub mirin / białe wino), 30 ml"
     },
     {
       "name": "sos sojowy",
-      "quantity": 60,
-      "unit": "ml",
-      "note": "sos"
+      "quantity": 71,
+      "unit": "g",
+      "note": "sos, 60 ml"
     },
     {
       "name": "bulion lub woda",
       "quantity": 125,
-      "unit": "ml",
-      "note": "sos"
+      "unit": "g",
+      "note": "sos, 125 ml"
     },
     {
       "name": "ocet ryżowy",
       "quantity": 30,
-      "unit": "ml",
-      "note": "sos"
+      "unit": "g",
+      "note": "sos, 30 ml"
     },
     {
       "name": "wino ryżowe Shaoxing",
       "quantity": 30,
-      "unit": "ml",
-      "note": "sos (lub mirin / białe wino)"
+      "unit": "g",
+      "note": "sos (lub mirin / białe wino), 30 ml"
     },
     {
       "name": "cukier",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "sos"
+      "quantity": 12,
+      "unit": "g",
+      "note": "sos, 1 łyżka"
     },
     {
       "name": "skrobia ziemniaczana",
-      "quantity": 2,
-      "unit": "łyżeczka",
-      "note": "sos"
+      "quantity": 8,
+      "unit": "g",
+      "note": "sos, 2 łyżeczki"
     }
   ],
   "steps": [
-    "Filet z kurczaka pokrój w kostkę, wymieszaj ze składnikami marynaty i odstaw na ok. 15 minut.",
-    "Nastaw ryż jaśminowy do ugotowania według instrukcji na opakowaniu. Wymieszaj w miseczce wszystkie składniki sosu.",
-    "Papryki pokrój w kostkę, dymkę posiekaj (oddziel białą część od zielonej), imbir i czosnek obierz i zetrzyj na drobnej tarce. Pieprz syczuański i suszone papryczki chili roztłucz w moździerzu.",
-    "W woku na {2} łyżkach oleju podsmaż kurczaka z marynatą przez ok. 3–4 minuty, co chwilę mieszając i zeskrobując przywierający sos.",
-    "Dodaj resztę oleju ({1} łyżka) oraz papryki, imbir, czosnek, pieprz syczuański i suszone chili. Smaż mieszając przez 3 minuty, pod koniec dodając białe części dymki i orzeszki ziemne.",
-    "Wlej wymieszany sos i zagotuj, mieszając przez ok. 30 sekund, aż sos zgęstnieje.",
-    "Posyp zieloną częścią dymki i podawaj z ryżem."
+    "**Filet z kurczaka** pokrój w kostkę, wymieszaj ze składnikami marynaty (**sosem sojowym**, **skrobią ziemniaczaną**, **winem ryżowym Shaoxing**) i odstaw na ok. 15 minut.",
+    "Nastaw **ryż jaśminowy** do ugotowania według instrukcji na opakowaniu. Wymieszaj w miseczce wszystkie składniki sosu (**sos sojowy**, **bulion lub wodę**, **ocet ryżowy**, **wino ryżowe Shaoxing**, **cukier**, **skrobię ziemniaczaną**).",
+    "**Papryki** pokrój w kostkę, **dymkę** posiekaj (oddziel białą część od zielonej), **imbir** i **czosnek** obierz i zetrzyj na drobnej tarce. **Pieprz syczuański** i **suszone papryczki chili** roztłucz w moździerzu.",
+    "W woku na **{2} łyżkach oleju** podsmaż **kurczaka z marynatą** przez ok. 3–4 minuty, co chwilę mieszając i zeskrobując przywierający sos.",
+    "Dodaj **resztę oleju ({1} łyżka)** oraz **papryki**, **imbir**, **czosnek**, **pieprz syczuański** i **suszone chili**. Smaż mieszając przez 3 minuty, pod koniec dodając **białe części dymki** i **orzeszki ziemne**.",
+    "Wlej wymieszany **sos** i zagotuj, mieszając przez ok. 30 sekund, aż sos zgęstnieje.",
+    "Posyp **zieloną częścią dymki** i podawaj z **ryżem**."
   ],
   "notes": [
     "Chińskie wino ryżowe Shaoxing można zastąpić mirinem, winem śliwkowym, słodkim sherry lub białym winem."

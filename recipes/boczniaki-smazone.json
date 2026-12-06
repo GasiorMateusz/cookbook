@@ -23,9 +23,9 @@
     },
     {
       "name": "olej",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "roślinny do smażenia"
+      "quantity": 28,
+      "unit": "g",
+      "note": "roślinny do smażenia, 2 łyżki"
     },
     {
       "name": "natka pietruszki",
@@ -35,9 +35,9 @@
     },
     {
       "name": "syrop klonowy",
-      "quantity": 1,
-      "unit": "łyżeczka",
-      "note": "płaska, lub cukier trzcinowy"
+      "quantity": 7,
+      "unit": "g",
+      "note": "płaska, lub cukier trzcinowy, 1 łyżeczka"
     },
     {
       "name": "sól",
@@ -53,8 +53,8 @@
     }
   ],
   "steps": [
-    "Oczyść świeże boczniaki z zanieczyszczeń, przepłucz, osusz i pokrój na mniejsze kawałki.",
-    "Dobrze nagrzej patelnię z grubym dnem, wlej olej i dodaj boczniaki. Smaż na dość dużej mocy palnika przez 5-7 minut, kontrolując stopień zrumienienia i przewracając na drugą stronę.",
-    "Dodaj posiekaną natkę pietruszki, sól, pieprz, ostrą paprykę oraz syrop klonowy lub cukier. Wymieszaj i smaż jeszcze przez około 3 minuty na mniejszej mocy palnika, po czym dopraw do smaku."
+    "Oczyść **świeże boczniaki** z zanieczyszczeń, przepłucz, osusz i pokrój na mniejsze kawałki.",
+    "Dobrze nagrzej patelnię z grubym dnem, wlej **olej** i dodaj **boczniaki**. Smaż na dość dużej mocy palnika przez 5-7 minut, kontrolując stopień zrumienienia i przewracając na drugą stronę.",
+    "Dodaj **posiekaną natkę pietruszki**, **sól**, **pieprz**, **ostrą paprykę** oraz **syrop klonowy** lub **cukier**. Wymieszaj i smaż jeszcze przez około 3 minuty na mniejszej mocy palnika, po czym dopraw do smaku."
   ]
 }

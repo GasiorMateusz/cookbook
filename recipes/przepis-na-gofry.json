@@ -21,9 +21,9 @@
     },
     {
       "name": "mleko",
-      "quantity": 375,
-      "unit": "ml",
-      "note": "1,5 szklanki, najlepiej wyjęte wcześniej z lodówki lub lekko ciepłe"
+      "quantity": 386,
+      "unit": "g",
+      "note": "1,5 szklanki, najlepiej wyjęte wcześniej z lodówki lub lekko ciepłe, 375 ml"
     },
     {
       "name": "olej",
@@ -39,24 +39,26 @@
     },
     {
       "name": "proszek do pieczenia",
-      "quantity": 1,
-      "unit": "łyżeczka"
+      "quantity": 5,
+      "unit": "g",
+      "note": "1 łyżeczka"
     },
     {
       "name": "cukier",
-      "quantity": 1,
-      "unit": "łyżeczka"
+      "quantity": 4,
+      "unit": "g",
+      "note": "1 łyżeczka"
     },
     {
       "name": "sól"
     }
   ],
   "steps": [
-    "Oddziel białka od żółtek i przełóż białka do suchej, czystej miski, a żółtka do drugiego naczynia.",
-    "Do żółtek wlej lekko ciepłe mleko oraz olej, a następnie wsyp mąkę wymieszaną z proszkiem do pieczenia i zmiksuj mikserem na gładkie ciasto.",
-    "Do białek dodaj szczyptę soli i ubij na sztywno, zaczynając od niskich obrotów i zwiększając je do maksymalnych; gdy staną się białe i puszyste, dodaj łyżeczkę cukru i ubijaj jeszcze przez 1-2 minuty.",
-    "Dodawaj pianę z białek do ciasta stopniowo po jednej łyżce, delikatnie mieszając po każdej porcji, aż składniki się połączą.",
-    "Dokładnie oczyść i osusz płytki gofrownicy, bardzo delikatnie natłuść je olejem wyłącznie przed pierwszą partią, zamknij i nagrzej do maksymalnej mocy.",
+    "Oddziel **białka** od **żółtek** i przełóż białka do suchej, czystej miski, a żółtka do drugiego naczynia.",
+    "Do **żółtek** wlej **lekko ciepłe mleko** oraz **olej**, a następnie wsyp **mąkę** wymieszaną z **proszkiem do pieczenia** i zmiksuj mikserem na gładkie ciasto.",
+    "Do **białek** dodaj **szczyptę soli** i ubij na sztywno, zaczynając od niskich obrotów i zwiększając je do maksymalnych; gdy staną się białe i puszyste, dodaj **łyżeczkę cukru** i ubijaj jeszcze przez 1-2 minuty.",
+    "Dodawaj **pianę z białek** do ciasta stopniowo po jednej łyżce, delikatnie mieszając po każdej porcji, aż składniki się połączą.",
+    "Dokładnie oczyść i osusz płytki gofrownicy, bardzo delikatnie natłuść je **olejem** wyłącznie przed pierwszą partią, zamknij i nagrzej do maksymalnej mocy.",
     "Nakładaj porcje ciasta na płytki gofrownicy, zamknij ją i piecz bez częstego otwierania, aż gofry będą ładnie zarumienione."
   ]
 }

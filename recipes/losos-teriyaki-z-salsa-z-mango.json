@@ -19,13 +19,15 @@
     },
     {
       "name": "sos teriyaki",
-      "quantity": 4,
-      "unit": "łyżka"
+      "quantity": 72,
+      "unit": "g",
+      "note": "4 łyżki"
     },
     {
       "name": "olej rzepakowy",
-      "quantity": 1,
-      "unit": "łyżka"
+      "quantity": 14,
+      "unit": "g",
+      "note": "1 łyżka"
     },
     {
       "name": "mango",
@@ -55,14 +57,15 @@
     },
     {
       "name": "sok z limonki",
-      "quantity": 3,
-      "unit": "łyżeczka"
+      "quantity": 15,
+      "unit": "g",
+      "note": "3 łyżeczki"
     },
     {
       "name": "skórka z limonki",
-      "quantity": 1,
-      "unit": "łyżeczka",
-      "note": "tarta"
+      "quantity": 2,
+      "unit": "g",
+      "note": "tarta, 1 łyżeczka"
     },
     {
       "name": "sól",
@@ -84,9 +87,9 @@
     }
   ],
   "steps": [
-    "Mango dokładnie odsącz z syropu i pokrój w drobną kostkę. Dodaj pokrojone w kostkę awokado, drobno posiekaną czerwoną cebulę, chili oraz kolendrę. Skrop sokiem z limonki, dodaj otartą skórkę, dopraw solą i pieprzem i delikatnie wymieszaj.",
-    "Filety z łososia osusz, pokrój na {2} kawałki po 400 g, posmaruj sosem teriyaki i odstaw na 10 minut.",
-    "Rozgrzej patelnię z olejem i smaż łososia przez ok. 3–4 minuty z każdej strony, aż będzie rumiany i soczysty. Pod koniec smażenia polej pozostałym sosem teriyaki.",
-    "Na talerzu ułóż łososia, nałóż dużą porcję salsy z mango, posyp ziołami i podawaj z cząstkami limonki."
+    "**Mango** dokładnie odsącz z syropu i pokrój w drobną kostkę. Dodaj pokrojone w kostkę **awokado**, drobno posiekaną **czerwoną cebulę**, **chili** oraz **kolendrę**. Skrop **sokiem z limonki**, dodaj **otartą skórkę**, dopraw **solą** i **pieprzem** i delikatnie wymieszaj.",
+    "**Filety z łososia** osusz, pokrój na **{2} kawałki po 400 g**, posmaruj **sosem teriyaki** i odstaw na 10 minut.",
+    "Rozgrzej patelnię z **olejem** i smaż **łososia** przez ok. 3–4 minuty z każdej strony, aż będzie rumiany i soczysty. Pod koniec smażenia polej pozostałym **sosem teriyaki**.",
+    "Na talerzu ułóż **łososia**, nałóż dużą porcję **salsy z mango**, posyp **ziołami** i podawaj z **cząstkami limonki**."
   ]
 }

@@ -34,13 +34,15 @@
     },
     {
       "name": "oliwa z oliwek",
-      "quantity": 2,
-      "unit": "łyżka"
+      "quantity": 28,
+      "unit": "g",
+      "note": "2 łyżki"
     },
     {
       "name": "masło",
-      "quantity": 2,
-      "unit": "łyżka"
+      "quantity": 28,
+      "unit": "g",
+      "note": "2 łyżki"
     },
     {
       "name": "pomidor",
@@ -50,13 +52,14 @@
     {
       "name": "oregano suszone",
       "quantity": 1,
-      "unit": "łyżeczka"
+      "unit": "g",
+      "note": "1 łyżeczka"
     },
     {
       "name": "szczypiorek",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "posiekany"
+      "quantity": 8,
+      "unit": "g",
+      "note": "posiekany, 2 łyżki"
     },
     {
       "name": "parmezan lub grana padano",
@@ -68,11 +71,11 @@
     }
   ],
   "steps": [
-    "Nastaw osoloną wodę i ugotuj makaron al dente.",
-    "Kurczaka pokrój w poprzek na cienkie plasterki, a następnie na mniejsze paseczki. Czosnek przeciśnij przez praskę, a cukinię potnij obieraczką do warzyw na cienkie paseczki (z pominięciem gniazd nasiennych).",
-    "Na dużej patelni na oliwie i maśle podsmaż kurczaka doprawionego solą, pieprzem, połową czosnku i oregano przez ok. 3 minuty.",
-    "Dodaj obranego i pokrojonego w kostkę pomidora, dopraw solą i pieprzem i smaż mieszając przez ok. 3 minuty, aż powstanie sos.",
-    "Dodaj cukinię oraz resztę czosnku i smaż przez ok. 3 minuty, aż zmięknie. Wlej kilka łyżek wody z gotowania makaronu, aby uzyskać lekki sos.",
-    "Wrzuć ugotowany makaron, wymieszaj i chwilę podgrzewaj. Pod koniec dodaj szczypiorek i podawaj z tartym parmezanem."
+    "Nastaw osoloną wodę i ugotuj **makaron** al dente.",
+    "**Kurczaka** pokrój w poprzek na cienkie plasterki, a następnie na mniejsze paseczki. **Czosnek** przeciśnij przez praskę, a **cukinię** potnij obieraczką do warzyw na cienkie paseczki (z pominięciem gniazd nasiennych).",
+    "Na dużej patelni na **oliwie** i **maśle** podsmaż **kurczaka** doprawionego **solą**, **pieprzem**, **połową czosnku** i **oregano** przez ok. 3 minuty.",
+    "Dodaj obranego i pokrojonego w kostkę **pomidora**, dopraw **solą** i **pieprzem** i smaż mieszając przez ok. 3 minuty, aż powstanie sos.",
+    "Dodaj **cukinię** oraz **resztę czosnku** i smaż przez ok. 3 minuty, aż zmięknie. Wlej kilka łyżek wody z gotowania makaronu, aby uzyskać lekki sos.",
+    "Wrzuć ugotowany **makaron**, wymieszaj i chwilę podgrzewaj. Pod koniec dodaj **szczypiorek** i podawaj z **tartym parmezanem**."
   ]
 }

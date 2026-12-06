@@ -18,23 +18,27 @@
     },
     {
       "name": "czosnek granulowany",
-      "quantity": 1,
-      "unit": "łyżeczka"
+      "quantity": 3,
+      "unit": "g",
+      "note": "1 łyżeczka"
     },
     {
       "name": "oregano suszone",
       "quantity": 1,
-      "unit": "łyżeczka"
+      "unit": "g",
+      "note": "1 łyżeczka"
     },
     {
       "name": "papryka słodka",
-      "quantity": 0.5,
-      "unit": "łyżeczka"
+      "quantity": 2,
+      "unit": "g",
+      "note": "0,5 łyżeczki"
     },
     {
       "name": "kmin rzymski",
-      "quantity": 0.33,
-      "unit": "łyżeczka"
+      "quantity": 1,
+      "unit": "g",
+      "note": "0,33 łyżeczki"
     },
     {
       "name": "chili",
@@ -43,8 +47,9 @@
     },
     {
       "name": "oliwa z oliwek",
-      "quantity": 2,
-      "unit": "łyżka"
+      "quantity": 28,
+      "unit": "g",
+      "note": "2 łyżki"
     },
     {
       "name": "makaron",
@@ -59,12 +64,14 @@
     {
       "name": "bulion",
       "quantity": 40,
-      "unit": "ml"
+      "unit": "g",
+      "note": "40 ml"
     },
     {
       "name": "śmietanka",
       "quantity": 125,
-      "unit": "ml"
+      "unit": "g",
+      "note": "125 ml"
     },
     {
       "name": "ser żółty",
@@ -74,9 +81,9 @@
     },
     {
       "name": "natka pietruszki",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "posiekana"
+      "quantity": 4,
+      "unit": "g",
+      "note": "posiekana, 1 łyżka"
     },
     {
       "name": "sól i pieprz",
@@ -84,12 +91,12 @@
     }
   ],
   "steps": [
-    "Kurczaka przekrój wzdłuż na 2 cieńsze filety i rozbij tłuczkiem na jednakową grubość.",
-    "Dopraw solą, pieprzem, czosnkiem granulowanym, oregano, słodką papryką, kminem i chili. Wysmaruj oliwą i opcjonalnie odstaw do zamarynowania.",
-    "Nastaw osoloną wodę na makaron i ugotuj al dente.",
-    "Na patelni grillowej lub zwykłej usmaż filety po ok. 3–4 minuty z każdej strony, po czym odłóż na talerz.",
-    "Na tę samą patelnię wrzuć pokrojoną w kosteczkę cebulę i zeszklij. Wlej bulion i gotuj przez ok. 2 minuty (jeśli używasz patelni grillowej, przelej zawartość na zwykłą patelnię).",
-    "Wlej śmietankę i zagotuj. Wrzuć w sos odcedzony makaron, dodaj pokrojonego kurczaka i delikatnie przemieszaj.",
-    "Posyp tartym serem i natką pietruszki, zdejmij z ognia i podawaj."
+    "**Kurczaka** przekrój wzdłuż na 2 cieńsze filety i rozbij tłuczkiem na jednakową grubość.",
+    "Dopraw **solą**, **pieprzem**, **czosnkiem granulowanym**, **oregano**, **słodką papryką**, **kminem** i **chili**. Wysmaruj **oliwą** i opcjonalnie odstaw do zamarynowania.",
+    "Nastaw osoloną wodę na **makaron** i ugotuj al dente.",
+    "Na patelni grillowej lub zwykłej usmaż **filety** po ok. 3–4 minuty z każdej strony, po czym odłóż na talerz.",
+    "Na tę samą patelnię wrzuć pokrojoną w kosteczkę **cebulę** i zeszklij. Wlej **bulion** i gotuj przez ok. 2 minuty (jeśli używasz patelni grillowej, przelej zawartość na zwykłą patelnię).",
+    "Wlej **śmietankę** i zagotuj. Wrzuć w sos odcedzony **makaron**, dodaj pokrojonego **kurczaka** i delikatnie przemieszaj.",
+    "Posyp **tartym serem** i **natką pietruszki**, zdejmij z ognia i podawaj."
   ]
 }

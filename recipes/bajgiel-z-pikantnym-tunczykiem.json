@@ -47,27 +47,27 @@
     },
     {
       "name": "oliwa z oliwek",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "pasta z tuńczyka"
+      "quantity": 14,
+      "unit": "g",
+      "note": "pasta z tuńczyka, 1 łyżka"
     },
     {
       "name": "sos sriracha",
-      "quantity": 0.5,
-      "unit": "łyżeczka",
-      "note": "pasta z tuńczyka (lub inny ostry sos)"
+      "quantity": 3,
+      "unit": "g",
+      "note": "pasta z tuńczyka (lub inny ostry sos), 0,5 łyżeczki"
     },
     {
       "name": "koncentrat pomidorowy",
-      "quantity": 1,
-      "unit": "łyżeczka",
-      "note": "pasta z tuńczyka"
+      "quantity": 6,
+      "unit": "g",
+      "note": "pasta z tuńczyka, 1 łyżeczka"
     },
     {
       "name": "majonez",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "pasta z tuńczyka"
+      "quantity": 15,
+      "unit": "g",
+      "note": "pasta z tuńczyka, 1 łyżka"
     },
     {
       "name": "sól i pieprz",
@@ -75,9 +75,9 @@
     }
   ],
   "steps": [
-    "Pasta z tuńczyka: Odcedź tuńczyka na sitku, przełóż do miski, dodaj oliwę, ostry sos, koncentrat pomidorowy oraz majonez. Dopraw solą oraz pieprzem i wymieszaj.",
-    "Awokado obierz, pokrój w plasterki i skrop sokiem z cytryny. Ogórka obierz i pokrój w plasterki, a czerwoną cebulę w cienkie plasterki.",
-    "Przekrój bajgle i lekko opiec w tosterze. Na dolnej połówce rozsmaruj pastę z tuńczyka, następnie ułóż ogórka, cebulę, rukolę i awokado.",
-    "Warzywa dopraw solą i pieprzem, przykryj drugą połówką bajgla, przekrój w poprzek na pół i podawaj."
+    "Pasta z tuńczyka: Odcedź **tuńczyka** na sitku, przełóż do miski, dodaj **oliwę**, **ostry sos**, **koncentrat pomidorowy** oraz **majonez**. Dopraw **solą** oraz **pieprzem** i wymieszaj.",
+    "**Awokado** obierz, pokrój w plasterki i skrop **sokiem z cytryny**. **Ogórka** obierz i pokrój w plasterki, a **czerwoną cebulę** w cienkie plasterki.",
+    "Przekrój **bajgle** i lekko opiecz w tosterze. Na dolnej połówce rozsmaruj **pastę z tuńczyka**, następnie ułóż **ogórka**, **cebulę**, **rukolę** i **awokado**.",
+    "Warzywa dopraw **solą** i **pieprzem**, przykryj drugą połówką **bajgla**, przekrój w poprzek na pół i podawaj."
   ]
 }

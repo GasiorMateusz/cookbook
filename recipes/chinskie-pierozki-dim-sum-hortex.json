@@ -24,26 +24,26 @@
     {
       "name": "woda",
       "quantity": 350,
-      "unit": "ml",
-      "note": "ciasto, gorąca"
+      "unit": "g",
+      "note": "ciasto, gorąca, 350 ml"
     },
     {
       "name": "sól",
-      "quantity": 2,
-      "unit": "łyżeczka",
-      "note": "ciasto"
+      "quantity": 10,
+      "unit": "g",
+      "note": "ciasto, 2 łyżeczki"
     },
     {
       "name": "cukier",
-      "quantity": 5,
-      "unit": "łyżeczka",
-      "note": "ciasto"
+      "quantity": 20,
+      "unit": "g",
+      "note": "ciasto, 5 łyżeczek"
     },
     {
       "name": "olej rzepakowy",
-      "quantity": 5,
-      "unit": "łyżka",
-      "note": "ciasto"
+      "quantity": 70,
+      "unit": "g",
+      "note": "ciasto, 5 łyżek"
     },
     {
       "name": "mięso mielone wieprzowe",
@@ -65,15 +65,15 @@
     },
     {
       "name": "sos sojowy",
-      "quantity": 4,
-      "unit": "łyżka",
-      "note": "farsz mięsny"
+      "quantity": 72,
+      "unit": "g",
+      "note": "farsz mięsny, 4 łyżki"
     },
     {
       "name": "olej sezamowy",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "farsz mięsny"
+      "quantity": 28,
+      "unit": "g",
+      "note": "farsz mięsny, 2 łyżki"
     },
     {
       "name": "kolendra świeża",
@@ -83,9 +83,9 @@
     },
     {
       "name": "pieprz czarny",
-      "quantity": 2,
-      "unit": "łyżeczka",
-      "note": "farsz mięsny"
+      "quantity": 4,
+      "unit": "g",
+      "note": "farsz mięsny, 2 łyżeczki"
     },
     {
       "name": "krewetki",
@@ -95,9 +95,9 @@
     },
     {
       "name": "oliwa z oliwek",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "farsz z krewetkami"
+      "quantity": 28,
+      "unit": "g",
+      "note": "farsz z krewetkami, 2 łyżki"
     },
     {
       "name": "papryczka chili",
@@ -119,27 +119,27 @@
     },
     {
       "name": "sos sojowy",
-      "quantity": 4,
-      "unit": "łyżka",
-      "note": "farsz z krewetkami"
+      "quantity": 72,
+      "unit": "g",
+      "note": "farsz z krewetkami, 4 łyżki"
     },
     {
       "name": "olej sezamowy",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "farsz z krewetkami"
+      "quantity": 28,
+      "unit": "g",
+      "note": "farsz z krewetkami, 2 łyżki"
     },
     {
       "name": "ocet ryżowy",
-      "quantity": 1,
-      "unit": "łyżka",
-      "note": "farsz z krewetkami"
+      "quantity": 15,
+      "unit": "g",
+      "note": "farsz z krewetkami, 1 łyżka"
     },
     {
       "name": "ziarna sezamu",
-      "quantity": 2,
-      "unit": "łyżka",
-      "note": "farsz z krewetkami"
+      "quantity": 18,
+      "unit": "g",
+      "note": "farsz z krewetkami, 2 łyżki"
     },
     {
       "name": "szczypiorek",
@@ -161,9 +161,9 @@
     },
     {
       "name": "sos sojowy",
-      "quantity": 3,
-      "unit": "łyżka",
-      "note": "farsz wege"
+      "quantity": 54,
+      "unit": "g",
+      "note": "farsz wege, 3 łyżki"
     },
     {
       "name": "kiełki fasoli mung",
@@ -179,24 +179,24 @@
     },
     {
       "name": "olej sezamowy",
-      "quantity": 3,
-      "unit": "łyżka",
-      "note": "farsz wege"
+      "quantity": 42,
+      "unit": "g",
+      "note": "farsz wege, 3 łyżki"
     },
     {
       "name": "orzechy nerkowca",
-      "quantity": 4,
-      "unit": "łyżka",
-      "note": "farsz wege"
+      "quantity": 36,
+      "unit": "g",
+      "note": "farsz wege, 4 łyżki"
     }
   ],
   "steps": [
-    "Ciasto: Do dużej miski wsyp mąkę ryżową, mąkę pszenną, sól oraz cukier. Zalej wrzątkiem i dokładnie wymieszaj drewnianą łyżką.",
-    "Gdy masa nieco przestygnie, przełóż ją na posypaną mąką stolnicę i zagniataj, aż ciasto będzie elastyczne i przestanie kleić się do rąk. Przełóż do miski, przykryj ściereczką lub folią i odstaw na co najmniej 30 minut.",
-    "Odrywaj po kawałku ciasta, rozwałkowuj na bardzo cienkie placki o średnicy ok. 10–12 cm i każdy lekko posmaruj olejem.",
-    "Farsz mięsny: Ugotuj groszek i odcedź. Imbir obierz i zetrzyj na drobnej tarce, kolendrę drobno posiekaj. Wymieszaj w misce mięso mielone, groszek, imbir, kolendrę, olej sezamowy, sos sojowy i czarny pieprz. Uformuj sakiewki i gotuj na parze przez 20 minut.",
-    "Farsz z krewetkami: Papryczkę chili pokrój w cienkie paski i zalej oliwą (najlepiej na noc w lodówce). Krewetki przelej wrzątkiem i drobno posiekaj, pędy bambusa posiekaj, a fasolkę ugotuj al dente i odcedź. Połącz składniki farszu, uformuj pierożki i gotuj na parze ok. 15 minut. Podawaj ze szczypiorkiem i sosem z octu ryżowego, oleju sezamowego, sosu sojowego oraz podprażonego sezamu.",
-    "Farsz wege: Bób ugotuj al dente, przelej zimną wodą i obierz ze skórki. Mieszankę warzyw podsmaż na patelni, orzechy nerkowca rozgnieć w moździerzu, kukurydzę odcedź. Wymieszaj z kiełkami, sosem sojowym i olejem sezamowym. Uformuj pierożki i gotuj na parze ok. 10–15 minut."
+    "Ciasto: Do dużej miski wsyp **mąkę ryżową**, **mąkę pszenną**, **sól** oraz **cukier**. Zalej **wrzątkiem** i dokładnie wymieszaj drewnianą łyżką.",
+    "Gdy masa nieco przestygnie, przełóż ją na posypaną **mąką** stolnicę i zagniataj, aż ciasto będzie elastyczne i przestanie kleić się do rąk. Przełóż do miski, przykryj ściereczką lub folią i odstaw na co najmniej 30 minut.",
+    "Odrywaj po kawałku ciasta, rozwałkowuj na bardzo cienkie placki o średnicy ok. 10–12 cm i każdy lekko posmaruj **olejem**.",
+    "Farsz mięsny: Ugotuj **groszek** i odcedź. **Imbir** obierz i zetrzyj na drobnej tarce, **kolendrę** drobno posiekaj. Wymieszaj w misce **mięso mielone**, **groszek**, **imbir**, **kolendrę**, **olej sezamowy**, **sos sojowy** i **czarny pieprz**. Uformuj sakiewki i gotuj na parze przez 20 minut.",
+    "Farsz z krewetkami: **Papryczkę chili** pokrój w cienkie paski i zalej **oliwą** (najlepiej na noc w lodówce). **Krewetki** przelej wrzątkiem i drobno posiekaj, **pędy bambusa** posiekaj, a **fasolkę** ugotuj al dente i odcedź. Połącz składniki farszu, uformuj pierożki i gotuj na parze ok. 15 minut. Podawaj ze **szczypiorkiem** i sosem z **octu ryżowego**, **oleju sezamowego**, **sosu sojowego** oraz **podprażonego sezamu**.",
+    "Farsz wege: **Bób** ugotuj al dente, przelej zimną wodą i obierz ze skórki. **Mieszankę warzyw** podsmaż na patelni, **orzechy nerkowca** rozgnieć w moździerzu, **kukurydzę** odcedź. Wymieszaj z **kiełkami**, **sosem sojowym** i **olejem sezamowym**. Uformuj pierożki i gotuj na parze ok. 10–15 minut."
   ],
   "notes": [
     "Przepis zawiera ciasto bazowe oraz trzy propozycje nadzienia do wyboru (mięsne, z krewetkami i wegetariańskie)."
