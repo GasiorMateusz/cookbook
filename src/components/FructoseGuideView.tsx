@@ -408,45 +408,45 @@ export function FructoseGuideView({
                   return (
                     <li
                       key={entry.id}
-                      className={`px-4 py-3 flex items-start justify-between gap-3 ${
+                      className={`px-4 py-3 space-y-1.5 ${
                         isDark ? 'hover:bg-neutral-800/30' : 'hover:bg-neutral-50/80'
                       }`}
                     >
-                      <div className="flex items-start gap-3 min-w-0">
-                        <button
-                          type="button"
-                          onClick={() => onCycleTolerance(entry.id)}
-                          aria-label={
-                            tolMeta
-                              ? `Twoja tolerancja dla ${entry.name}: ${tolMeta.label} (kliknij, aby zmienić)`
-                              : `Oceń swoją tolerancję dla ${entry.name}`
-                          }
-                          title={
-                            tolMeta
-                              ? `Twoja tolerancja: ${tolMeta.label} (kliknij, aby zmienić)`
-                              : 'Kliknij, aby zapisać swoją tolerancję (dobrze / średnio / źle)'
-                          }
-                          className={`mt-0.5 w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-                            tolMeta
-                              ? isDark
-                                ? tolMeta.darkClass
-                                : tolMeta.lightClass
-                              : isDark
-                                ? 'border-neutral-800 text-neutral-500 hover:border-neutral-700 hover:text-neutral-300'
-                                : 'border-neutral-200 text-neutral-400 hover:border-neutral-300 hover:text-neutral-600'
-                          }`}
-                        >
-                          {tolerance === 'happy' ? (
-                            <SmileIcon className="w-4 h-4" />
-                          ) : tolerance === 'sad' ? (
-                            <FrownIcon className="w-4 h-4" />
-                          ) : (
-                            <MehIcon className="w-4 h-4" />
-                          )}
-                        </button>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-start gap-3 min-w-0">
+                          <button
+                            type="button"
+                            onClick={() => onCycleTolerance(entry.id)}
+                            aria-label={
+                              tolMeta
+                                ? `Twoja tolerancja dla ${entry.name}: ${tolMeta.label} (kliknij, aby zmienić)`
+                                : `Oceń swoją tolerancję dla ${entry.name}`
+                            }
+                            title={
+                              tolMeta
+                                ? `Twoja tolerancja: ${tolMeta.label} (kliknij, aby zmienić)`
+                                : 'Kliknij, aby zapisać swoją tolerancję (dobrze / średnio / źle)'
+                            }
+                            className={`mt-0.5 w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                              tolMeta
+                                ? isDark
+                                  ? tolMeta.darkClass
+                                  : tolMeta.lightClass
+                                : isDark
+                                  ? 'border-neutral-800 text-neutral-500 hover:border-neutral-700 hover:text-neutral-300'
+                                  : 'border-neutral-200 text-neutral-400 hover:border-neutral-300 hover:text-neutral-600'
+                            }`}
+                          >
+                            {tolerance === 'happy' ? (
+                              <SmileIcon className="w-4 h-4" />
+                            ) : tolerance === 'sad' ? (
+                              <FrownIcon className="w-4 h-4" />
+                            ) : (
+                              <MehIcon className="w-4 h-4" />
+                            )}
+                          </button>
 
-                        <div className="min-w-0 space-y-0.5">
-                          <div className="flex flex-wrap items-center gap-2">
+                          <div className="min-w-0 flex flex-wrap items-center gap-2 pt-0.5">
                             <span className="text-sm font-semibold">{entry.name}</span>
                             {entry.fructoseGlucoseRatio && (
                               <span
@@ -483,6 +483,56 @@ export function FructoseGuideView({
                               </span>
                             )}
                           </div>
+                        </div>
+
+                        <div className="flex items-center gap-1 shrink-0">
+                          <span
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold whitespace-nowrap ${
+                              isDark ? meta.badgeDark : meta.badgeLight
+                            }`}
+                          >
+                            <span className={`w-1.5 h-1.5 rounded-full ${meta.dot}`} />
+                            {meta.label}
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(entry)}
+                            aria-label={`Edytuj ${entry.name}`}
+                            title="Edytuj składnik"
+                            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                              isDark
+                                ? 'text-neutral-400 hover:text-amber-400 hover:bg-neutral-800'
+                                : 'text-neutral-500 hover:text-amber-600 hover:bg-neutral-100'
+                            }`}
+                          >
+                            <EditIcon className="w-4 h-4" />
+                          </button>
+
+                          {(entry.isCustom || entry.isEdited) && (
+                            <button
+                              type="button"
+                              onClick={() => onRemoveEntry(entry.id)}
+                              aria-label={
+                                entry.isEdited
+                                  ? `Przywróć domyślny ${entry.name}`
+                                  : `Usuń ${entry.name}`
+                              }
+                              title={entry.isEdited ? 'Przywróć wersję domyślną' : 'Usuń własny składnik'}
+                              className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                                isDark
+                                  ? 'text-neutral-500 hover:text-rose-400 hover:bg-neutral-800'
+                                  : 'text-neutral-400 hover:text-rose-600 hover:bg-neutral-100'
+                              }`}
+                            >
+                              <TrashIcon className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {(entry.reason || entry.note) && (
+                        <div className="space-y-0.5 sm:pl-10">
                           {entry.reason && (
                             <p className={`text-xs ${isDark ? 'text-neutral-300' : 'text-neutral-700'}`}>
                               {entry.reason}
@@ -494,52 +544,7 @@ export function FructoseGuideView({
                             </p>
                           )}
                         </div>
-                      </div>
-
-                      <div className="flex items-center gap-1 shrink-0">
-                        <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold whitespace-nowrap ${
-                            isDark ? meta.badgeDark : meta.badgeLight
-                          }`}
-                        >
-                          <span className={`w-1.5 h-1.5 rounded-full ${meta.dot}`} />
-                          {meta.label}
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(entry)}
-                          aria-label={`Edytuj ${entry.name}`}
-                          title="Edytuj składnik"
-                          className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                            isDark
-                              ? 'text-neutral-400 hover:text-amber-400 hover:bg-neutral-800'
-                              : 'text-neutral-500 hover:text-amber-600 hover:bg-neutral-100'
-                          }`}
-                        >
-                          <EditIcon className="w-4 h-4" />
-                        </button>
-
-                        {(entry.isCustom || entry.isEdited) && (
-                          <button
-                            type="button"
-                            onClick={() => onRemoveEntry(entry.id)}
-                            aria-label={
-                              entry.isEdited
-                                ? `Przywróć domyślny ${entry.name}`
-                                : `Usuń ${entry.name}`
-                            }
-                            title={entry.isEdited ? 'Przywróć wersję domyślną' : 'Usuń własny składnik'}
-                            className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                              isDark
-                                ? 'text-neutral-500 hover:text-rose-400 hover:bg-neutral-800'
-                                : 'text-neutral-400 hover:text-rose-600 hover:bg-neutral-100'
-                            }`}
-                          >
-                            <TrashIcon className="w-4 h-4" />
-                          </button>
-                        )}
-                      </div>
+                      )}
                     </li>
                   );
                 })}
